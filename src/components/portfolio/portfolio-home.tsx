@@ -48,17 +48,17 @@ const content = {
     experienceTitle: "Experiencia profesional",
     experienceDescription:
       "Experiencia en análisis de datos, investigación científica, desarrollo de software y soporte de infraestructura tecnológica.",
-    skillsLabel: "02 / HABILIDADES",
+    skillsLabel: "03 / HABILIDADES",
     skillsTitle: "Tecnologías y herramientas",
-    projectsLabel: "03 / PROYECTOS",
+    projectsLabel: "04 / PROYECTOS",
     projectsTitle: "Proyectos destacados",
     projectsDescription:
       "Una selección de proyectos donde combino investigación, desarrollo de software y ciencia de datos.",
-    publicationsLabel: "04 / PUBLICACIONES",
+    publicationsLabel: "05 / PUBLICACIONES",
     publicationsTitle: "Investigación y publicaciones científicas",
     publicationsDescription:
       "Contribuciones a investigaciones científicas que integran aprendizaje automático, química computacional y análisis de interacciones proteína-ligando.",
-    contactLabel: "05 / CONTACTO",
+    contactLabel: "06 / CONTACTO",
     contactTitle: "Construyamos algo interesante.",
     contactDescription:
       "Estoy abierto a oportunidades laborales, colaboraciones y proyectos relacionados con tecnología, datos e inteligencia artificial.",
@@ -99,17 +99,17 @@ const content = {
     experienceTitle: "Professional experience",
     experienceDescription:
       "Experience in data analysis, scientific research, software development and IT infrastructure support.",
-    skillsLabel: "02 / SKILLS",
+    skillsLabel: "03 / SKILLS",
     skillsTitle: "Technologies and tools",
-    projectsLabel: "03 / PROJECTS",
+    projectsLabel: "04 / PROJECTS",
     projectsTitle: "Featured projects",
     projectsDescription:
       "A selection of projects combining research, software development and data science.",
-    publicationsLabel: "04 / PUBLICATIONS",
+    publicationsLabel: "05 / PUBLICATIONS",
     publicationsTitle: "Scientific research and publications",
     publicationsDescription:
       "Contributions to scientific research integrating machine learning, computational chemistry and protein-ligand interaction analysis.",
-    contactLabel: "05 / CONTACT",
+    contactLabel: "06 / CONTACT",
     contactTitle: "Let's build something interesting.",
     contactDescription:
       "I am open to job opportunities, collaborations and projects related to technology, data and artificial intelligence.",
