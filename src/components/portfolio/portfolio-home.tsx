@@ -300,6 +300,8 @@ const experience = [
     technologies: [
       "Zabbix",
       "Nagios",
+      "GLP",
+      "AWS",
       "Windows Server",
       "Active Directory",
       "Microsoft Teams",
