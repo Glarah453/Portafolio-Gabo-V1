@@ -17,6 +17,7 @@ const content = {
     navigation: [
       { label: "Inicio", href: "#home" },
       { label: "Sobre mí", href: "#about" },
+      { label: "Experiencia", href: "#experience" },
       { label: "Habilidades", href: "#skills" },
       { label: "Proyectos", href: "#projects" },
       { label: "Publicaciones", href: "#publications" },
@@ -55,6 +56,7 @@ const content = {
     navigation: [
       { label: "Home", href: "#home" },
       { label: "About", href: "#about" },
+      { label: "Experience", href: "#experience" },
       { label: "Skills", href: "#skills" },
       { label: "Projects", href: "#projects" },
       { label: "Publications", href: "#publications" },
@@ -150,7 +152,7 @@ const projects = [
       en: "Machine learning web platform designed to predict binding affinity between odorant-binding proteins and volatile organic compounds, supporting research and semiochemical discovery.",
     },
     technologies: ["Python", "XGBoost", "LightGBM", "FastAPI", "PostgreSQL"],
-    demoUrl: "",
+    demoUrl: "https://molpai-ki-prediction.up.railway.app/",
     githubUrl: "",
   },
 ];
