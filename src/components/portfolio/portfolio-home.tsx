@@ -34,8 +34,20 @@ const content = {
     contactButton: "Contactar conmigo",
     aboutLabel: "01 / SOBRE MÍ",
     aboutTitle: "Transformando datos en soluciones reales.",
+    // aboutDescription:
+    //   "Mi trabajo combina ciencia de datos, aprendizaje automático, investigación científica y desarrollo de software. Me interesa construir soluciones tecnológicas que permitan resolver problemas reales mediante el análisis y la aplicación de inteligencia artificial.",
     aboutDescription:
-      "Mi trabajo combina ciencia de datos, aprendizaje automático, investigación científica y desarrollo de software. Me interesa construir soluciones tecnológicas que permitan resolver problemas reales mediante el análisis y la aplicación de inteligencia artificial.",
+      "Soy Ingeniero Civil Informático y trabajo en la intersección entre ciencia de datos, aprendizaje automático y desarrollo de software. He participado en proyectos de investigación científica y desarrollo de soluciones tecnológicas, desde el procesamiento y análisis de datos hasta la implementación de plataformas web y modelos predictivos.",
+    aboutHighlights: [
+      "Ingeniería Civil Informática",
+      "Ciencia de datos e inteligencia artificial",
+      "Desarrollo de aplicaciones web",
+    ],
+    cvButton: "Descargar CV",
+    experienceLabel: "02 / EXPERIENCIA",
+    experienceTitle: "Experiencia profesional",
+    experienceDescription:
+      "Experiencia en análisis de datos, investigación científica, desarrollo de software y soporte de infraestructura tecnológica.",
     skillsLabel: "02 / HABILIDADES",
     skillsTitle: "Tecnologías y herramientas",
     projectsLabel: "03 / PROYECTOS",
@@ -73,8 +85,20 @@ const content = {
     contactButton: "Get in touch",
     aboutLabel: "01 / ABOUT ME",
     aboutTitle: "Turning data into real-world solutions.",
+    // aboutDescription:
+    //   "My work combines data science, machine learning, scientific research and software development. I am interested in building technological solutions that address real-world problems through data analysis and artificial intelligence.",
     aboutDescription:
-      "My work combines data science, machine learning, scientific research and software development. I am interested in building technological solutions that address real-world problems through data analysis and artificial intelligence.",
+      "I am a Computer Engineer working at the intersection of data science, machine learning and software development. I have contributed to scientific research and technology projects, from data processing and analysis to the implementation of web platforms and predictive models.",
+    aboutHighlights: [
+      "Computer Engineering",
+      "Data science and artificial intelligence",
+      "Web application development",
+    ],
+    cvButton: "Download CV",
+    experienceLabel: "02 / EXPERIENCE",
+    experienceTitle: "Professional experience",
+    experienceDescription:
+      "Experience in data analysis, scientific research, software development and IT infrastructure support.",
     skillsLabel: "02 / SKILLS",
     skillsTitle: "Technologies and tools",
     projectsLabel: "03 / PROJECTS",
