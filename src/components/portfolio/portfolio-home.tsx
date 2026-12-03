@@ -1,9 +1,22 @@
 
-
 "use client";
 
 import { useState } from "react";
 import Image from "next/image";
+import {
+  SiPython,
+  SiPandas,
+  SiNumpy,
+  SiPostgresql,
+  SiMysql,
+  SiScikitlearn,
+  SiPytorch,
+  SiNextdotjs,
+  SiReact,
+  SiTypescript,
+  SiFastapi,
+  SiGit,
+} from "react-icons/si";
 
 
 interface PortfolioHomeProps {
