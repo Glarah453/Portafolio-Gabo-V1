@@ -666,35 +666,65 @@ export default function PortfolioHome({
             {t.skillsLabel}
           </p>
 
-          <h2 className="mb-14 text-4xl font-bold sm:text-5xl">
+          <h2 className="text-4xl font-bold sm:text-5xl">
             {t.skillsTitle}
           </h2>
 
-          <div className="grid gap-5 md:grid-cols-3">
-            {skillGroups.map((group, index) => (
-              <div
-                key={group.category}
-                className="rounded-xl border border-border bg-surface p-7 transition-colors hover:border-accent/60"
-              >
-                <span className="text-sm font-semibold text-accent-highlight">
-                  0{index + 1}
-                </span>
+          <p className="mt-5 max-w-2xl leading-8 text-muted">
+            {language === "es"
+              ? "Herramientas y tecnologías que utilizo para desarrollar soluciones basadas en datos, inteligencia artificial y software."
+              : "Tools and technologies I use to build solutions involving data, artificial intelligence and software."}
+          </p>
 
-                <h3 className="mt-5 text-lg font-semibold">
-                  {group.category}
+          <div className="mt-14 grid gap-6 lg:grid-cols-3">
+            {skillGroups.map((group) => (
+              <article
+                key={group.number}
+                className="rounded-xl border border-border bg-surface p-7 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-sm font-semibold text-accent-highlight">
+                    {group.number}
+                  </span>
+
+                  <span className="h-px w-12 bg-accent/50" />
+                </div>
+
+                <h3 className="mt-6 text-xl font-bold">
+                  {group.category[language]}
                 </h3>
 
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {group.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="rounded-md border border-border bg-background px-3 py-2 text-xs text-muted"
-                    >
-                      {skill}
-                    </span>
-                  ))}
+                <p className="mt-3 min-h-12 text-sm leading-6 text-muted">
+                  {group.description[language]}
+                </p>
+
+                <div className="mt-7 grid grid-cols-2 gap-3">
+                  {group.skills.map((skill) => {
+                    const Icon = skill.icon;
+
+                    return (
+                      <div
+                        key={skill.name}
+                        className="group/skill flex min-h-[76px] items-center gap-3 rounded-lg border border-border bg-background/70 px-3 py-3 transition-all duration-300 hover:border-accent/60 hover:bg-accent/10"
+                      >
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-surface-elevated text-muted transition-colors group-hover/skill:text-accent-highlight">
+                          {Icon ? (
+                            <Icon size={21} />
+                          ) : (
+                            <span className="text-xs font-bold tracking-tight">
+                              {skill.abbreviation}
+                            </span>
+                          )}
+                        </div>
+
+                        <span className="text-xs font-medium leading-5 text-muted transition-colors group-hover/skill:text-white">
+                          {skill.name}
+                        </span>
+                      </div>
+                    );
+                  })}
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         </div>
