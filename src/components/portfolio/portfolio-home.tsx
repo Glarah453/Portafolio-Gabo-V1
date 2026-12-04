@@ -233,6 +233,19 @@ const skillGroups = [
 const projects = [
   {
     number: "01",
+    category: "Scientific Machine Learning",
+    title: "MolPAI – Molecular Affinity Prediction",
+    image: "/images/projects/molpai.png",
+    description: {
+      es: "Plataforma web de aprendizaje automático orientada a predecir la afinidad de interacción entre proteínas odorantes y compuestos orgánicos volátiles, apoyando la investigación y el descubrimiento de semioquímicos.",
+      en: "Machine learning web platform designed to predict binding affinity between odorant-binding proteins and volatile organic compounds, supporting research and semiochemical discovery.",
+    },
+    technologies: ["Python", "XGBoost", "LightGBM", "FastAPI", "PostgreSQL"],
+    demoUrl: "https://molpai-ki-prediction.up.railway.app/",
+    githubUrl: "",
+  },
+  {
+    number: "02",
     category: "Data Science & Customer Analytics",
     title: "Customer Intelligence",
     image: "/images/projects/customer-intelligence.png",
@@ -245,7 +258,7 @@ const projects = [
     githubUrl: "https://github.com/Glarah453/customer-intelligence",
   },
   {
-    number: "02",
+    number: "03",
     category: "Full Stack Development",
     title: "Acme – Financial Dashboard",
     image: "/images/projects/acme-dashboard.png",
@@ -257,19 +270,6 @@ const projects = [
     demoUrl:
       "https://extreme-routes-1fudgqf7c-gabriel-laras-projects-3e146784.vercel.app/",
     githubUrl: "https://github.com/Glarah453/extreme-routes",
-  },
-  {
-    number: "03",
-    category: "Scientific Machine Learning",
-    title: "MolPAI – Molecular Affinity Prediction",
-    image: "/images/projects/molpai.png",
-    description: {
-      es: "Plataforma web de aprendizaje automático orientada a predecir la afinidad de interacción entre proteínas odorantes y compuestos orgánicos volátiles, apoyando la investigación y el descubrimiento de semioquímicos.",
-      en: "Machine learning web platform designed to predict binding affinity between odorant-binding proteins and volatile organic compounds, supporting research and semiochemical discovery.",
-    },
-    technologies: ["Python", "XGBoost", "LightGBM", "FastAPI", "PostgreSQL"],
-    demoUrl: "https://molpai-ki-prediction.up.railway.app/",
-    githubUrl: "",
   },
 ];
 
