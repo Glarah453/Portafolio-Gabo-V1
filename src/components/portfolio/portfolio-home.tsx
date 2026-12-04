@@ -535,7 +535,7 @@ export default function PortfolioHome({
 
             <div className="mt-10 flex flex-wrap gap-4">
               <a
-                href="#projects"
+                href="#portfolio"
                 className="rounded-lg bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-all hover:bg-accent-highlight hover:shadow-lg hover:shadow-accent/20"
               >
                 {t.projectsButton} ↗
@@ -698,84 +698,10 @@ export default function PortfolioHome({
         </div>
       </section>
 
-
-      {/* Skills */}
+      
+      {/* Portfolio */}
       <section
-        id="skills"
-        className="border-t border-border bg-surface/40 px-6 py-28 lg:px-10"
-      >
-        <div className="mx-auto max-w-7xl">
-          <p className="mb-5 text-xs font-semibold tracking-[0.25em] text-accent-highlight">
-            {t.skillsLabel}
-          </p>
-
-          <h2 className="text-4xl font-bold sm:text-5xl">
-            {t.skillsTitle}
-          </h2>
-
-          <p className="mt-5 max-w-2xl leading-8 text-muted">
-            {language === "es"
-              ? "Herramientas y tecnologías que utilizo para desarrollar soluciones basadas en datos, inteligencia artificial y software."
-              : "Tools and technologies I use to build solutions involving data, artificial intelligence and software."}
-          </p>
-
-          <div className="mt-14 grid gap-6 lg:grid-cols-3">
-            {skillGroups.map((group) => (
-              <article
-                key={group.number}
-                className="rounded-xl border border-border bg-surface p-7 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-sm font-semibold text-accent-highlight">
-                    {group.number}
-                  </span>
-
-                  <span className="h-px w-12 bg-accent/50" />
-                </div>
-
-                <h3 className="mt-6 text-xl font-bold">
-                  {group.category[language]}
-                </h3>
-
-                <p className="mt-3 min-h-12 text-sm leading-6 text-muted">
-                  {group.description[language]}
-                </p>
-
-                <div className="mt-7 grid grid-cols-2 gap-3">
-                  {group.skills.map((skill) => {
-                    const Icon = skill.icon;
-
-                    return (
-                      <div
-                        key={skill.name}
-                        className="group/skill flex min-h-[76px] items-center gap-3 rounded-lg border border-border bg-background/70 px-3 py-3 transition-all duration-300 hover:border-accent/60 hover:bg-accent/10"
-                      >
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-surface-elevated text-muted transition-colors group-hover/skill:text-accent-highlight">
-                          {Icon ? (
-                            <Icon size={21} />
-                          ) : (
-                            <span className="text-xs font-bold tracking-tight">
-                              {skill.abbreviation}
-                            </span>
-                          )}
-                        </div>
-
-                        <span className="text-xs font-medium leading-5 text-muted transition-colors group-hover/skill:text-white">
-                          {skill.name}
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Projects */}
-      <section
-        id="projects"
+        id="portfolio"
         className="border-t border-border px-6 py-28 lg:px-10"
       >
         <div className="mx-auto max-w-7xl">
@@ -791,89 +717,394 @@ export default function PortfolioHome({
             {t.projectsDescription}
           </p>
 
-          <div className="mt-14 grid gap-7 lg:grid-cols-2">
-            {projects.map((project) => (
-              <article
-                key={project.number}
-                className="group overflow-hidden rounded-xl border border-border bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-accent/60"
+          {/* Portfolio tabs */}
+          <div className="mt-12 grid grid-cols-3 gap-2 rounded-xl border border-border bg-surface p-2">
+            {[
+              {
+                id: "projects" as const,
+                label: language === "es" ? "Proyectos" : "Projects",
+                icon: "↗",
+              },
+              {
+                id: "certificates" as const,
+                label: language === "es" ? "Certificados" : "Certificates",
+                icon: "◇",
+              },
+              {
+                id: "skills" as const,
+                label: "Tech Stack",
+                icon: "⌘",
+              },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setPortfolioTab(tab.id)}
+                className={`flex min-h-16 flex-col items-center justify-center gap-1 rounded-lg px-2 py-3 text-xs font-semibold transition-all duration-300 sm:flex-row sm:gap-3 sm:text-sm ${
+                  portfolioTab === tab.id
+                    ? "bg-accent text-white shadow-lg shadow-accent/20"
+                    : "text-muted hover:bg-surface-elevated hover:text-white"
+                }`}
+                aria-pressed={portfolioTab === tab.id}
               >
-                <div className="relative aspect-video overflow-hidden bg-background">
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-
-                  <div className="absolute inset-0 bg-gradient-to-t from-background/50 to-transparent" />
-
-                  <span className="absolute left-5 top-5 rounded-md border border-white/10 bg-background/80 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur">
-                    {project.number}
-                  </span>
-                </div>
-
-                <div className="p-7">
-                  <p className="text-xs font-medium uppercase tracking-wide text-accent-highlight">
-                    {project.category}
-                  </p>
-
-                  <h3 className="mt-3 text-2xl font-bold">
-                    {project.title}
-                  </h3>
-
-                  <p className="mt-5 min-h-24 text-sm leading-7 text-muted">
-                    {project.description[language]}
-                  </p>
-
-                  <div className="mt-6 flex flex-wrap gap-2">
-                    {project.technologies.map((technology) => (
-                      <span
-                        key={technology}
-                        className="rounded-md border border-border bg-background px-2.5 py-1.5 text-xs text-muted"
-                      >
-                        {technology}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="mt-8 flex flex-wrap gap-3">
-                    {project.demoUrl && (
-                      <a
-                        href={project.demoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="rounded-lg bg-accent px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-accent-highlight"
-                      >
-                        Live Demo ↗
-                      </a>
-                    )}
-
-                    {project.githubUrl && (
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="rounded-lg border border-border px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:border-accent-highlight"
-                      >
-                        GitHub ↗
-                      </a>
-                    )}
-
-                    {!project.demoUrl && !project.githubUrl && (
-                      <span className="rounded-lg border border-accent/30 bg-accent/10 px-4 py-2.5 text-xs font-medium text-rose-200">
-                        {language === "es"
-                          ? "Proyecto de investigación"
-                          : "Research project"}
-                      </span>
-                    )}
-                  </div>
-                </div>
-              </article>
+                <span className="text-lg">{tab.icon}</span>
+                {tab.label}
+              </button>
             ))}
           </div>
+
+          {/* Projects */}
+          {portfolioTab === "projects" && (
+            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {projects.map((project) => (
+                <article
+                  key={project.number}
+                  className="group overflow-hidden rounded-xl border border-border bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-accent/60"
+                >
+                  <div className="relative aspect-video overflow-hidden bg-background">
+                    <Image
+                      src={project.image}
+                      alt={project.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+
+                    <div className="absolute inset-0 bg-gradient-to-t from-background/50 to-transparent" />
+
+                    <span className="absolute left-4 top-4 rounded-md border border-white/10 bg-background/80 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur">
+                      {project.number}
+                    </span>
+                  </div>
+
+                  <div className="p-6">
+                    <p className="text-xs font-medium uppercase tracking-wide text-accent-highlight">
+                      {project.category}
+                    </p>
+
+                    <h3 className="mt-3 text-xl font-bold">
+                      {project.title}
+                    </h3>
+
+                    <p className="mt-4 min-h-28 text-sm leading-7 text-muted">
+                      {project.description[language]}
+                    </p>
+
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      {project.technologies.map((technology) => (
+                        <span
+                          key={technology}
+                          className="rounded-md border border-border bg-background px-2.5 py-1.5 text-xs text-muted"
+                        >
+                          {technology}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="mt-7 flex flex-wrap gap-3">
+                      {project.demoUrl && (
+                        <a
+                          href={project.demoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="rounded-lg bg-accent px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-accent-highlight"
+                        >
+                          Live Demo ↗
+                        </a>
+                      )}
+
+                      {project.githubUrl && (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="rounded-lg border border-border px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:border-accent-highlight"
+                        >
+                          GitHub ↗
+                        </a>
+                      )}
+
+                      {!project.demoUrl && !project.githubUrl && (
+                        <span className="rounded-lg border border-accent/30 bg-accent/10 px-4 py-2.5 text-xs font-medium text-rose-200">
+                          {language === "es"
+                            ? "Proyecto de investigación"
+                            : "Research project"}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+
+          {/* Certificates */}
+          {portfolioTab === "certificates" && (
+            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {certificates.map((certificate) => (
+                <a
+                  key={certificate.number}
+                  href={certificate.image}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group overflow-hidden rounded-xl border border-border bg-surface p-3 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60"
+                >
+                  <div className="relative aspect-[1.4/1] overflow-hidden rounded-lg bg-background">
+                    <Image
+                      src={certificate.image}
+                      alt={`Certificate ${certificate.number}`}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-contain transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+
+                  <div className="flex items-center justify-between px-2 py-4">
+                    <span className="text-xs font-semibold text-muted">
+                      {language === "es"
+                        ? `Certificado ${certificate.number}`
+                        : `Certificate ${certificate.number}`}
+                    </span>
+
+                    <span className="text-sm text-accent-highlight transition-transform group-hover:translate-x-1">
+                      ↗
+                    </span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          )}
+
+          {/* Tech Stack */}
+          {portfolioTab === "skills" && (
+            <div className="mt-10 space-y-12">
+              {skillGroups.map((group) => (
+                <div key={group.number}>
+                  <div className="mb-6 flex items-center gap-4">
+                    <span className="text-sm font-semibold text-accent-highlight">
+                      {group.number}
+                    </span>
+
+                    <h3 className="text-xl font-bold">
+                      {group.category[language]}
+                    </h3>
+
+                    <div className="h-px flex-1 bg-border" />
+                  </div>
+
+                  <p className="mb-6 text-sm text-muted">
+                    {group.description[language]}
+                  </p>
+
+                  <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+                    {group.skills.map((skill) => {
+                      const Icon = skill.icon;
+
+                      return (
+                        <div
+                          key={skill.name}
+                          className="group flex min-h-32 flex-col items-center justify-center gap-3 rounded-xl border border-border bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:bg-surface-elevated"
+                        >
+                          <div className="flex h-12 w-12 items-center justify-center text-muted transition-colors group-hover:text-accent-highlight">
+                            {Icon ? (
+                              <Icon size={38} />
+                            ) : (
+                              <span className="text-xl font-bold tracking-tight">
+                                {skill.abbreviation}
+                              </span>
+                            )}
+                          </div>
+
+                          <span className="text-center text-xs font-semibold text-muted transition-colors group-hover:text-white">
+                            {skill.name}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
+
+
+
+      {/* Skills */}
+      {/* <section */}
+      {/*   id="skills" */}
+      {/*   className="border-t border-border bg-surface/40 px-6 py-28 lg:px-10" */}
+      {/* > */}
+      {/*   <div className="mx-auto max-w-7xl"> */}
+      {/*     <p className="mb-5 text-xs font-semibold tracking-[0.25em] text-accent-highlight"> */}
+      {/*       {t.skillsLabel} */}
+      {/*     </p> */}
+      {/**/}
+      {/*     <h2 className="text-4xl font-bold sm:text-5xl"> */}
+      {/*       {t.skillsTitle} */}
+      {/*     </h2> */}
+      {/**/}
+      {/*     <p className="mt-5 max-w-2xl leading-8 text-muted"> */}
+      {/*       {language === "es" */}
+      {/*         ? "Herramientas y tecnologías que utilizo para desarrollar soluciones basadas en datos, inteligencia artificial y software." */}
+      {/*         : "Tools and technologies I use to build solutions involving data, artificial intelligence and software."} */}
+      {/*     </p> */}
+      {/**/}
+      {/*     <div className="mt-14 grid gap-6 lg:grid-cols-3"> */}
+      {/*       {skillGroups.map((group) => ( */}
+      {/*         <article */}
+      {/*           key={group.number} */}
+      {/*           className="rounded-xl border border-border bg-surface p-7 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60" */}
+      {/*         > */}
+      {/*           <div className="flex items-center justify-between"> */}
+      {/*             <span className="text-sm font-semibold text-accent-highlight"> */}
+      {/*               {group.number} */}
+      {/*             </span> */}
+      {/**/}
+      {/*             <span className="h-px w-12 bg-accent/50" /> */}
+      {/*           </div> */}
+      {/**/}
+      {/*           <h3 className="mt-6 text-xl font-bold"> */}
+      {/*             {group.category[language]} */}
+      {/*           </h3> */}
+      {/**/}
+      {/*           <p className="mt-3 min-h-12 text-sm leading-6 text-muted"> */}
+      {/*             {group.description[language]} */}
+      {/*           </p> */}
+      {/**/}
+      {/*           <div className="mt-7 grid grid-cols-2 gap-3"> */}
+      {/*             {group.skills.map((skill) => { */}
+      {/*               const Icon = skill.icon; */}
+      {/**/}
+      {/*               return ( */}
+      {/*                 <div */}
+      {/*                   key={skill.name} */}
+      {/*                   className="group/skill flex min-h-[76px] items-center gap-3 rounded-lg border border-border bg-background/70 px-3 py-3 transition-all duration-300 hover:border-accent/60 hover:bg-accent/10" */}
+      {/*                 > */}
+      {/*                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-surface-elevated text-muted transition-colors group-hover/skill:text-accent-highlight"> */}
+      {/*                     {Icon ? ( */}
+      {/*                       <Icon size={21} /> */}
+      {/*                     ) : ( */}
+      {/*                       <span className="text-xs font-bold tracking-tight"> */}
+      {/*                         {skill.abbreviation} */}
+      {/*                       </span> */}
+      {/*                     )} */}
+      {/*                   </div> */}
+      {/**/}
+      {/*                   <span className="text-xs font-medium leading-5 text-muted transition-colors group-hover/skill:text-white"> */}
+      {/*                     {skill.name} */}
+      {/*                   </span> */}
+      {/*                 </div> */}
+      {/*               ); */}
+      {/*             })} */}
+      {/*           </div> */}
+      {/*         </article> */}
+      {/*       ))} */}
+      {/*     </div> */}
+      {/*   </div> */}
+      {/* </section> */}
+      {/**/}
+      {/* Projects */}
+      {/* <section */}
+      {/*   id="projects" */}
+      {/*   className="border-t border-border px-6 py-28 lg:px-10" */}
+      {/* > */}
+      {/*   <div className="mx-auto max-w-7xl"> */}
+      {/*     <p className="mb-5 text-xs font-semibold tracking-[0.25em] text-accent-highlight"> */}
+      {/*       {t.projectsLabel} */}
+      {/*     </p> */}
+      {/**/}
+      {/*     <h2 className="text-4xl font-bold sm:text-5xl"> */}
+      {/*       {t.projectsTitle} */}
+      {/*     </h2> */}
+      {/**/}
+      {/*     <p className="mt-5 max-w-2xl leading-8 text-muted"> */}
+      {/*       {t.projectsDescription} */}
+      {/*     </p> */}
+      {/**/}
+      {/*     <div className="mt-14 grid gap-7 lg:grid-cols-2"> */}
+      {/*       {projects.map((project) => ( */}
+      {/*         <article */}
+      {/*           key={project.number} */}
+      {/*           className="group overflow-hidden rounded-xl border border-border bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-accent/60" */}
+      {/*         > */}
+      {/*           <div className="relative aspect-video overflow-hidden bg-background"> */}
+      {/*             <Image */}
+      {/*               src={project.image} */}
+      {/*               alt={project.title} */}
+      {/*               fill */}
+      {/*               sizes="(max-width: 1024px) 100vw, 50vw" */}
+      {/*               className="object-cover transition-transform duration-500 group-hover:scale-105" */}
+      {/*             /> */}
+      {/**/}
+      {/*             <div className="absolute inset-0 bg-gradient-to-t from-background/50 to-transparent" /> */}
+      {/**/}
+      {/*             <span className="absolute left-5 top-5 rounded-md border border-white/10 bg-background/80 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur"> */}
+      {/*               {project.number} */}
+      {/*             </span> */}
+      {/*           </div> */}
+      {/**/}
+      {/*           <div className="p-7"> */}
+      {/*             <p className="text-xs font-medium uppercase tracking-wide text-accent-highlight"> */}
+      {/*               {project.category} */}
+      {/*             </p> */}
+      {/**/}
+      {/*             <h3 className="mt-3 text-2xl font-bold"> */}
+      {/*               {project.title} */}
+      {/*             </h3> */}
+      {/**/}
+      {/*             <p className="mt-5 min-h-24 text-sm leading-7 text-muted"> */}
+      {/*               {project.description[language]} */}
+      {/*             </p> */}
+      {/**/}
+      {/*             <div className="mt-6 flex flex-wrap gap-2"> */}
+      {/*               {project.technologies.map((technology) => ( */}
+      {/*                 <span */}
+      {/*                   key={technology} */}
+      {/*                   className="rounded-md border border-border bg-background px-2.5 py-1.5 text-xs text-muted" */}
+      {/*                 > */}
+      {/*                   {technology} */}
+      {/*                 </span> */}
+      {/*               ))} */}
+      {/*             </div> */}
+      {/**/}
+      {/*             <div className="mt-8 flex flex-wrap gap-3"> */}
+      {/*               {project.demoUrl && ( */}
+      {/*                 <a */}
+      {/*                   href={project.demoUrl} */}
+      {/*                   target="_blank" */}
+      {/*                   rel="noopener noreferrer" */}
+      {/*                   className="rounded-lg bg-accent px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-accent-highlight" */}
+      {/*                 > */}
+      {/*                   Live Demo ↗ */}
+      {/*                 </a> */}
+      {/*               )} */}
+      {/**/}
+      {/*               {project.githubUrl && ( */}
+      {/*                 <a */}
+      {/*                   href={project.githubUrl} */}
+      {/*                   target="_blank" */}
+      {/*                   rel="noopener noreferrer" */}
+      {/*                   className="rounded-lg border border-border px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:border-accent-highlight" */}
+      {/*                 > */}
+      {/*                   GitHub ↗ */}
+      {/*                 </a> */}
+      {/*               )} */}
+      {/**/}
+      {/*               {!project.demoUrl && !project.githubUrl && ( */}
+      {/*                 <span className="rounded-lg border border-accent/30 bg-accent/10 px-4 py-2.5 text-xs font-medium text-rose-200"> */}
+      {/*                   {language === "es" */}
+      {/*                     ? "Proyecto de investigación" */}
+      {/*                     : "Research project"} */}
+      {/*                 </span> */}
+      {/*               )} */}
+      {/*             </div> */}
+      {/*           </div> */}
+      {/*         </article> */}
+      {/*       ))} */}
+      {/*     </div> */}
+      {/*   </div> */}
+      {/* </section> */}
 
       {/* Publications */}
       <section
