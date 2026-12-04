@@ -75,11 +75,11 @@ const content = {
     projectsTitle: "Proyectos, certificaciones y habilidades",
     projectsDescription:
       "Explora mis proyectos, certificaciones y tecnologías que utilizo para desarrollar soluciones basadas en datos y software.",
-    publicationsLabel: "05 / PUBLICACIONES",
+    publicationsLabel: "03 / PUBLICACIONES",
     publicationsTitle: "Investigación y publicaciones científicas",
     publicationsDescription:
       "Contribuciones a investigaciones científicas que integran aprendizaje automático, química computacional y análisis de interacciones proteína-ligando.",
-    contactLabel: "06 / CONTACTO",
+    contactLabel: "04 / CONTACTO",
     contactTitle: "Construyamos algo interesante.",
     contactDescription:
       "Estoy abierto a oportunidades laborales, colaboraciones y proyectos relacionados con tecnología, datos e inteligencia artificial.",
@@ -134,11 +134,11 @@ const content = {
     projectsTitle: "Projects, certifications and skills",
     projectsDescription:
       "Explore my projects, certifications and the technologies I use to build data-driven and software solutions.",
-    publicationsLabel: "05 / PUBLICATIONS",
+    publicationsLabel: "03 / PUBLICATIONS",
     publicationsTitle: "Scientific research and publications",
     publicationsDescription:
       "Contributions to scientific research integrating machine learning, computational chemistry and protein-ligand interaction analysis.",
-    contactLabel: "06 / CONTACT",
+    contactLabel: "04 / CONTACT",
     contactTitle: "Let's build something interesting.",
     contactDescription:
       "I am open to job opportunities, collaborations and projects related to technology, data and artificial intelligence.",
