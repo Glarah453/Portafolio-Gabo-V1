@@ -623,80 +623,80 @@ export default function PortfolioHome({
       </section>
 
       {/* Experience */}
-      <section
-        id="experience"
-        className="border-t border-border bg-surface/40 px-6 py-28 lg:px-10"
-      >
-        <div className="mx-auto max-w-7xl">
-          <p className="mb-5 text-xs font-semibold tracking-[0.25em] text-accent-highlight">
-            {t.experienceLabel}
-          </p>
-
-          <h2 className="text-4xl font-bold sm:text-5xl">
-            {t.experienceTitle}
-          </h2>
-
-          <p className="mt-5 max-w-2xl leading-8 text-muted">
-            {t.experienceDescription}
-          </p>
-
-          <div className="mt-14 space-y-6">
-            {experience.map((item) => (
-              <article
-                key={item.number}
-                className="rounded-xl border border-border bg-surface p-7 transition-colors duration-300 hover:border-accent/60 md:p-9"
-              >
-                <div className="flex flex-col justify-between gap-5 md:flex-row md:items-start">
-                  <div>
-                    <span className="text-sm font-semibold text-accent-highlight">
-                      {item.number} / EXPERIENCE
-                    </span>
-
-                    <h3 className="mt-4 text-xl font-bold leading-relaxed sm:text-2xl">
-                      {item.role[language]}
-                    </h3>
-
-                    <p className="mt-2 text-sm font-medium text-white">
-                      {item.organization}
-                    </p>
-
-                    <p className="mt-1 text-sm text-muted">
-                      {item.institution}
-                    </p>
-                  </div>
-
-                  <span className="w-fit shrink-0 rounded-md border border-border bg-background px-3 py-2 text-xs font-medium text-accent-highlight">
-                    {item.period}
-                  </span>
-                </div>
-
-                <ul className="mt-8 space-y-4">
-                  {item.description[language].map((description, index) => (
-                    <li
-                      key={index}
-                      className="flex gap-3 text-sm leading-7 text-muted"
-                    >
-                      <span className="mt-1 text-accent-highlight">▹</span>
-                      <span>{description}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-8 flex flex-wrap gap-2">
-                  {item.technologies.map((technology) => (
-                    <span
-                      key={technology}
-                      className="rounded-md border border-border bg-background px-2.5 py-1.5 text-xs text-muted"
-                    >
-                      {technology}
-                    </span>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* <section */}
+      {/*   id="experience" */}
+      {/*   className="border-t border-border bg-surface/40 px-6 py-28 lg:px-10" */}
+      {/* > */}
+      {/*   <div className="mx-auto max-w-7xl"> */}
+      {/*     <p className="mb-5 text-xs font-semibold tracking-[0.25em] text-accent-highlight"> */}
+      {/*       {t.experienceLabel} */}
+      {/*     </p> */}
+      {/**/}
+      {/*     <h2 className="text-4xl font-bold sm:text-5xl"> */}
+      {/*       {t.experienceTitle} */}
+      {/*     </h2> */}
+      {/**/}
+      {/*     <p className="mt-5 max-w-2xl leading-8 text-muted"> */}
+      {/*       {t.experienceDescription} */}
+      {/*     </p> */}
+      {/**/}
+      {/*     <div className="mt-14 space-y-6"> */}
+      {/*       {experience.map((item) => ( */}
+      {/*         <article */}
+      {/*           key={item.number} */}
+      {/*           className="rounded-xl border border-border bg-surface p-7 transition-colors duration-300 hover:border-accent/60 md:p-9" */}
+      {/*         > */}
+      {/*           <div className="flex flex-col justify-between gap-5 md:flex-row md:items-start"> */}
+      {/*             <div> */}
+      {/*               <span className="text-sm font-semibold text-accent-highlight"> */}
+      {/*                 {item.number} / EXPERIENCE */}
+      {/*               </span> */}
+      {/**/}
+      {/*               <h3 className="mt-4 text-xl font-bold leading-relaxed sm:text-2xl"> */}
+      {/*                 {item.role[language]} */}
+      {/*               </h3> */}
+      {/**/}
+      {/*               <p className="mt-2 text-sm font-medium text-white"> */}
+      {/*                 {item.organization} */}
+      {/*               </p> */}
+      {/**/}
+      {/*               <p className="mt-1 text-sm text-muted"> */}
+      {/*                 {item.institution} */}
+      {/*               </p> */}
+      {/*             </div> */}
+      {/**/}
+      {/*             <span className="w-fit shrink-0 rounded-md border border-border bg-background px-3 py-2 text-xs font-medium text-accent-highlight"> */}
+      {/*               {item.period} */}
+      {/*             </span> */}
+      {/*           </div> */}
+      {/**/}
+      {/*           <ul className="mt-8 space-y-4"> */}
+      {/*             {item.description[language].map((description, index) => ( */}
+      {/*               <li */}
+      {/*                 key={index} */}
+      {/*                 className="flex gap-3 text-sm leading-7 text-muted" */}
+      {/*               > */}
+      {/*                 <span className="mt-1 text-accent-highlight">▹</span> */}
+      {/*                 <span>{description}</span> */}
+      {/*               </li> */}
+      {/*             ))} */}
+      {/*           </ul> */}
+      {/**/}
+      {/*           <div className="mt-8 flex flex-wrap gap-2"> */}
+      {/*             {item.technologies.map((technology) => ( */}
+      {/*               <span */}
+      {/*                 key={technology} */}
+      {/*                 className="rounded-md border border-border bg-background px-2.5 py-1.5 text-xs text-muted" */}
+      {/*               > */}
+      {/*                 {technology} */}
+      {/*               </span> */}
+      {/*             ))} */}
+      {/*           </div> */}
+      {/*         </article> */}
+      {/*       ))} */}
+      {/*     </div> */}
+      {/*   </div> */}
+      {/* </section> */}
 
       
       {/* Portfolio */}
