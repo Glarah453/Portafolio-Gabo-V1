@@ -25,6 +25,8 @@ interface PortfolioHomeProps {
 
 type Language = "es" | "en";
 
+type PortfolioTab = "projects" | "certificates" | "skills";
+
 const content = {
   es: {
     // navigation: [
