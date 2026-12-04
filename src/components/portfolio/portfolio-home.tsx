@@ -402,6 +402,30 @@ const experience = [
 ];
 
 
+const certificates = [
+  {
+    number: "01",
+    image: "/images/certificates/certificado-1.png",
+  },
+  {
+    number: "02",
+    image: "/images/certificates/certificado-2.png",
+  },
+  {
+    number: "03",
+    image: "/images/certificates/certificado-3.png",
+  },
+  {
+    number: "04",
+    image: "/images/certificates/certificado-4.png",
+  },
+  {
+    number: "05",
+    image: "/images/certificates/certificado-5.png",
+  },
+];
+
+
 export default function PortfolioHome({
   currentYear,
 }: PortfolioHomeProps) {
