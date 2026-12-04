@@ -865,8 +865,8 @@ export default function PortfolioHome({
                   <div className="flex items-center justify-between px-2 py-4">
                     <span className="text-xs font-semibold text-muted">
                       {language === "es"
-                        ? `Certificado ${certificate.number}`
-                        : `Certificate ${certificate.number}`}
+                        ? `Certificado ${certificate.name}`
+                        : `Certificate ${certificate.name}`}
                     </span>
 
                     <span className="text-sm text-accent-highlight transition-transform group-hover:translate-x-1">
