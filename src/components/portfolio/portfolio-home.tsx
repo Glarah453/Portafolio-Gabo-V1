@@ -70,10 +70,11 @@ const content = {
       "Experiencia en análisis de datos, investigación científica, desarrollo de software y soporte de infraestructura tecnológica.",
     skillsLabel: "03 / HABILIDADES",
     skillsTitle: "Tecnologías y herramientas",
-    projectsLabel: "04 / PROYECTOS",
-    projectsTitle: "Proyectos destacados",
+    projectsButton: "Explorar portafolio",
+    projectsLabel: "02 / PORTAFOLIO",
+    projectsTitle: "Proyectos, certificaciones y habilidades",
     projectsDescription:
-      "Una selección de proyectos donde combino investigación, desarrollo de software y ciencia de datos.",
+      "Explora mis proyectos, certificaciones y tecnologías que utilizo para desarrollar soluciones basadas en datos y software.",
     publicationsLabel: "05 / PUBLICACIONES",
     publicationsTitle: "Investigación y publicaciones científicas",
     publicationsDescription:
@@ -128,10 +129,11 @@ const content = {
       "Experience in data analysis, scientific research, software development and IT infrastructure support.",
     skillsLabel: "03 / SKILLS",
     skillsTitle: "Technologies and tools",
-    projectsLabel: "04 / PROJECTS",
-    projectsTitle: "Featured projects",
+    projectsButton: "Explore portfolio",
+    projectsLabel: "02 / PORTFOLIO",
+    projectsTitle: "Projects, certifications and skills",
     projectsDescription:
-      "A selection of projects combining research, software development and data science.",
+      "Explore my projects, certifications and the technologies I use to build data-driven and software solutions.",
     publicationsLabel: "05 / PUBLICATIONS",
     publicationsTitle: "Scientific research and publications",
     publicationsDescription:
