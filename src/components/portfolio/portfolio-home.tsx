@@ -407,6 +407,7 @@ export default function PortfolioHome({
 }: PortfolioHomeProps) {
   const [language, setLanguage] = useState<Language>("es");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [portfolioTab, setPortfolioTab] = useState<PortfolioTab>("projects");
 
   const t = content[language];
 
