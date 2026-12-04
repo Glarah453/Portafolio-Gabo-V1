@@ -1210,6 +1210,41 @@ export default function PortfolioHome({
           <span>{t.footer}</span>
         </div>
       </footer>
+      {/* Certificate Modal */}
+      {selectedCertificate && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+          onClick={() => setSelectedCertificate(null)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={selectedCertificate.name}
+            className="relative w-full max-w-5xl rounded-xl border border-border bg-surface p-3 shadow-2xl sm:p-5"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setSelectedCertificate(null)}
+              aria-label={language === "es" ? "Cerrar certificado" : "Close certificate"}
+              className="absolute -right-2 -top-2 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface-elevated text-xl text-white transition-colors hover:border-accent-highlight hover:bg-accent"
+            >
+              ×
+            </button>
+
+            <div className="relative flex max-h-[85vh] min-h-[250px] items-center justify-center">
+              <Image
+                src={selectedCertificate.image}
+                alt={selectedCertificate.name}
+                width={1600}
+                height={1100}
+                className="max-h-[85vh] w-full rounded-lg object-contain"
+                sizes="95vw"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </main>
   );
 }
