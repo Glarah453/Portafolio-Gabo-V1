@@ -27,12 +27,19 @@ type Language = "es" | "en";
 
 const content = {
   es: {
+    // navigation: [
+    //   { label: "Inicio", href: "#home" },
+    //   { label: "Sobre mí", href: "#about" },
+    //   { label: "Experiencia", href: "#experience" },
+    //   { label: "Habilidades", href: "#skills" },
+    //   { label: "Proyectos", href: "#projects" },
+    //   { label: "Publicaciones", href: "#publications" },
+    //   { label: "Contacto", href: "#contact" },
+    // ],
     navigation: [
       { label: "Inicio", href: "#home" },
       { label: "Sobre mí", href: "#about" },
-      { label: "Experiencia", href: "#experience" },
-      { label: "Habilidades", href: "#skills" },
-      { label: "Proyectos", href: "#projects" },
+      { label: "Portafolio", href: "#portfolio" },
       { label: "Publicaciones", href: "#publications" },
       { label: "Contacto", href: "#contact" },
     ],
@@ -78,12 +85,19 @@ const content = {
     footer: "Diseñado y desarrollado por Gabriel Lara.",
   },
   en: {
+    // navigation: [
+    //   { label: "Home", href: "#home" },
+    //   { label: "About", href: "#about" },
+    //   { label: "Experience", href: "#experience" },
+    //   { label: "Skills", href: "#skills" },
+    //   { label: "Projects", href: "#projects" },
+    //   { label: "Publications", href: "#publications" },
+    //   { label: "Contact", href: "#contact" },
+    // ],
     navigation: [
       { label: "Home", href: "#home" },
       { label: "About", href: "#about" },
-      { label: "Experience", href: "#experience" },
-      { label: "Skills", href: "#skills" },
-      { label: "Projects", href: "#projects" },
+      { label: "Portfolio", href: "#portfolio" },
       { label: "Publications", href: "#publications" },
       { label: "Contact", href: "#contact" },
     ],
