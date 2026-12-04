@@ -405,24 +405,24 @@ const experience = [
 const certificates = [
   {
     number: "01",
-    image: "/images/certificates/certificado-1.png",
+    image: "/images/certificates/Certificado Curso completo de Machine Learning Data Science en Python.png",
   },
   {
     number: "02",
-    image: "/images/certificates/certificado-2.png",
+    image: "/images/certificates/Curso completo de Inteligencia Artificial con Python.png",
   },
   {
     number: "03",
-    image: "/images/certificates/certificado-3.png",
+    image: "/images/certificates/Certificado Aprende Javascript ES9, HTML, CSS3 y NodeJS desde cero.png",
   },
   {
     number: "04",
-    image: "/images/certificates/certificado-4.png",
+    image: "/images/certificates/Certificado Python sin fronteras HTML, CSS, Flask y MySQL.png",
   },
-  {
-    number: "05",
-    image: "/images/certificates/certificado-5.png",
-  },
+  // {
+  //   number: "05",
+  //   image: "/images/certificates/certificado-5.png",
+  // },
 ];
 
 
