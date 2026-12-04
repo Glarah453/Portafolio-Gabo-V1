@@ -437,6 +437,9 @@ export default function PortfolioHome({
   const [menuOpen, setMenuOpen] = useState(false);
   const [portfolioTab, setPortfolioTab] = useState<PortfolioTab>("projects");
 
+  const [selectedCertificate, setSelectedCertificate] =
+    useState<(typeof certificates)[number] | null>(null);
+
   const t = content[language];
 
   return (
@@ -845,17 +848,16 @@ export default function PortfolioHome({
           {portfolioTab === "certificates" && (
             <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
               {certificates.map((certificate) => (
-                <a
+                <button
                   key={certificate.number}
-                  href={certificate.image}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group overflow-hidden rounded-xl border border-border bg-surface p-3 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60"
+                  type="button"
+                  onClick={() => setSelectedCertificate(certificate)}
+                  className="group overflow-hidden rounded-xl border border-border bg-surface p-3 text-left transition-all duration-300 hover:-translate-y-1 hover:border-accent/60"
                 >
                   <div className="relative aspect-[1.4/1] overflow-hidden rounded-lg bg-background">
                     <Image
                       src={certificate.image}
-                      alt={`Certificate ${certificate.number}`}
+                      alt={certificate.name}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="object-contain transition-transform duration-500 group-hover:scale-105"
@@ -863,17 +865,15 @@ export default function PortfolioHome({
                   </div>
 
                   <div className="flex items-center justify-between px-2 py-4">
-                    <span className="text-xs font-semibold text-muted">
-                      {language === "es"
-                        ? `Certificado ${certificate.name}`
-                        : `Certificate ${certificate.name}`}
+                    <span className="text-xs font-semibold text-muted transition-colors group-hover:text-white">
+                      {certificate.name}
                     </span>
 
-                    <span className="text-sm text-accent-highlight transition-transform group-hover:translate-x-1">
+                    <span className="text-sm text-accent-highlight">
                       ↗
                     </span>
                   </div>
-                </a>
+                </button>
               ))}
             </div>
           )}
