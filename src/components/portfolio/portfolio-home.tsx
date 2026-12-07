@@ -576,31 +576,55 @@ export default function PortfolioHome({
             {/*     </p> */}
             {/*   </div> */}
             {/* </div> */}
+
+            {/* <motion.div */}
+            {/*   className="relative flex h-72 w-72 cursor-pointer items-center justify-center rounded-full border border-accent/30 bg-gradient-to-br from-surface-elevated to-background shadow-2xl shadow-accent/10" */}
+            {/*   whileHover={{ */}
+            {/*     scale: 1.12, */}
+            {/*     rotate: 2, */}
+            {/*   }} */}
+            {/*   whileTap={{ */}
+            {/*     scale: 1.04, */}
+            {/*   }} */}
+            {/*   transition={{ */}
+            {/*     type: "spring", */}
+            {/*     stiffness: 220, */}
+            {/*     damping: 16, */}
+            {/*   }} */}
+            {/* > */}
+            {/*   <div className="absolute inset-5 rounded-full border border-white/[0.06]" /> */}
+            {/**/}
+            {/*   <div className="text-center"> */}
+            {/*     <span className="text-8xl font-bold tracking-tighter text-gradient"> */}
+            {/*       GL. */}
+            {/*     </span> */}
+            {/**/}
+            {/*     <p className="mt-3 text-xs uppercase tracking-[0.3em] text-muted"> */}
+            {/*       Data & Technology */}
+            {/*     </p> */}
+            {/*   </div> */}
+            {/* </motion.div> */}
             <motion.div
-              className="relative flex h-72 w-72 cursor-pointer items-center justify-center rounded-full border border-accent/30 bg-gradient-to-br from-surface-elevated to-background shadow-2xl shadow-accent/10"
-              whileHover={{
-                scale: 1.12,
-                rotate: 2,
-              }}
-              whileTap={{
-                scale: 1.04,
-              }}
-              transition={{
-                type: "spring",
-                stiffness: 220,
-                damping: 16,
-              }}
+              initial={{ opacity: 0, scale: 0.92, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
+              className="relative flex items-center justify-center w-full"
             >
-              <div className="absolute inset-5 rounded-full border border-white/[0.06]" />
+              {/* Animación principal */}
+              <img
+                src="/images/hero/hero-animation.gif"
+                alt="Animación tecnológica del portafolio"
+                // className="w-full h-auto object-contain"
+                className="w-[356px] h-[356px] md:w-[582px] md:h-[582px] object-contain"
+              />
 
-              <div className="text-center">
-                <span className="text-8xl font-bold tracking-tighter text-gradient">
-                  GL.
-                </span>
-
-                <p className="mt-3 text-xs uppercase tracking-[0.3em] text-muted">
-                  Data & Technology
-                </p>
+              {/* Insignia GL */}
+              <div className="absolute bottom-[5%] right-[5%] z-10">
+                <div className="flex items-center justify-center w-14 h-14 rounded-xl border border-[#9F1239]/40 bg-[#121014]/90 backdrop-blur-md shadow-lg shadow-[#9F1239]/20">
+                  <span className="text-xl font-bold tracking-tighter text-[#F4F0F1]">
+                    GL.
+                  </span>
+                </div>
               </div>
             </motion.div>
           </div>
