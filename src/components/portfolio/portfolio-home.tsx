@@ -605,9 +605,21 @@ export default function PortfolioHome({
             {/*   </div> */}
             {/* </motion.div> */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.92, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
+                initial={{ opacity: 0, scale: 0.92, y: 20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                whileHover={{
+                  scale: 1.04,
+                  y: -6,
+                  rotate: 2,
+                  filter: "drop-shadow(0px 0px 25px rgba(159, 18, 57, 0.35))",
+                }}
+                whileTap={{
+                  scale: 1.04,
+                }}
+                transition={{
+                  duration: 0.35,
+                  ease: "easeOut",
+                }}
               className="relative flex items-center justify-center w-full"
             >
               {/* Animación principal */}
