@@ -35,7 +35,7 @@ export default function Reveal({
       }
       viewport={{
         once: false,
-        amount: 0.2,
+        amount: 0.4,
       }}
       transition={{
         duration: 0.7,
