@@ -17,6 +17,7 @@ import {
   SiFastapi,
   SiGit,
 } from "react-icons/si";
+import Reveal from "@/components/portfolio/reveal";
 
 
 interface PortfolioHomeProps {
