@@ -562,7 +562,7 @@ export default function PortfolioHome({
             </div>
           </div>
 
-          <div className="relative hidden lg:flex lg:justify-center">
+          <div className="relative flex justify-center lg:justify-center">
             <div className="absolute inset-0 rounded-full bg-accent/10 blur-3xl" />
 
             {/* <div className="relative flex h-72 w-72 items-center justify-center rounded-full border border-accent/30 bg-gradient-to-br from-surface-elevated to-background shadow-2xl shadow-accent/10"> */}
@@ -577,59 +577,27 @@ export default function PortfolioHome({
             {/*   </div> */}
             {/* </div> */}
 
-            {/* <motion.div */}
-            {/*   className="relative flex h-72 w-72 cursor-pointer items-center justify-center rounded-full border border-accent/30 bg-gradient-to-br from-surface-elevated to-background shadow-2xl shadow-accent/10" */}
-            {/*   whileHover={{ */}
-            {/*     scale: 1.12, */}
-            {/*     rotate: 2, */}
-            {/*   }} */}
-            {/*   whileTap={{ */}
-            {/*     scale: 1.04, */}
-            {/*   }} */}
-            {/*   transition={{ */}
-            {/*     type: "spring", */}
-            {/*     stiffness: 220, */}
-            {/*     damping: 16, */}
-            {/*   }} */}
-            {/* > */}
-            {/*   <div className="absolute inset-5 rounded-full border border-white/[0.06]" /> */}
-            {/**/}
-            {/*   <div className="text-center"> */}
-            {/*     <span className="text-8xl font-bold tracking-tighter text-gradient"> */}
-            {/*       GL. */}
-            {/*     </span> */}
-            {/**/}
-            {/*     <p className="mt-3 text-xs uppercase tracking-[0.3em] text-muted"> */}
-            {/*       Data & Technology */}
-            {/*     </p> */}
-            {/*   </div> */}
-            {/* </motion.div> */}
             <motion.div
-                initial={{ opacity: 0, scale: 0.92, y: 20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                whileHover={{
-                  scale: 1.04,
-                  y: -6,
-                  rotate: 2,
-                  filter: "drop-shadow(0px 0px 25px rgba(159, 18, 57, 0.35))",
-                }}
-                whileTap={{
-                  scale: 1.04,
-                }}
-                transition={{
-                  duration: 0.35,
-                  ease: "easeOut",
-                }}
-              className="relative flex items-center justify-center w-full"
+              initial={{ opacity: 0, scale: 0.92, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              whileHover={{
+                scale: 1.12,
+                y: -6,
+                rotate: 2,
+                filter: "drop-shadow(0px 0px 25px rgba(159, 18, 57, 0.35))",
+              }}
+              whileTap={{ scale: 1.04 }}
+              transition={{ duration: 0.35, ease: "easeOut" }}
+              className="relative flex items-center justify-center w-full min-w-0 shrink-0 overflow-visible"
             >
-              {/* Animación principal */}
               <img
                 src="/images/hero/hero-animation.gif"
                 alt="Animación tecnológica del portafolio"
-                className="!w-[356.4px] !h-[356.4px] md:!w-[582.4px] md:!h-[582.4px] max-w-none object-contain"
+                width={582}
+                height={582}
+                className="block w-[356px] h-[356px] md:w-[582px] md:h-[582px] max-w-none object-contain"
               />
 
-              {/* Insignia GL */}
               <div className="absolute bottom-[5%] right-[5%] z-10">
                 <div className="flex items-center justify-center w-14 h-14 rounded-xl border border-[#9F1239]/40 bg-[#121014]/90 backdrop-blur-md shadow-lg shadow-[#9F1239]/20">
                   <span className="text-xl font-bold tracking-tighter text-[#F4F0F1]">
@@ -638,6 +606,44 @@ export default function PortfolioHome({
                 </div>
               </div>
             </motion.div>
+
+            {/* <motion.div */}
+            {/*     initial={{ opacity: 0, scale: 0.92, y: 20 }} */}
+            {/*     animate={{ opacity: 1, scale: 1, y: 0 }} */}
+            {/*     whileHover={{ */}
+            {/*       scale: 1.12, */}
+            {/*       y: -6, */}
+            {/*       rotate: 2, */}
+            {/*       filter: "drop-shadow(0px 0px 25px rgba(159, 18, 57, 0.35))", */}
+            {/*     }} */}
+            {/*     whileTap={{ */}
+            {/*       scale: 1.04, */}
+            {/*     }} */}
+            {/*     transition={{ */}
+            {/*       duration: 0.35, */}
+            {/*       ease: "easeOut", */}
+            {/*       // type: "spring", */}
+            {/*       // stiffness: 220, */}
+            {/*       // damping: 16, */}
+            {/*     }} */}
+            {/*   className="relative flex items-center justify-center w-full" */}
+            {/* > */}
+              {/* Animación principal */}
+            {/*   <img */}
+            {/*     src="/images/hero/hero-animation.gif" */}
+            {/*     alt="Animación tecnológica del portafolio" */}
+            {/*     className="!w-[356px] !h-[356px] md:!w-[582px] md:!h-[582px] max-w-none object-contain" */}
+            {/*   /> */}
+            {/**/}
+              {/* Insignia GL */}
+            {/*   <div className="absolute bottom-[5%] right-[5%] z-10"> */}
+            {/*     <div className="flex items-center justify-center w-14 h-14 rounded-xl border border-[#9F1239]/40 bg-[#121014]/90 backdrop-blur-md shadow-lg shadow-[#9F1239]/20"> */}
+            {/*       <span className="text-xl font-bold tracking-tighter text-[#F4F0F1]"> */}
+            {/*         GL. */}
+            {/*       </span> */}
+            {/*     </div> */}
+            {/*   </div> */}
+            {/* </motion.div> */}
           </div>
         </div>
 
