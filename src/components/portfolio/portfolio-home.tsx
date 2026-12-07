@@ -614,8 +614,7 @@ export default function PortfolioHome({
               <img
                 src="/images/hero/hero-animation.gif"
                 alt="Animación tecnológica del portafolio"
-                // className="w-full h-auto object-contain"
-                className="w-[356px] h-[356px] md:w-[582px] md:h-[582px] object-contain"
+                className="!w-[356.4px] !h-[356.4px] md:!w-[582.4px] md:!h-[582.4px] max-w-none object-contain"
               />
 
               {/* Insignia GL */}
