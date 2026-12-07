@@ -585,49 +585,51 @@ export default function PortfolioHome({
         id="about"
         className="border-t border-border px-6 py-28 lg:px-10"
       >
-        <div className="mx-auto max-w-7xl">
-          <p className="mb-6 text-xs font-semibold tracking-[0.25em] text-accent-highlight">
-            {t.aboutLabel}
-          </p>
+        <Reveal>
+          <div className="mx-auto max-w-7xl">
+            <p className="mb-6 text-xs font-semibold tracking-[0.25em] text-accent-highlight">
+              {t.aboutLabel}
+            </p>
 
-          <div className="grid gap-12 md:grid-cols-[1.1fr_0.9fr] md:gap-20">
-            <div>
-              <h2 className="max-w-xl text-4xl font-bold leading-tight sm:text-5xl">
-                {t.aboutTitle}
-              </h2>
+            <div className="grid gap-12 md:grid-cols-[1.1fr_0.9fr] md:gap-20">
+              <div>
+                <h2 className="max-w-xl text-4xl font-bold leading-tight sm:text-5xl">
+                  {t.aboutTitle}
+                </h2>
 
-              <p className="mt-7 text-base leading-9 text-muted">
-                {t.aboutDescription}
-              </p>
+                <p className="mt-7 text-base leading-9 text-muted">
+                  {t.aboutDescription}
+                </p>
 
-              <a
-                href="/files/cv-gabriel-lara-es.pdf"
-                download
-                className="mt-9 inline-flex items-center gap-3 rounded-lg bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-all hover:bg-accent-highlight hover:shadow-lg hover:shadow-accent/20"
-              >
-                <span>{t.cvButton}</span>
-                <span>↓</span>
-              </a>
-            </div>
-
-            <div className="flex flex-col justify-center gap-4">
-              {t.aboutHighlights.map((highlight, index) => (
-                <div
-                  key={highlight}
-                  className="flex items-center gap-5 rounded-xl border border-border bg-surface p-5 transition-colors hover:border-accent/60"
+                <a
+                  href="/files/cv-gabriel-lara-es.pdf"
+                  download
+                  className="mt-9 inline-flex items-center gap-3 rounded-lg bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-all hover:bg-accent-highlight hover:shadow-lg hover:shadow-accent/20"
                 >
-                  <span className="text-sm font-bold text-accent-highlight">
-                    0{index + 1}
-                  </span>
+                  <span>{t.cvButton}</span>
+                  <span>↓</span>
+                </a>
+              </div>
 
-                  <p className="text-sm font-medium text-white">
-                    {highlight}
-                  </p>
-                </div>
-              ))}
+              <div className="flex flex-col justify-center gap-4">
+                {t.aboutHighlights.map((highlight, index) => (
+                  <div
+                    key={highlight}
+                    className="flex items-center gap-5 rounded-xl border border-border bg-surface p-5 transition-colors hover:border-accent/60"
+                  >
+                    <span className="text-sm font-bold text-accent-highlight">
+                      0{index + 1}
+                    </span>
+
+                    <p className="text-sm font-medium text-white">
+                      {highlight}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Experience */}
