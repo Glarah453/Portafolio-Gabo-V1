@@ -17,6 +17,7 @@ import {
   SiFastapi,
   SiGit,
 } from "react-icons/si";
+import { motion } from "motion/react";
 import Reveal from "@/components/portfolio/reveal";
 
 
