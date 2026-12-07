@@ -18,6 +18,7 @@ import {
   SiGit,
 } from "react-icons/si";
 import { motion } from "motion/react";
+import WelcomeScreen from "@/components/portfolio/welcome-screen";
 import Reveal from "@/components/portfolio/reveal";
 
 
