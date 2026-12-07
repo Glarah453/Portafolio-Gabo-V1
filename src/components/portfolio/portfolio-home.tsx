@@ -447,6 +447,8 @@ export default function PortfolioHome({
 
   return (
     <main className="min-h-screen overflow-hidden bg-background">
+      <WelcomeScreen language={language} />
+
       {/* Navigation */}
       <header className="fixed top-0 z-50 w-full border-b border-white/[0.06] bg-background/85 backdrop-blur-xl">
         <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-10">
