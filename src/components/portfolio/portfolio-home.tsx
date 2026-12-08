@@ -542,21 +542,21 @@ export default function PortfolioHome({
               {t.secondaryRole}
             </p>
 
-            <p className="mt-7 max-w-2xl text-base leading-8 text-muted">
+            <p className="mt-4 max-w-2xl text-sm leading-6 text-muted lg:mt-7 lg:text-base lg:leading-8">
               {t.description}
             </p>
 
-            <div className="mt-10 flex flex-wrap gap-4">
+            <div className="mt-6 flex flex-wrap gap-3 lg:mt-10 lg:gap-4">
               <a
                 href="#portfolio"
-                className="rounded-lg bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-all hover:bg-accent-highlight hover:shadow-lg hover:shadow-accent/20"
+                className="rounded-lg bg-accent px-6 py-3.5 text-xs lg:text-sm font-semibold text-white transition-all hover:bg-accent-highlight hover:shadow-lg hover:shadow-accent/20"
               >
                 {t.projectsButton} ↗
               </a>
 
               <a
                 href="#contact"
-                className="rounded-lg border border-border px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:border-accent-highlight hover:bg-surface"
+                className="rounded-lg border border-border px-6 py-3.5 text-xs lg:text-sm font-semibold text-white transition-colors hover:border-accent-highlight hover:bg-surface"
               >
                 {t.contactButton}
               </a>
