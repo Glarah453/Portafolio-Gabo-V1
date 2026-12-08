@@ -982,7 +982,7 @@ export default function PortfolioHome({
                       return (
                         <div
                           key={skill.name}
-                          className="group flex min-h-32 flex-col items-center justify-center gap-3 rounded-xl border border-border bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:bg-surface-elevated"
+                          className="group flex min-h-28 flex-col items-center justify-center gap-2 rounded-xl border border-border bg-surface p-3 lg:min-h-32 lg:gap-3 lg:p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:bg-surface-elevated"
                         >
                           <div className="flex h-12 w-12 items-center justify-center text-muted transition-colors group-hover:text-accent-highlight">
                             {Icon ? (
@@ -994,7 +994,7 @@ export default function PortfolioHome({
                             )}
                           </div>
 
-                          <span className="text-center mb-5 text-xs text-muted lg:mb-6 lg:text-sm transition-colors group-hover:text-white">
+                          <span className="text-center text-[11px] font-semibold text-muted lg:mb-6 lg:text-xs transition-colors group-hover:text-white">
                             {skill.name}
                           </span>
                         </div>
