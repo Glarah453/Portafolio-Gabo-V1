@@ -822,7 +822,7 @@ export default function PortfolioHome({
               <button
                 key={tab.id}
                 onClick={() => setPortfolioTab(tab.id)}
-                className={`flex min-h-16 flex-col items-center justify-center gap-1 rounded-lg px-2 py-3 text-xs font-semibold transition-all duration-300 sm:flex-row sm:gap-3 sm:text-sm ${
+                className={`flex min-h-14 flex-col items-center justify-center gap-1 rounded-lg px-1.5 py-2 text-[10px] font-semibold transition-all duration-300 sm:flex-row sm:gap-2 sm:text-xs lg:min-h-16 lg:px-2 lg:py-3 lg:text-sm ${
                   portfolioTab === tab.id
                     ? "bg-accent text-white shadow-lg shadow-accent/20"
                     : "text-muted hover:bg-surface-elevated hover:text-white"
