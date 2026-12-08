@@ -511,9 +511,10 @@ export default function PortfolioHome({
       {/* Hero */}
       <section
         id="home"
-        className="hero-glow portfolio-grid relative flex min-h-screen items-center px-6 pt-24 lg:px-10"
+        className="hero-glow portfolio-grid relative flex min-h-screen items-center px-5 pt-20 lg:px-10 lg:pt-24"
       >
-        <div className="mx-auto grid w-full max-w-7xl items-center gap-16 py-24 lg:grid-cols-[1.4fr_0.6fr]">
+        {/* <div className="mx-auto grid w-full max-w-7xl items-center gap-16 py-24 lg:grid-cols-[1.4fr_0.6fr]"> */}
+        <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 py-16 lg:grid-cols-[1.4fr_0.6fr] lg:gap-16 lg:py-24">
           <div>
             <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-accent/40 bg-accent/10 px-4 py-2">
               <span className="h-2 w-2 animate-pulse rounded-full bg-accent-highlight" />
@@ -595,7 +596,7 @@ export default function PortfolioHome({
                 alt="Animación tecnológica del portafolio"
                 width={582}
                 height={582}
-                className="block w-[356px] h-[356px] md:w-[582px] md:h-[582px] max-w-none object-contain"
+                className="block !w-[280px] !h-[280px] min-[400px]:!w-[356px] min-[400px]:!h-[356px] md:!w-[582px] md:!h-[582px] max-w-none object-contain"
               />
 
               <div className="absolute bottom-[5%] right-[5%] z-10">
