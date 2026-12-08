@@ -792,11 +792,11 @@ export default function PortfolioHome({
             {t.projectsLabel}
           </p>
 
-          <h2 className="text-4xl font-bold sm:text-5xl">
+          <h2 className="text-2xl font-bold sm:text-3xl lg:text-5xl">
             {t.projectsTitle}
           </h2>
 
-          <p className="mt-5 max-w-2xl leading-8 text-muted">
+          <p className="mt-4 max-w-2xl text-sm leading-6 text-muted lg:mt-5 lg:text-base lg:leading-8">
             {t.projectsDescription}
           </p>
 
@@ -860,15 +860,15 @@ export default function PortfolioHome({
                   </div>
 
                   <div className="p-6">
-                    <p className="text-xs font-medium uppercase tracking-wide text-accent-highlight">
+                    <p className="text-[10px] font-medium uppercase tracking-wide text-accent-highlight lg:text-xs">
                       {project.category}
                     </p>
 
-                    <h3 className="mt-3 text-xl font-bold">
+                    <h3 className="mt-3 text-lg font-bold lg:text-xl">
                       {project.title}
                     </h3>
 
-                    <p className="mt-4 min-h-28 text-sm leading-7 text-muted">
+                    <p className="mt-3 min-h-0 text-xs leading-6 text-muted lg:mt-4 lg:min-h-28 lg:text-sm lg:leading-7">
                       {project.description[language]}
                     </p>
 
@@ -941,7 +941,7 @@ export default function PortfolioHome({
                   </div>
 
                   <div className="flex items-center justify-between px-2 py-4">
-                    <span className="text-xs font-semibold text-muted transition-colors group-hover:text-white">
+                    <span className="text-[11px] font-semibold text-muted lg:text-xs transition-colors group-hover:text-white">
                       {certificate.name}
                     </span>
 
@@ -988,13 +988,13 @@ export default function PortfolioHome({
                             {Icon ? (
                               <Icon size={38} />
                             ) : (
-                              <span className="text-xl font-bold tracking-tight">
+                              <span className="text-base font-bold lg:text-xl tracking-tight">
                                 {skill.abbreviation}
                               </span>
                             )}
                           </div>
 
-                          <span className="text-center text-xs font-semibold text-muted transition-colors group-hover:text-white">
+                          <span className="text-center mb-5 text-xs text-muted lg:mb-6 lg:text-sm transition-colors group-hover:text-white">
                             {skill.name}
                           </span>
                         </div>
