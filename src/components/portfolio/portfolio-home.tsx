@@ -656,11 +656,11 @@ export default function PortfolioHome({
       {/* About */}
       <section
         id="about"
-        className="border-t border-border px-6 py-28 lg:px-10"
+        className="border-t border-border px-5 py-16 lg:px-10 lg:py-28"
       >
         <Reveal>
           <div className="mx-auto max-w-7xl">
-            <p className="mb-6 text-xs font-semibold tracking-[0.25em] text-accent-highlight">
+            <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] lg:mb-5 lg:text-xs lg:tracking-[0.25em] text-accent-highlight">
               {t.aboutLabel}
             </p>
 
@@ -785,10 +785,10 @@ export default function PortfolioHome({
       {/* Portfolio */}
       <section
         id="portfolio"
-        className="border-t border-border px-6 py-28 lg:px-10"
+        className="border-t border-border px-5 py-16 lg:px-10 lg:py-28"
       >
         <div className="mx-auto max-w-7xl">
-          <p className="mb-5 text-xs font-semibold tracking-[0.25em] text-accent-highlight">
+          <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] lg:mb-5 lg:text-xs lg:tracking-[0.25em] text-accent-highlight">
             {t.projectsLabel}
           </p>
 
@@ -1009,198 +1009,21 @@ export default function PortfolioHome({
       </section>
 
 
-
-      {/* Skills */}
-      {/* <section */}
-      {/*   id="skills" */}
-      {/*   className="border-t border-border bg-surface/40 px-6 py-28 lg:px-10" */}
-      {/* > */}
-      {/*   <div className="mx-auto max-w-7xl"> */}
-      {/*     <p className="mb-5 text-xs font-semibold tracking-[0.25em] text-accent-highlight"> */}
-      {/*       {t.skillsLabel} */}
-      {/*     </p> */}
-      {/**/}
-      {/*     <h2 className="text-4xl font-bold sm:text-5xl"> */}
-      {/*       {t.skillsTitle} */}
-      {/*     </h2> */}
-      {/**/}
-      {/*     <p className="mt-5 max-w-2xl leading-8 text-muted"> */}
-      {/*       {language === "es" */}
-      {/*         ? "Herramientas y tecnologías que utilizo para desarrollar soluciones basadas en datos, inteligencia artificial y software." */}
-      {/*         : "Tools and technologies I use to build solutions involving data, artificial intelligence and software."} */}
-      {/*     </p> */}
-      {/**/}
-      {/*     <div className="mt-14 grid gap-6 lg:grid-cols-3"> */}
-      {/*       {skillGroups.map((group) => ( */}
-      {/*         <article */}
-      {/*           key={group.number} */}
-      {/*           className="rounded-xl border border-border bg-surface p-7 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60" */}
-      {/*         > */}
-      {/*           <div className="flex items-center justify-between"> */}
-      {/*             <span className="text-sm font-semibold text-accent-highlight"> */}
-      {/*               {group.number} */}
-      {/*             </span> */}
-      {/**/}
-      {/*             <span className="h-px w-12 bg-accent/50" /> */}
-      {/*           </div> */}
-      {/**/}
-      {/*           <h3 className="mt-6 text-xl font-bold"> */}
-      {/*             {group.category[language]} */}
-      {/*           </h3> */}
-      {/**/}
-      {/*           <p className="mt-3 min-h-12 text-sm leading-6 text-muted"> */}
-      {/*             {group.description[language]} */}
-      {/*           </p> */}
-      {/**/}
-      {/*           <div className="mt-7 grid grid-cols-2 gap-3"> */}
-      {/*             {group.skills.map((skill) => { */}
-      {/*               const Icon = skill.icon; */}
-      {/**/}
-      {/*               return ( */}
-      {/*                 <div */}
-      {/*                   key={skill.name} */}
-      {/*                   className="group/skill flex min-h-[76px] items-center gap-3 rounded-lg border border-border bg-background/70 px-3 py-3 transition-all duration-300 hover:border-accent/60 hover:bg-accent/10" */}
-      {/*                 > */}
-      {/*                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-surface-elevated text-muted transition-colors group-hover/skill:text-accent-highlight"> */}
-      {/*                     {Icon ? ( */}
-      {/*                       <Icon size={21} /> */}
-      {/*                     ) : ( */}
-      {/*                       <span className="text-xs font-bold tracking-tight"> */}
-      {/*                         {skill.abbreviation} */}
-      {/*                       </span> */}
-      {/*                     )} */}
-      {/*                   </div> */}
-      {/**/}
-      {/*                   <span className="text-xs font-medium leading-5 text-muted transition-colors group-hover/skill:text-white"> */}
-      {/*                     {skill.name} */}
-      {/*                   </span> */}
-      {/*                 </div> */}
-      {/*               ); */}
-      {/*             })} */}
-      {/*           </div> */}
-      {/*         </article> */}
-      {/*       ))} */}
-      {/*     </div> */}
-      {/*   </div> */}
-      {/* </section> */}
-      {/**/}
-      {/* Projects */}
-      {/* <section */}
-      {/*   id="projects" */}
-      {/*   className="border-t border-border px-6 py-28 lg:px-10" */}
-      {/* > */}
-      {/*   <div className="mx-auto max-w-7xl"> */}
-      {/*     <p className="mb-5 text-xs font-semibold tracking-[0.25em] text-accent-highlight"> */}
-      {/*       {t.projectsLabel} */}
-      {/*     </p> */}
-      {/**/}
-      {/*     <h2 className="text-4xl font-bold sm:text-5xl"> */}
-      {/*       {t.projectsTitle} */}
-      {/*     </h2> */}
-      {/**/}
-      {/*     <p className="mt-5 max-w-2xl leading-8 text-muted"> */}
-      {/*       {t.projectsDescription} */}
-      {/*     </p> */}
-      {/**/}
-      {/*     <div className="mt-14 grid gap-7 lg:grid-cols-2"> */}
-      {/*       {projects.map((project) => ( */}
-      {/*         <article */}
-      {/*           key={project.number} */}
-      {/*           className="group overflow-hidden rounded-xl border border-border bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-accent/60" */}
-      {/*         > */}
-      {/*           <div className="relative aspect-video overflow-hidden bg-background"> */}
-      {/*             <Image */}
-      {/*               src={project.image} */}
-      {/*               alt={project.title} */}
-      {/*               fill */}
-      {/*               sizes="(max-width: 1024px) 100vw, 50vw" */}
-      {/*               className="object-cover transition-transform duration-500 group-hover:scale-105" */}
-      {/*             /> */}
-      {/**/}
-      {/*             <div className="absolute inset-0 bg-gradient-to-t from-background/50 to-transparent" /> */}
-      {/**/}
-      {/*             <span className="absolute left-5 top-5 rounded-md border border-white/10 bg-background/80 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur"> */}
-      {/*               {project.number} */}
-      {/*             </span> */}
-      {/*           </div> */}
-      {/**/}
-      {/*           <div className="p-7"> */}
-      {/*             <p className="text-xs font-medium uppercase tracking-wide text-accent-highlight"> */}
-      {/*               {project.category} */}
-      {/*             </p> */}
-      {/**/}
-      {/*             <h3 className="mt-3 text-2xl font-bold"> */}
-      {/*               {project.title} */}
-      {/*             </h3> */}
-      {/**/}
-      {/*             <p className="mt-5 min-h-24 text-sm leading-7 text-muted"> */}
-      {/*               {project.description[language]} */}
-      {/*             </p> */}
-      {/**/}
-      {/*             <div className="mt-6 flex flex-wrap gap-2"> */}
-      {/*               {project.technologies.map((technology) => ( */}
-      {/*                 <span */}
-      {/*                   key={technology} */}
-      {/*                   className="rounded-md border border-border bg-background px-2.5 py-1.5 text-xs text-muted" */}
-      {/*                 > */}
-      {/*                   {technology} */}
-      {/*                 </span> */}
-      {/*               ))} */}
-      {/*             </div> */}
-      {/**/}
-      {/*             <div className="mt-8 flex flex-wrap gap-3"> */}
-      {/*               {project.demoUrl && ( */}
-      {/*                 <a */}
-      {/*                   href={project.demoUrl} */}
-      {/*                   target="_blank" */}
-      {/*                   rel="noopener noreferrer" */}
-      {/*                   className="rounded-lg bg-accent px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-accent-highlight" */}
-      {/*                 > */}
-      {/*                   Live Demo ↗ */}
-      {/*                 </a> */}
-      {/*               )} */}
-      {/**/}
-      {/*               {project.githubUrl && ( */}
-      {/*                 <a */}
-      {/*                   href={project.githubUrl} */}
-      {/*                   target="_blank" */}
-      {/*                   rel="noopener noreferrer" */}
-      {/*                   className="rounded-lg border border-border px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:border-accent-highlight" */}
-      {/*                 > */}
-      {/*                   GitHub ↗ */}
-      {/*                 </a> */}
-      {/*               )} */}
-      {/**/}
-      {/*               {!project.demoUrl && !project.githubUrl && ( */}
-      {/*                 <span className="rounded-lg border border-accent/30 bg-accent/10 px-4 py-2.5 text-xs font-medium text-rose-200"> */}
-      {/*                   {language === "es" */}
-      {/*                     ? "Proyecto de investigación" */}
-      {/*                     : "Research project"} */}
-      {/*                 </span> */}
-      {/*               )} */}
-      {/*             </div> */}
-      {/*           </div> */}
-      {/*         </article> */}
-      {/*       ))} */}
-      {/*     </div> */}
-      {/*   </div> */}
-      {/* </section> */}
-
       {/* Publications */}
       <section
         id="publications"
-        className="border-t border-border bg-surface/40 px-6 py-28 lg:px-10"
+        className="border-t border-border bg-surface/40 px-5 py-16 lg:px-10 lg:py-28"
       >
         <div className="mx-auto max-w-7xl">
-          <p className="mb-5 text-xs font-semibold tracking-[0.25em] text-accent-highlight">
+          <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] lg:mb-5 lg:text-xs lg:tracking-[0.25em] text-accent-highlight">
             {t.publicationsLabel}
           </p>
 
-          <h2 className="max-w-3xl text-4xl font-bold sm:text-5xl">
+          <h2 className="max-w-3xl text-2xl font-bold sm:text-3xl lg:text-5xl">
             {t.publicationsTitle}
           </h2>
 
-          <p className="mt-5 max-w-2xl leading-8 text-muted">
+          <p className="mt-4 max-w-2xl text-sm leading-6 text-muted lg:mt-5 lg:text-base lg:leading-8">
             {t.publicationsDescription}
           </p>
 
@@ -1208,7 +1031,7 @@ export default function PortfolioHome({
             {publications.map((publication) => (
               <article
                 key={publication.number}
-                className="group rounded-xl border border-border bg-surface p-7 transition-all duration-300 hover:border-accent/60 md:p-9"
+                className="group rounded-xl border border-border bg-surface p-4 transition-all duration-300 hover:border-accent/60 md:p-9"
               >
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <span className="text-sm font-semibold text-accent-highlight">
@@ -1220,11 +1043,11 @@ export default function PortfolioHome({
                   </span>
                 </div>
 
-                <h3 className="mt-7 max-w-5xl text-xl font-bold leading-relaxed transition-colors group-hover:text-rose-200 md:text-2xl">
+                <h3 className="mt-5 max-w-5xl text-base font-bold leading-relaxed transition-colors group-hover:text-rose-200 md:mt-7 md:text-2xl">
                   {publication.title}
                 </h3>
 
-                <div className="mt-5 flex flex-wrap items-center gap-2 text-sm text-muted">
+                <div className="mt-5 flex flex-wrap items-center gap-2 text-xs text-muted lg:text-sm">
                   <span className="font-medium text-white">
                     {publication.journal}
                   </span>
@@ -1239,7 +1062,7 @@ export default function PortfolioHome({
                       : "My contribution"}
                   </p>
 
-                  <p className="max-w-4xl text-sm leading-7 text-muted">
+                  <p className="max-w-4xl text-xs leading-6 text-muted lg:text-sm lg:leading-7">
                     {publication.contribution[language]}
                   </p>
                 </div>
@@ -1248,7 +1071,7 @@ export default function PortfolioHome({
                   href={publication.doi}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-rose-200 transition-colors hover:text-accent-highlight"
+                  className="mt-8 inline-flex items-center gap-2 text-xs font-semibold lg:text-sm text-rose-200 transition-colors hover:text-accent-highlight"
                 >
                   View publication <span>↗</span>
                 </a>
@@ -1261,18 +1084,18 @@ export default function PortfolioHome({
       {/* Contact */}
       <section
         id="contact"
-        className="hero-glow border-t border-border px-6 py-28 lg:px-10"
+        className="hero-glow border-t border-border px-5 py-16 lg:px-10 lg:py-28"
       >
         <div className="mx-auto max-w-7xl">
           <p className="mb-5 text-xs font-semibold tracking-[0.25em] text-accent-highlight">
             {t.contactLabel}
           </p>
 
-          <h2 className="max-w-3xl text-4xl font-bold leading-tight sm:text-6xl">
+          <h2 className="max-w-3xl text-2xl font-bold leading-tight sm:text-3xl lg:text-6xl">
             {t.contactTitle}
           </h2>
 
-          <p className="mt-7 max-w-2xl leading-8 text-muted">
+          <p className="mt-5 max-w-2xl text-sm leading-6 text-muted lg:mt-7 lg:text-base lg:leading-8">
             {t.contactDescription}
           </p>
         </div>
