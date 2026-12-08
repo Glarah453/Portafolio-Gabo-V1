@@ -608,43 +608,6 @@ export default function PortfolioHome({
               </div>
             </motion.div>
 
-            {/* <motion.div */}
-            {/*     initial={{ opacity: 0, scale: 0.92, y: 20 }} */}
-            {/*     animate={{ opacity: 1, scale: 1, y: 0 }} */}
-            {/*     whileHover={{ */}
-            {/*       scale: 1.12, */}
-            {/*       y: -6, */}
-            {/*       rotate: 2, */}
-            {/*       filter: "drop-shadow(0px 0px 25px rgba(159, 18, 57, 0.35))", */}
-            {/*     }} */}
-            {/*     whileTap={{ */}
-            {/*       scale: 1.04, */}
-            {/*     }} */}
-            {/*     transition={{ */}
-            {/*       duration: 0.35, */}
-            {/*       ease: "easeOut", */}
-            {/*       // type: "spring", */}
-            {/*       // stiffness: 220, */}
-            {/*       // damping: 16, */}
-            {/*     }} */}
-            {/*   className="relative flex items-center justify-center w-full" */}
-            {/* > */}
-              {/* Animación principal */}
-            {/*   <img */}
-            {/*     src="/images/hero/hero-animation.gif" */}
-            {/*     alt="Animación tecnológica del portafolio" */}
-            {/*     className="!w-[356px] !h-[356px] md:!w-[582px] md:!h-[582px] max-w-none object-contain" */}
-            {/*   /> */}
-            {/**/}
-              {/* Insignia GL */}
-            {/*   <div className="absolute bottom-[5%] right-[5%] z-10"> */}
-            {/*     <div className="flex items-center justify-center w-14 h-14 rounded-xl border border-[#9F1239]/40 bg-[#121014]/90 backdrop-blur-md shadow-lg shadow-[#9F1239]/20"> */}
-            {/*       <span className="text-xl font-bold tracking-tighter text-[#F4F0F1]"> */}
-            {/*         GL. */}
-            {/*       </span> */}
-            {/*     </div> */}
-            {/*   </div> */}
-            {/* </motion.div> */}
           </div>
         </div>
 
