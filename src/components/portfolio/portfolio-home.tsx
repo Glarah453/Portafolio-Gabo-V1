@@ -599,17 +599,71 @@ export default function PortfolioHome({
       </section>
 
       {/* About */}
+      {/* <section */}
+      {/*   id="about" */}
+      {/*   className="border-t border-border px-5 py-16 lg:px-10 lg:py-28" */}
+      {/* > */}
+      {/*   <Reveal> */}
+      {/*     <div className="mx-auto max-w-7xl"> */}
+      {/*       <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] lg:mb-5 lg:text-xs lg:tracking-[0.25em] text-accent-highlight"> */}
+      {/*         {t.aboutLabel} */}
+      {/*       </p> */}
+      {/**/}
+      {/*       <div className="grid gap-12 md:grid-cols-[1.1fr_0.9fr] md:gap-20"> */}
+      {/*         <div> */}
+      {/*           <h2 className="max-w-xl text-2xl font-bold leading-tight sm:text-3xl lg:text-5xl"> */}
+      {/*             {t.aboutTitle} */}
+      {/*           </h2> */}
+      {/**/}
+      {/*           <p className="mt-5 text-sm leading-7 text-muted lg:mt-7 lg:text-base lg:leading-9"> */}
+      {/*             {t.aboutDescription} */}
+      {/*           </p> */}
+      {/**/}
+      {/*           <a */}
+      {/*             href="/files/cv-gabriel-lara-es.pdf" */}
+      {/*             download */}
+      {/*             className="mt-9 inline-flex items-center gap-3 rounded-lg bg-accent px-5 py-3 text-xs lg:px-6 lg:py-3.5 lg:text-sm font-semibold text-white transition-all hover:bg-accent-highlight hover:shadow-lg hover:shadow-accent/20" */}
+      {/*           > */}
+      {/*             <span>{t.cvButton}</span> */}
+      {/*             <span>↓</span> */}
+      {/*           </a> */}
+      {/*         </div> */}
+      {/**/}
+      {/*         <div className="flex flex-col justify-center gap-4"> */}
+      {/*           {t.aboutHighlights.map((highlight, index) => ( */}
+      {/*             <div */}
+      {/*               key={highlight} */}
+      {/*               className="flex items-center gap-5 rounded-xl border border-border bg-surface p-5 transition-colors hover:border-accent/60" */}
+      {/*             > */}
+      {/*               <span className="text-sm font-bold text-accent-highlight"> */}
+      {/*                 0{index + 1} */}
+      {/*               </span> */}
+      {/**/}
+      {/*               <p className="text-xs font-medium text-white lg:text-sm"> */}
+      {/*                 {highlight} */}
+      {/*               </p> */}
+      {/*             </div> */}
+      {/*           ))} */}
+      {/*         </div> */}
+      {/*       </div> */}
+      {/*     </div> */}
+      {/*   </Reveal> */}
+      {/* </section> */}
+
+      {/* About */}
       <section
         id="about"
         className="border-t border-border px-5 py-16 lg:px-10 lg:py-28"
       >
         <Reveal>
           <div className="mx-auto max-w-7xl">
-            <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] lg:mb-5 lg:text-xs lg:tracking-[0.25em] text-accent-highlight">
+            <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-accent-highlight lg:mb-5 lg:text-xs lg:tracking-[0.25em]">
               {t.aboutLabel}
             </p>
 
-            <div className="grid gap-12 md:grid-cols-[1.1fr_0.9fr] md:gap-20">
+            {/* About content + profile */}
+            <div className="grid items-center gap-10 md:grid-cols-[1fr_auto] lg:gap-16">
+              {/* Description */}
               <div>
                 <h2 className="max-w-xl text-2xl font-bold leading-tight sm:text-3xl lg:text-5xl">
                   {t.aboutTitle}
@@ -622,33 +676,155 @@ export default function PortfolioHome({
                 <a
                   href="/files/cv-gabriel-lara-es.pdf"
                   download
-                  className="mt-9 inline-flex items-center gap-3 rounded-lg bg-accent px-5 py-3 text-xs lg:px-6 lg:py-3.5 lg:text-sm font-semibold text-white transition-all hover:bg-accent-highlight hover:shadow-lg hover:shadow-accent/20"
+                  className="mt-7 inline-flex items-center gap-3 rounded-lg bg-accent px-5 py-3 text-xs font-semibold text-white transition-all hover:bg-accent-highlight hover:shadow-lg hover:shadow-accent/20 lg:mt-9 lg:px-6 lg:py-3.5 lg:text-sm"
                 >
                   <span>{t.cvButton}</span>
                   <span>↓</span>
                 </a>
               </div>
 
-              <div className="flex flex-col justify-center gap-4">
-                {t.aboutHighlights.map((highlight, index) => (
-                  <div
-                    key={highlight}
-                    className="flex items-center gap-5 rounded-xl border border-border bg-surface p-5 transition-colors hover:border-accent/60"
-                  >
-                    <span className="text-sm font-bold text-accent-highlight">
-                      0{index + 1}
-                    </span>
+              {/* Profile image + highlights */}
+              <div className="flex flex-col items-center gap-6">
+                <div className="relative">
+                  <div className="absolute inset-0 rounded-full bg-accent/25 blur-3xl" />
 
-                    <p className="text-xs font-medium text-white lg:text-sm">
-                      {highlight}
-                    </p>
+                  <div className="relative h-48 w-48 overflow-hidden rounded-full border border-accent/40 shadow-xl shadow-accent/20 sm:h-56 sm:w-56 lg:h-64 lg:w-64">
+                    <Image
+                      src="/images/perfil/logo-perfil.jpg"
+                      alt={
+                        language === "es"
+                          ? "Fotografía de Gabriel Lara"
+                          : "Portrait of Gabriel Lara"
+                      }
+                      fill
+                      sizes="(max-width: 640px) 192px, (max-width: 1024px) 224px, 256px"
+                      className="object-cover"
+                    />
                   </div>
-                ))}
+                </div>
+
+                <div className="grid w-full max-w-sm gap-3">
+                  {t.aboutHighlights.map((highlight, index) => (
+                    <div
+                      key={highlight}
+                      className="flex items-center gap-4 rounded-xl border border-border bg-surface px-4 py-3 transition-colors hover:border-accent/60"
+                    >
+                      <span className="text-xs font-bold text-accent-highlight">
+                        0{index + 1}
+                      </span>
+
+                      <p className="text-xs font-medium text-white lg:text-sm">
+                        {highlight}
+                      </p>
+                    </div>
+                  ))}
+                </div>
               </div>
+            </div>
+
+            {/* Statistics */}
+            <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3 lg:mt-16">
+              {/* Projects */}
+              <a
+                href="#portfolio"
+                onClick={() => setPortfolioTab("projects")}
+                className="group rounded-xl border border-border bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:bg-surface-elevated sm:p-6"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-accent/15 text-lg text-accent-highlight">
+                    &lt;/&gt;
+                  </div>
+
+                  <span className="text-3xl font-bold text-white">
+                    {projects.length}
+                  </span>
+                </div>
+
+                <p className="mt-5 text-[10px] font-semibold uppercase tracking-wider text-muted lg:text-xs">
+                  {language === "es" ? "Proyectos realizados" : "Total projects"}
+                </p>
+
+                <div className="mt-2 flex items-center justify-between">
+                  <p className="text-xs text-muted">
+                    {language === "es"
+                      ? "Soluciones desarrolladas"
+                      : "Solutions developed"}
+                  </p>
+                  <span className="text-sm text-muted transition-colors group-hover:text-accent-highlight">
+                    ↗
+                  </span>
+                </div>
+              </a>
+
+              {/* Certificates */}
+              <a
+                href="#portfolio"
+                onClick={() => setPortfolioTab("certificates")}
+                className="group rounded-xl border border-border bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:bg-surface-elevated sm:p-6"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-accent/15 text-lg text-accent-highlight">
+                    ◇
+                  </div>
+
+                  <span className="text-3xl font-bold text-white">
+                    {certificates.length}
+                  </span>
+                </div>
+
+                <p className="mt-5 text-[10px] font-semibold uppercase tracking-wider text-muted lg:text-xs">
+                  {language === "es" ? "Certificaciones" : "Certificates"}
+                </p>
+
+                <div className="mt-2 flex items-center justify-between">
+                  <p className="text-xs text-muted">
+                    {language === "es"
+                      ? "Formación y aprendizaje"
+                      : "Learning and development"}
+                  </p>
+                  <span className="text-sm text-muted transition-colors group-hover:text-accent-highlight">
+                    ↗
+                  </span>
+                </div>
+              </a>
+
+              {/* Experience */}
+              <a
+                href="#portfolio"
+                onClick={() => setPortfolioTab("projects")}
+                className="group rounded-xl border border-border bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:bg-surface-elevated sm:p-6"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-accent/15 text-lg text-accent-highlight">
+                    ◎
+                  </div>
+
+                  <span className="text-3xl font-bold text-white">
+                    2+
+                  </span>
+                </div>
+
+                <p className="mt-5 text-[10px] font-semibold uppercase tracking-wider text-muted lg:text-xs">
+                  {language === "es" ? "Años de experiencia" : "Years of experience"}
+                </p>
+
+                <div className="mt-2 flex items-center justify-between">
+                  <p className="text-xs text-muted">
+                    {language === "es"
+                      ? "Trayectoria profesional"
+                      : "Professional journey"}
+                  </p>
+                  <span className="text-sm text-muted transition-colors group-hover:text-accent-highlight">
+                    ↗
+                  </span>
+                </div>
+              </a>
             </div>
           </div>
         </Reveal>
       </section>
+
+      
 
       {/* Experience */}
       {/* <section */}
