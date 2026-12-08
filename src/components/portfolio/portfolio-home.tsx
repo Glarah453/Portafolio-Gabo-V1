@@ -534,7 +534,7 @@ export default function PortfolioHome({
               </span>
             </h1>
 
-            <h2 className="mt-8 text-xl font-semibold leading-relaxed text-white sm:text-2xl">
+            <h2 className="mt-5 text-base font-semibold leading-relaxed text-white sm:text-xl lg:mt-8 lg:text-2xl">
               {t.role}
             </h2>
 
