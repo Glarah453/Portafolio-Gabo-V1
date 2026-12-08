@@ -527,7 +527,7 @@ export default function PortfolioHome({
               {t.greeting}
             </p>
 
-            <h1 className="max-w-4xl text-5xl font-bold tracking-tight sm:text-6xl lg:text-7xl">
+            <h1 className="max-w-4xl text-3xl font-bold tracking-tight sm:text-5xl lg:text-7xl">
               Gabriel Lara
               <span className="text-gradient block">
                 Hormazábal.
