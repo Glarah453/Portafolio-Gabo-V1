@@ -666,18 +666,18 @@ export default function PortfolioHome({
 
             <div className="grid gap-12 md:grid-cols-[1.1fr_0.9fr] md:gap-20">
               <div>
-                <h2 className="max-w-xl text-4xl font-bold leading-tight sm:text-5xl">
+                <h2 className="max-w-xl text-2xl font-bold leading-tight sm:text-3xl lg:text-5xl">
                   {t.aboutTitle}
                 </h2>
 
-                <p className="mt-7 text-base leading-9 text-muted">
+                <p className="mt-5 text-sm leading-7 text-muted lg:mt-7 lg:text-base lg:leading-9">
                   {t.aboutDescription}
                 </p>
 
                 <a
                   href="/files/cv-gabriel-lara-es.pdf"
                   download
-                  className="mt-9 inline-flex items-center gap-3 rounded-lg bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-all hover:bg-accent-highlight hover:shadow-lg hover:shadow-accent/20"
+                  className="mt-9 inline-flex items-center gap-3 rounded-lg bg-accent px-5 py-3 text-xs lg:px-6 lg:py-3.5 lg:text-sm font-semibold text-white transition-all hover:bg-accent-highlight hover:shadow-lg hover:shadow-accent/20"
                 >
                   <span>{t.cvButton}</span>
                   <span>↓</span>
@@ -694,7 +694,7 @@ export default function PortfolioHome({
                       0{index + 1}
                     </span>
 
-                    <p className="text-sm font-medium text-white">
+                    <p className="text-xs font-medium text-white lg:text-sm">
                       {highlight}
                     </p>
                   </div>
