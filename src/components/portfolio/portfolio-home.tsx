@@ -538,7 +538,7 @@ export default function PortfolioHome({
               {t.role}
             </h2>
 
-            <p className="mt-2 text-sm tracking-wide text-accent-highlight">
+            <p className="mt-2 text-xs tracking-wide text-accent-highlight lg:text-sm">
               {t.secondaryRole}
             </p>
 
