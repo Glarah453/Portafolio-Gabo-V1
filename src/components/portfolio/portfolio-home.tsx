@@ -523,7 +523,7 @@ export default function PortfolioHome({
               </span>
             </div>
 
-            <p className="mb-3 text-lg text-muted">
+            <p className="mb-2 text-sm lg:mb-3 lg:text-lg text-muted">
               {t.greeting}
             </p>
 
