@@ -1057,6 +1057,29 @@ export default function PortfolioHome({
                   </article>
                 </Reveal>
               ))}
+              <div
+                className={`mt-10 text-center ${
+                  projects.length > 3 ? "block" : "hidden"
+                } ${projects.length > 6 ? "md:block" : "md:hidden"}`}
+              >
+                <button
+                  type="button"
+                  onClick={() => setShowAllProjects((prev) => !prev)}
+                  className="inline-flex items-center gap-3 rounded-lg border border-accent/40 bg-accent/10 px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:border-accent-highlight hover:bg-accent/20 hover:shadow-lg hover:shadow-accent/10"
+                >
+                  {showAllProjects
+                    ? language === "es"
+                      ? "Mostrar menos"
+                      : "Show less"
+                    : language === "es"
+                      ? "Mostrar más proyectos"
+                      : "Show more projects"}
+
+                  <span className="transition-transform duration-300">
+                    {showAllProjects ? "↑" : "↓"}
+                  </span>
+                </button>
+              </div>
             </div>
           )}
 
