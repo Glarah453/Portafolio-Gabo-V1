@@ -1046,7 +1046,7 @@ export default function PortfolioHome({
           {/* Certificates */}
           {portfolioTab === "certificates" && (
             <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {certificates.map((certificate) => (
+              {certificates.map((certificate, index) => (
                 <Reveal key={certificate.number} delay={index * 0.12} y={30}>
                   <button
                     // key={certificate.number}
