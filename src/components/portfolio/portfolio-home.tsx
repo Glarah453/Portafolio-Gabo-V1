@@ -422,6 +422,9 @@ export default function PortfolioHome({
   const [menuOpen, setMenuOpen] = useState(false);
   const [portfolioTab, setPortfolioTab] = useState<PortfolioTab>("projects");
 
+  const [showAllProjects, setShowAllProjects] = useState(false);
+  const [showAllCertificates, setShowAllCertificates] = useState(false);
+
   const [selectedCertificate, setSelectedCertificate] =
     useState<(typeof certificates)[number] | null>(null);
 
