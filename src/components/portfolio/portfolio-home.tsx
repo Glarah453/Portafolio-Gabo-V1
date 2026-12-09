@@ -1156,7 +1156,7 @@ export default function PortfolioHome({
           </p>
 
           <div className="mt-14 space-y-5">
-            {publications.map((publication) => (
+            {publications.map((publication, index) => (
               <Reveal key={publication.number} delay={index * 0.15} y={30}>
                 <article
                   // key={publication.number}
