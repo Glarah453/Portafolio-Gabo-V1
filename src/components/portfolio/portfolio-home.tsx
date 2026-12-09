@@ -963,7 +963,21 @@ export default function PortfolioHome({
           {portfolioTab === "projects" && (
             <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
               {projects.map((project, index) => (
-                <Reveal key={project.number} delay={index * 0.12} y={30}>
+                // {/* <Reveal key={project.number} delay={index * 0.12} y={30}> */}
+                <Reveal
+                  key={project.number}
+                  delay={index * 0.12}
+                  y={30}
+                  className={
+                    showAllProjects
+                      ? ""
+                      : index >= 6
+                        ? "hidden"
+                        : index >= 3
+                          ? "hidden md:block"
+                          : ""
+                  }
+                >
                   <article
                     // key={project.number}
                     className="group overflow-hidden rounded-xl border border-border bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-accent/60"
