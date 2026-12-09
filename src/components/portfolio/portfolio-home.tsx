@@ -1154,53 +1154,55 @@ export default function PortfolioHome({
 
           <div className="mt-14 space-y-5">
             {publications.map((publication) => (
-              <article
-                key={publication.number}
-                className="group rounded-xl border border-border bg-surface p-4 transition-all duration-300 hover:border-accent/60 md:p-9"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                  <span className="text-sm font-semibold text-accent-highlight">
-                    PUBLICATION {publication.number}
-                  </span>
-
-                  <span className="rounded-md border border-border bg-background px-3 py-1.5 text-xs font-semibold text-muted">
-                    {publication.year}
-                  </span>
-                </div>
-
-                <h3 className="mt-5 max-w-5xl text-base font-bold leading-relaxed transition-colors group-hover:text-rose-200 md:mt-7 md:text-2xl">
-                  {publication.title}
-                </h3>
-
-                <div className="mt-5 flex flex-wrap items-center gap-2 text-xs text-muted lg:text-sm">
-                  <span className="font-medium text-white">
-                    {publication.journal}
-                  </span>
-                  <span className="text-accent-highlight">·</span>
-                  <span>{publication.volume}</span>
-                </div>
-
-                <div className="mt-7 border-l-2 border-accent pl-5">
-                  <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-accent-highlight">
-                    {language === "es"
-                      ? "Mi contribución"
-                      : "My contribution"}
-                  </p>
-
-                  <p className="max-w-4xl text-xs leading-6 text-muted lg:text-sm lg:leading-7">
-                    {publication.contribution[language]}
-                  </p>
-                </div>
-
-                <a
-                  href={publication.doi}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-8 inline-flex items-center gap-2 text-xs font-semibold lg:text-sm text-rose-200 transition-colors hover:text-accent-highlight"
+              <Reveal key={publication.number} delay={index * 0.15} y={30}>
+                <article
+                  // key={publication.number}
+                  className="group rounded-xl border border-border bg-surface p-4 transition-all duration-300 hover:border-accent/60 md:p-9"
                 >
-                  View publication <span>↗</span>
-                </a>
-              </article>
+                  <div className="flex flex-wrap items-center justify-between gap-4">
+                    <span className="text-sm font-semibold text-accent-highlight">
+                      PUBLICATION {publication.number}
+                    </span>
+
+                    <span className="rounded-md border border-border bg-background px-3 py-1.5 text-xs font-semibold text-muted">
+                      {publication.year}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-5 max-w-5xl text-base font-bold leading-relaxed transition-colors group-hover:text-rose-200 md:mt-7 md:text-2xl">
+                    {publication.title}
+                  </h3>
+
+                  <div className="mt-5 flex flex-wrap items-center gap-2 text-xs text-muted lg:text-sm">
+                    <span className="font-medium text-white">
+                      {publication.journal}
+                    </span>
+                    <span className="text-accent-highlight">·</span>
+                    <span>{publication.volume}</span>
+                  </div>
+
+                  <div className="mt-7 border-l-2 border-accent pl-5">
+                    <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-accent-highlight">
+                      {language === "es"
+                        ? "Mi contribución"
+                        : "My contribution"}
+                    </p>
+
+                    <p className="max-w-4xl text-xs leading-6 text-muted lg:text-sm lg:leading-7">
+                      {publication.contribution[language]}
+                    </p>
+                  </div>
+
+                  <a
+                    href={publication.doi}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-8 inline-flex items-center gap-2 text-xs font-semibold lg:text-sm text-rose-200 transition-colors hover:text-accent-highlight"
+                  >
+                    View publication <span>↗</span>
+                  </a>
+                </article>
+              </Reveal>
             ))}
           </div>
         </div>
