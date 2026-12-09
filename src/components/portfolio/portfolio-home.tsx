@@ -1083,50 +1083,53 @@ export default function PortfolioHome({
           {portfolioTab === "skills" && (
             <div className="mt-10 space-y-12">
               {skillGroups.map((group) => (
-                <div key={group.number}>
-                  <div className="mb-6 flex items-center gap-4">
-                    <span className="text-sm font-semibold text-accent-highlight">
-                      {group.number}
-                    </span>
+                <Reveal key={group.number} delay={index * 0.12} y={25}>
+                  <div>
+                  {/* <div key={group.number}> */}
+                    <div className="mb-6 flex items-center gap-4">
+                      <span className="text-sm font-semibold text-accent-highlight">
+                        {group.number}
+                      </span>
 
-                    <h3 className="text-xl font-bold">
-                      {group.category[language]}
-                    </h3>
+                      <h3 className="text-xl font-bold">
+                        {group.category[language]}
+                      </h3>
 
-                    <div className="h-px flex-1 bg-border" />
-                  </div>
+                      <div className="h-px flex-1 bg-border" />
+                    </div>
 
-                  <p className="mb-6 text-sm text-muted">
-                    {group.description[language]}
-                  </p>
+                    <p className="mb-6 text-sm text-muted">
+                      {group.description[language]}
+                    </p>
 
-                  <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-                    {group.skills.map((skill) => {
-                      const Icon = skill.icon;
+                    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+                      {group.skills.map((skill) => {
+                        const Icon = skill.icon;
 
-                      return (
-                        <div
-                          key={skill.name}
-                          className="group flex min-h-28 flex-col items-center justify-center gap-2 rounded-xl border border-border bg-surface p-3 lg:min-h-32 lg:gap-3 lg:p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:bg-surface-elevated"
-                        >
-                          <div className="flex h-12 w-12 items-center justify-center text-muted transition-colors group-hover:text-accent-highlight">
-                            {Icon ? (
-                              <Icon size={38} />
-                            ) : (
-                              <span className="text-base font-bold lg:text-xl tracking-tight">
-                                {skill.abbreviation}
-                              </span>
-                            )}
+                        return (
+                          <div
+                            key={skill.name}
+                            className="group flex min-h-28 flex-col items-center justify-center gap-2 rounded-xl border border-border bg-surface p-3 lg:min-h-32 lg:gap-3 lg:p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:bg-surface-elevated"
+                          >
+                            <div className="flex h-12 w-12 items-center justify-center text-muted transition-colors group-hover:text-accent-highlight">
+                              {Icon ? (
+                                <Icon size={38} />
+                              ) : (
+                                <span className="text-base font-bold lg:text-xl tracking-tight">
+                                  {skill.abbreviation}
+                                </span>
+                              )}
+                            </div>
+
+                            <span className="text-center text-[11px] font-semibold text-muted lg:mb-6 lg:text-xs transition-colors group-hover:text-white">
+                              {skill.name}
+                            </span>
                           </div>
-
-                          <span className="text-center text-[11px] font-semibold text-muted lg:mb-6 lg:text-xs transition-colors group-hover:text-white">
-                            {skill.name}
-                          </span>
-                        </div>
-                      );
-                    })}
+                        );
+                      })}
+                    </div>
                   </div>
-                </div>
+                </Reveal>
               ))}
             </div>
           )}
