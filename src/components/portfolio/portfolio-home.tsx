@@ -1047,32 +1047,34 @@ export default function PortfolioHome({
           {portfolioTab === "certificates" && (
             <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
               {certificates.map((certificate) => (
-                <button
-                  key={certificate.number}
-                  type="button"
-                  onClick={() => setSelectedCertificate(certificate)}
-                  className="group overflow-hidden rounded-xl border border-border bg-surface p-3 text-left transition-all duration-300 hover:-translate-y-1 hover:border-accent/60"
-                >
-                  <div className="relative aspect-[1.4/1] overflow-hidden rounded-lg bg-background">
-                    <Image
-                      src={certificate.image}
-                      alt={certificate.name}
-                      fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-contain transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
+                <Reveal key={certificate.number} delay={index * 0.12} y={30}>
+                  <button
+                    // key={certificate.number}
+                    type="button"
+                    onClick={() => setSelectedCertificate(certificate)}
+                    className="group overflow-hidden rounded-xl border border-border bg-surface p-3 text-left transition-all duration-300 hover:-translate-y-1 hover:border-accent/60"
+                  >
+                    <div className="relative aspect-[1.4/1] overflow-hidden rounded-lg bg-background">
+                      <Image
+                        src={certificate.image}
+                        alt={certificate.name}
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="object-contain transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
 
-                  <div className="flex items-center justify-between px-2 py-4">
-                    <span className="text-[11px] font-semibold text-muted lg:text-xs transition-colors group-hover:text-white">
-                      {certificate.name}
-                    </span>
+                    <div className="flex items-center justify-between px-2 py-4">
+                      <span className="text-[11px] font-semibold text-muted lg:text-xs transition-colors group-hover:text-white">
+                        {certificate.name}
+                      </span>
 
-                    <span className="text-sm text-accent-highlight">
-                      ↗
-                    </span>
-                  </div>
-                </button>
+                      <span className="text-sm text-accent-highlight">
+                        ↗
+                      </span>
+                    </div>
+                  </button>
+                </Reveal>
               ))}
             </div>
           )}
