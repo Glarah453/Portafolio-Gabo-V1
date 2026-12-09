@@ -1085,7 +1085,7 @@ export default function PortfolioHome({
 
           {/* Certificates */}
           {portfolioTab === "certificates" && (
-            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-10 grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {certificates.map((certificate, index) => (
                 // {/* <Reveal key={certificate.number} delay={index * 0.12} y={30}> */}
                 <Reveal
@@ -1106,16 +1106,20 @@ export default function PortfolioHome({
                     // key={certificate.number}
                     type="button"
                     onClick={() => setSelectedCertificate(certificate)}
-                    className="group overflow-hidden rounded-xl border border-border bg-surface p-3 text-left transition-all duration-300 hover:-translate-y-1 hover:border-accent/60"
+                    // className="group overflow-hidden rounded-xl border border-border bg-surface p-3 text-left transition-all duration-300 hover:-translate-y-1 hover:border-accent/60"
+                    className="group flex h-full w-full flex-col overflow-hidden rounded-xl border border-border bg-surface p-3 text-left transition-all duration-300 hover:-translate-y-1 hover:border-accent/60"
                   >
                     {/* <div className="relative aspect-[1.4/1] overflow-hidden rounded-lg bg-background"> */}
-                    <div className="relative aspect-[1.4/1] w-full shrink-0 overflow-hidden rounded-lg bg-background">
+                    {/* <div className="relative aspect-[1.4/1] w-full shrink-0 overflow-hidden rounded-lg bg-background"> */}
+                    <div className="relative h-52 w-full shrink-0 overflow-hidden rounded-lg bg-background sm:h-56 lg:h-60">
                       <Image
                         src={certificate.image}
                         alt={certificate.name}
                         fill
-                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="object-contain transition-transform duration-500 group-hover:scale-105"
+                        // sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        // className="object-contain transition-transform duration-500 group-hover:scale-105"
+                        className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
                       />
                     </div>
 
