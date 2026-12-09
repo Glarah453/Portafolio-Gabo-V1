@@ -1108,7 +1108,8 @@ export default function PortfolioHome({
                     onClick={() => setSelectedCertificate(certificate)}
                     className="group overflow-hidden rounded-xl border border-border bg-surface p-3 text-left transition-all duration-300 hover:-translate-y-1 hover:border-accent/60"
                   >
-                    <div className="relative aspect-[1.4/1] overflow-hidden rounded-lg bg-background">
+                    {/* <div className="relative aspect-[1.4/1] overflow-hidden rounded-lg bg-background"> */}
+                    <div className="relative aspect-[1.4/1] w-full shrink-0 overflow-hidden rounded-lg bg-background">
                       <Image
                         src={certificate.image}
                         alt={certificate.name}
@@ -1118,7 +1119,8 @@ export default function PortfolioHome({
                       />
                     </div>
 
-                    <div className="flex items-center justify-between px-2 py-4">
+                    {/* <div className="flex items-center justify-between px-2 py-4"> */}
+                    <div className="flex min-h-16 flex-1 items-center justify-between gap-2 px-2 py-4">
                       <span className="text-[11px] font-semibold text-muted lg:text-xs transition-colors group-hover:text-white">
                         {certificate.name}
                       </span>
@@ -1130,6 +1132,29 @@ export default function PortfolioHome({
                   </button>
                 </Reveal>
               ))}
+              <div
+                className={`mt-10 text-center ${
+                  certificates.length > 3 ? "block" : "hidden"
+                } ${certificates.length > 6 ? "md:block" : "md:hidden"}`}
+              >
+                <button
+                  type="button"
+                  onClick={() => setShowAllCertificates((prev) => !prev)}
+                  className="inline-flex items-center gap-3 rounded-lg border border-accent/40 bg-accent/10 px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:border-accent-highlight hover:bg-accent/20 hover:shadow-lg hover:shadow-accent/10"
+                >
+                  {showAllCertificates
+                    ? language === "es"
+                      ? "Mostrar menos"
+                      : "Show less"
+                    : language === "es"
+                      ? "Mostrar más certificados"
+                      : "Show more certificates"}
+
+                  <span className="transition-transform duration-300">
+                    {showAllCertificates ? "↑" : "↓"}
+                  </span>
+                </button>
+              </div>
             </div>
           )}
 
