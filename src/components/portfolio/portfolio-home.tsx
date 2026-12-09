@@ -1082,7 +1082,7 @@ export default function PortfolioHome({
           {/* Tech Stack */}
           {portfolioTab === "skills" && (
             <div className="mt-10 space-y-12">
-              {skillGroups.map((group) => (
+              {skillGroups.map((group, index) => (
                 <Reveal key={group.number} delay={index * 0.12} y={25}>
                   <div>
                   {/* <div key={group.number}> */}
