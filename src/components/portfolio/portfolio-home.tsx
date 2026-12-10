@@ -460,13 +460,15 @@ export default function PortfolioHome({
 
           <div className="hidden items-center gap-8 md:flex">
             {t.navigation.map((item) => (
-              <a
+              <motion.a
                 key={item.href}
                 href={item.href}
+                whileHover={shouldReduceMotion ? undefined : { y: -2 }}
+                transition={hoverTransition}
                 className="text-sm text-muted transition-colors hover:text-white"
               >
                 {item.label}
-              </a>
+              </motion.a>
             ))}
           </div>
 
