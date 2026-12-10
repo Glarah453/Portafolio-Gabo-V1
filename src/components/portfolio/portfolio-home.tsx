@@ -549,16 +549,33 @@ export default function PortfolioHome({
               },
             }}
           >
-            <div className="mb-4 lg:mb-8 inline-flex items-center gap-3 rounded-full border border-accent/40 bg-accent/10 px-3 py-1.5 lg:px-4 lg:py-2">
+            <motion.div
+              variants={{
+                hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 15 },
+                visible: { opacity: 1, y: 0 },
+              }}
+              transition={heroTransition}
+              className="mb-4 lg:mb-8 inline-flex items-center gap-3 rounded-full border border-accent/40 bg-accent/10 px-3 py-1.5 lg:px-4 lg:py-2"
+            >
+            {/* <div className="mb-4 lg:mb-8 inline-flex items-center gap-3 rounded-full border border-accent/40 bg-accent/10 px-3 py-1.5 lg:px-4 lg:py-2"> */}
               <span className="h-2 w-2 animate-pulse rounded-full bg-accent-highlight" />
               <span className="text-[10px] lg:text-xs font-medium tracking-wide text-rose-200">
                 {t.availability}
               </span>
-            </div>
+            {/* </div> */}
+            </motion.div>
 
-            <p className="mb-2 text-sm lg:mb-3 lg:text-lg text-muted">
+
+            <motion.p 
+              variants={{
+                hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 15 },
+                visible: { opacity: 1, y: 0 },
+              }}
+              transition={heroTransition}
+              className="mb-2 text-sm lg:mb-3 lg:text-lg text-muted"
+            >
               {t.greeting}
-            </p>
+            </motion.p>
 
             <h1 className="max-w-4xl text-3xl font-bold tracking-tight sm:text-5xl lg:text-7xl">
               Gabriel Lara
