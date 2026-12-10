@@ -1108,8 +1108,14 @@ export default function PortfolioHome({
                             : ""
                     }
                   >
-                    <article
+                    <motion.article
                       // key={project.number}
+                      whileHover={
+                        shouldReduceMotion
+                          ? undefined
+                          : { y: -5, scale: 1.01 }
+                      }
+                      transition={hoverTransition}
                       className="group overflow-hidden rounded-xl border border-border bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-accent/60"
                     >
                       <div className="relative aspect-video overflow-hidden bg-background">
@@ -1184,7 +1190,7 @@ export default function PortfolioHome({
                           )}
                         </div>
                       </div>
-                    </article>
+                    </motion.article>
                   </Reveal>
                 ))}
                 <div
@@ -1241,10 +1247,17 @@ export default function PortfolioHome({
                             : ""
                     }
                   >
-                    <button
+                    <motion.button
                       // key={certificate.number}
                       type="button"
                       onClick={() => setSelectedCertificate(certificate)}
+                      whileHover={
+                        shouldReduceMotion
+                          ? undefined
+                          : { y: -5, scale: 1.015 }
+                      }
+                      whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
+                      transition={hoverTransition}
                       // className="group overflow-hidden rounded-xl border border-border bg-surface p-3 text-left transition-all duration-300 hover:-translate-y-1 hover:border-accent/60"
                       className="group flex h-full w-full flex-col overflow-hidden rounded-xl border border-border bg-surface p-3 text-left transition-all duration-300 hover:-translate-y-1 hover:border-accent/60"
                     >
@@ -1272,7 +1285,7 @@ export default function PortfolioHome({
                           ↗
                         </span>
                       </div>
-                    </button>
+                    </motion.button>
                   </Reveal>
                 ))}
                 <div
@@ -1338,8 +1351,14 @@ export default function PortfolioHome({
                           const Icon = skill.icon;
 
                           return (
-                            <div
+                            <motion.div
                               key={skill.name}
+                              whileHover={
+                                shouldReduceMotion
+                                  ? undefined
+                                  : { y: -5, scale: 1.04 }
+                              }
+                              transition={hoverTransition}
                               className="group flex min-h-28 flex-col items-center justify-center gap-2 rounded-xl border border-border bg-surface p-3 lg:min-h-32 lg:gap-3 lg:p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:bg-surface-elevated"
                             >
                               <div className="flex h-12 w-12 items-center justify-center text-muted transition-colors group-hover:text-accent-highlight">
@@ -1355,7 +1374,7 @@ export default function PortfolioHome({
                               <span className="text-center text-[11px] font-semibold text-muted lg:mb-6 lg:text-xs transition-colors group-hover:text-white">
                                 {skill.name}
                               </span>
-                            </div>
+                            </motion.div>
                           );
                         })}
                       </div>
@@ -1391,7 +1410,7 @@ export default function PortfolioHome({
           <div className="mt-14 space-y-5">
             {publications.map((publication, index) => (
               <Reveal key={publication.number} delay={index * 0.15} y={30}>
-                <article
+                <motion.article
                   // key={publication.number}
                   className="group rounded-xl border border-border bg-surface p-4 transition-all duration-300 hover:border-accent/60 md:p-9"
                 >
@@ -1437,7 +1456,7 @@ export default function PortfolioHome({
                   >
                     View publication <span>↗</span>
                   </a>
-                </article>
+                </motion.article>
               </Reveal>
             ))}
           </div>
