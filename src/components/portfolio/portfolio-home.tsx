@@ -1084,7 +1084,7 @@ export default function PortfolioHome({
                 onClick={() => setPortfolioTab(tab.id)}
                 className={`flex min-h-14 flex-col items-center justify-center gap-1 rounded-lg px-1.5 py-2 text-[10px] font-semibold transition-all duration-300 sm:flex-row sm:gap-2 sm:text-xs lg:min-h-16 lg:px-2 lg:py-3 lg:text-sm ${
                   portfolioTab === tab.id
-                    ? "bg-accent text-white shadow-lg shadow-accent/20"
+                    ? "bg-accent text-white shadow-lg shadow-accent/20 hover:bg-accent-highlight"
                     : "text-muted hover:bg-surface-elevated hover:text-white"
                 }`}
                 aria-pressed={portfolioTab === tab.id}
@@ -1179,7 +1179,7 @@ export default function PortfolioHome({
                               href={project.demoUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="rounded-lg bg-accent px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-accent-highlight"
+                              className="rounded-lg bg-accent px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-accent-highlight active:scale-95"
                             >
                               Live Demo ↗
                             </a>
@@ -1190,7 +1190,7 @@ export default function PortfolioHome({
                               href={project.githubUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="rounded-lg border border-border px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:border-accent-highlight"
+                              className="rounded-lg border border-border px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:border-accent-highlight active:scale-95"
                             >
                               GitHub ↗
                             </a>
