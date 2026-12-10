@@ -479,6 +479,9 @@ export default function PortfolioHome({
               }
               className="rounded-lg border border-border px-3 py-2 text-xs font-semibold transition-colors hover:border-accent-highlight"
               aria-label="Change language"
+              whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.95 }}
+              transition={hoverTransition}
             >
               {language === "es" ? "ES / EN" : "EN / ES"}
             </button>
@@ -488,28 +491,41 @@ export default function PortfolioHome({
               className="text-2xl text-white md:hidden"
               aria-label="Toggle navigation"
               aria-expanded={menuOpen}
+              whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.95 }}
+              transition={hoverTransition}
             >
               {menuOpen ? "×" : "☰"}
             </button>
           </div>
         </nav>
 
-        {menuOpen && (
-          <div className="border-t border-border bg-background px-6 py-5 md:hidden">
-            <div className="mx-auto flex max-w-7xl flex-col gap-5">
-              {t.navigation.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="text-sm text-muted hover:text-white"
-                >
-                  {item.label}
-                </a>
-              ))}
-            </div>
-          </div>
-        )}
+        <AnimatePresence>
+          {menuOpen && (
+            <motion.div
+              initial={shouldReduceMotion ? false : { opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.25 }}
+              className="overflow-hidden border-t border-border bg-background px-6 py-5 md:hidden"
+            >
+              <div className="mx-auto flex max-w-7xl flex-col gap-5">
+                {t.navigation.map((item) => (
+                  <motion.a
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMenuOpen(false)}
+                    whileHover={shouldReduceMotion ? undefined : { x: 5 }}
+                    transition={hoverTransition}
+                    className="text-sm text-muted hover:text-white"
+                  >
+                    {item.label}
+                  </motion.a>
+                ))}
+              </div>
+            </motion.div>
+            )}
+          </AnimatePresence>
       {/* </header> */}
       </motion.header>
 
