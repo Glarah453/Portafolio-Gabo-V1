@@ -429,13 +429,30 @@ export default function PortfolioHome({
     useState<(typeof certificates)[number] | null>(null);
 
   const t = content[language];
+  const shouldReduceMotion = useReducedMotion();
+
+  const heroTransition = {
+    duration: shouldReduceMotion ? 0 : 0.7,
+    ease: "easeOut" as const,
+  };
+
+  const hoverTransition = {
+    duration: shouldReduceMotion ? 0 : 0.25,
+    ease: "easeOut" as const,
+  };
 
   return (
     <main className="min-h-screen overflow-hidden bg-background">
       <WelcomeScreen language={language} />
 
       {/* Navigation */}
-      <header className="fixed top-0 z-50 w-full border-b border-white/[0.06] bg-background/85 backdrop-blur-xl">
+      <motion.header
+        initial={shouldReduceMotion ? false : { opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: shouldReduceMotion ? 0 : 0.6, ease: "easeOut" }}
+        className="fixed top-0 z-50 w-full border-b border-white/[0.06] bg-background/85 backdrop-blur-xl"
+      >
+      {/* <header className="fixed top-0 z-50 w-full border-b border-white/[0.06] bg-background/85 backdrop-blur-xl"> */}
         <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-10">
           <a href="#home" className="text-2xl font-bold tracking-tight">
             GL<span className="text-accent-highlight">.</span>
@@ -491,7 +508,8 @@ export default function PortfolioHome({
             </div>
           </div>
         )}
-      </header>
+      {/* </header> */}
+      </motion.header>
 
       {/* Hero */}
       <section
