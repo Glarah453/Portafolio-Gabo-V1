@@ -1213,9 +1213,12 @@ export default function PortfolioHome({
                     projects.length > 3 ? "block" : "hidden"
                   } ${projects.length > 6 ? "md:block" : "md:hidden"}`}
                 >
-                  <button
+                  <motion.button
                     type="button"
                     onClick={() => setShowAllProjects((prev) => !prev)}
+                    whileHover={shouldReduceMotion ? undefined : { y: -2, scale: 1.03 }}
+                    whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
+                    transition={hoverTransition}
                     className="inline-flex items-center gap-3 rounded-lg border border-accent/40 bg-accent/10 px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:border-accent-highlight hover:bg-accent/20 hover:shadow-lg hover:shadow-accent/10"
                   >
                     {showAllProjects
@@ -1229,7 +1232,7 @@ export default function PortfolioHome({
                     <span className="transition-transform duration-300">
                       {showAllProjects ? "↑" : "↓"}
                     </span>
-                  </button>
+                  </motion.button>
                 </div>
               {/* </div> */}
               </motion.div>
@@ -1308,9 +1311,12 @@ export default function PortfolioHome({
                     certificates.length > 3 ? "block" : "hidden"
                   } ${certificates.length > 6 ? "md:block" : "md:hidden"}`}
                 >
-                  <button
+                  <motion.button
                     type="button"
                     onClick={() => setShowAllCertificates((prev) => !prev)}
+                    whileHover={shouldReduceMotion ? undefined : { y: -2, scale: 1.03 }}
+                    whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
+                    transition={hoverTransition}
                     className="inline-flex items-center gap-3 rounded-lg border border-accent/40 bg-accent/10 px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:border-accent-highlight hover:bg-accent/20 hover:shadow-lg hover:shadow-accent/10"
                   >
                     {showAllCertificates
@@ -1324,7 +1330,7 @@ export default function PortfolioHome({
                     <span className="transition-transform duration-300">
                       {showAllCertificates ? "↑" : "↓"}
                     </span>
-                  </button>
+                  </motion.button>
                 </div>
               {/* </div> */}
               </motion.div>
