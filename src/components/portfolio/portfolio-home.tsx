@@ -1081,272 +1081,291 @@ export default function PortfolioHome({
           </div>
 
           <AnimatePresence mode="wait" initial={false}>
-          {/* Projects */}
-          {portfolioTab === "projects" && (
-            <motion.div
-              key="projects"
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: shouldReduceMotion ? 0 : 0.3 }}
-              className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
-            >
-            {/* <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"> */}
-              {projects.map((project, index) => (
-                // {/* <Reveal key={project.number} delay={index * 0.12} y={30}> */}
-                <Reveal
-                  key={project.number}
-                  delay={index * 0.12}
-                  y={30}
-                  className={
-                    showAllProjects
-                      ? ""
-                      : index >= 6
-                        ? "hidden"
-                        : index >= 3
-                          ? "hidden md:block"
-                          : ""
-                  }
-                >
-                  <article
-                    // key={project.number}
-                    className="group overflow-hidden rounded-xl border border-border bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-accent/60"
-                  >
-                    <div className="relative aspect-video overflow-hidden bg-background">
-                      <Image
-                        src={project.image}
-                        alt={project.title}
-                        fill
-                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-
-                      <div className="absolute inset-0 bg-gradient-to-t from-background/50 to-transparent" />
-
-                      <span className="absolute left-4 top-4 rounded-md border border-white/10 bg-background/80 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur">
-                        {project.number}
-                      </span>
-                    </div>
-
-                    <div className="p-6">
-                      <p className="text-[10px] font-medium uppercase tracking-wide text-accent-highlight lg:text-xs">
-                        {project.category}
-                      </p>
-
-                      <h3 className="mt-3 text-lg font-bold lg:text-xl">
-                        {project.title}
-                      </h3>
-
-                      <p className="mt-3 min-h-0 text-xs leading-6 text-muted lg:mt-4 lg:min-h-28 lg:text-sm lg:leading-7">
-                        {project.description[language]}
-                      </p>
-
-                      <div className="mt-5 flex flex-wrap gap-2">
-                        {project.technologies.map((technology) => (
-                          <span
-                            key={technology}
-                            className="rounded-md border border-border bg-background px-2.5 py-1.5 text-xs text-muted"
-                          >
-                            {technology}
-                          </span>
-                        ))}
-                      </div>
-
-                      <div className="mt-7 flex flex-wrap gap-3">
-                        {project.demoUrl && (
-                          <a
-                            href={project.demoUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="rounded-lg bg-accent px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-accent-highlight"
-                          >
-                            Live Demo ↗
-                          </a>
-                        )}
-
-                        {project.githubUrl && (
-                          <a
-                            href={project.githubUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="rounded-lg border border-border px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:border-accent-highlight"
-                          >
-                            GitHub ↗
-                          </a>
-                        )}
-
-                        {!project.demoUrl && !project.githubUrl && (
-                          <span className="rounded-lg border border-accent/30 bg-accent/10 px-4 py-2.5 text-xs font-medium text-rose-200">
-                            {language === "es"
-                              ? "Proyecto de investigación"
-                              : "Research project"}
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                  </article>
-                </Reveal>
-              ))}
-              <div
-                className={`mt-10 text-center ${
-                  projects.length > 3 ? "block" : "hidden"
-                } ${projects.length > 6 ? "md:block" : "md:hidden"}`}
+            {/* Projects */}
+            {portfolioTab === "projects" && (
+              <motion.div
+                key="projects"
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: shouldReduceMotion ? 0 : 0.3 }}
+                className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
               >
-                <button
-                  type="button"
-                  onClick={() => setShowAllProjects((prev) => !prev)}
-                  className="inline-flex items-center gap-3 rounded-lg border border-accent/40 bg-accent/10 px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:border-accent-highlight hover:bg-accent/20 hover:shadow-lg hover:shadow-accent/10"
-                >
-                  {showAllProjects
-                    ? language === "es"
-                      ? "Mostrar menos"
-                      : "Show less"
-                    : language === "es"
-                      ? "Mostrar más proyectos"
-                      : "Show more projects"}
+              {/* <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"> */}
+                {projects.map((project, index) => (
+                  // {/* <Reveal key={project.number} delay={index * 0.12} y={30}> */}
+                  <Reveal
+                    key={project.number}
+                    delay={index * 0.12}
+                    y={30}
+                    className={
+                      showAllProjects
+                        ? ""
+                        : index >= 6
+                          ? "hidden"
+                          : index >= 3
+                            ? "hidden md:block"
+                            : ""
+                    }
+                  >
+                    <article
+                      // key={project.number}
+                      className="group overflow-hidden rounded-xl border border-border bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-accent/60"
+                    >
+                      <div className="relative aspect-video overflow-hidden bg-background">
+                        <Image
+                          src={project.image}
+                          alt={project.title}
+                          fill
+                          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
 
-                  <span className="transition-transform duration-300">
-                    {showAllProjects ? "↑" : "↓"}
-                  </span>
-                </button>
-              </div>
-            {/* </div> */}
-            </motion.div>
-          )}
+                        <div className="absolute inset-0 bg-gradient-to-t from-background/50 to-transparent" />
 
-          {/* Certificates */}
-          {portfolioTab === "certificates" && (
-            <div className="mt-10 grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {certificates.map((certificate, index) => (
-                // {/* <Reveal key={certificate.number} delay={index * 0.12} y={30}> */}
-                <Reveal
-                  key={certificate.number}
-                  delay={index * 0.12}
-                  y={30}
-                  className={
-                    showAllCertificates
-                      ? ""
-                      : index >= 6
-                        ? "hidden"
-                        : index >= 3
-                          ? "hidden md:block"
-                          : ""
-                  }
+                        <span className="absolute left-4 top-4 rounded-md border border-white/10 bg-background/80 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur">
+                          {project.number}
+                        </span>
+                      </div>
+
+                      <div className="p-6">
+                        <p className="text-[10px] font-medium uppercase tracking-wide text-accent-highlight lg:text-xs">
+                          {project.category}
+                        </p>
+
+                        <h3 className="mt-3 text-lg font-bold lg:text-xl">
+                          {project.title}
+                        </h3>
+
+                        <p className="mt-3 min-h-0 text-xs leading-6 text-muted lg:mt-4 lg:min-h-28 lg:text-sm lg:leading-7">
+                          {project.description[language]}
+                        </p>
+
+                        <div className="mt-5 flex flex-wrap gap-2">
+                          {project.technologies.map((technology) => (
+                            <span
+                              key={technology}
+                              className="rounded-md border border-border bg-background px-2.5 py-1.5 text-xs text-muted"
+                            >
+                              {technology}
+                            </span>
+                          ))}
+                        </div>
+
+                        <div className="mt-7 flex flex-wrap gap-3">
+                          {project.demoUrl && (
+                            <a
+                              href={project.demoUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="rounded-lg bg-accent px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-accent-highlight"
+                            >
+                              Live Demo ↗
+                            </a>
+                          )}
+
+                          {project.githubUrl && (
+                            <a
+                              href={project.githubUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="rounded-lg border border-border px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:border-accent-highlight"
+                            >
+                              GitHub ↗
+                            </a>
+                          )}
+
+                          {!project.demoUrl && !project.githubUrl && (
+                            <span className="rounded-lg border border-accent/30 bg-accent/10 px-4 py-2.5 text-xs font-medium text-rose-200">
+                              {language === "es"
+                                ? "Proyecto de investigación"
+                                : "Research project"}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    </article>
+                  </Reveal>
+                ))}
+                <div
+                  className={`mt-10 text-center ${
+                    projects.length > 3 ? "block" : "hidden"
+                  } ${projects.length > 6 ? "md:block" : "md:hidden"}`}
                 >
                   <button
-                    // key={certificate.number}
                     type="button"
-                    onClick={() => setSelectedCertificate(certificate)}
-                    // className="group overflow-hidden rounded-xl border border-border bg-surface p-3 text-left transition-all duration-300 hover:-translate-y-1 hover:border-accent/60"
-                    className="group flex h-full w-full flex-col overflow-hidden rounded-xl border border-border bg-surface p-3 text-left transition-all duration-300 hover:-translate-y-1 hover:border-accent/60"
+                    onClick={() => setShowAllProjects((prev) => !prev)}
+                    className="inline-flex items-center gap-3 rounded-lg border border-accent/40 bg-accent/10 px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:border-accent-highlight hover:bg-accent/20 hover:shadow-lg hover:shadow-accent/10"
                   >
-                    {/* <div className="relative aspect-[1.4/1] overflow-hidden rounded-lg bg-background"> */}
-                    {/* <div className="relative aspect-[1.4/1] w-full shrink-0 overflow-hidden rounded-lg bg-background"> */}
-                    <div className="relative h-52 w-full shrink-0 overflow-hidden rounded-lg bg-background sm:h-56 lg:h-60">
-                      <Image
-                        src={certificate.image}
-                        alt={certificate.name}
-                        fill
-                        // sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        // className="object-contain transition-transform duration-500 group-hover:scale-105"
-                        className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
-                      />
-                    </div>
+                    {showAllProjects
+                      ? language === "es"
+                        ? "Mostrar menos"
+                        : "Show less"
+                      : language === "es"
+                        ? "Mostrar más proyectos"
+                        : "Show more projects"}
 
-                    {/* <div className="flex items-center justify-between px-2 py-4"> */}
-                    <div className="flex min-h-16 flex-1 items-center justify-between gap-2 px-2 py-4">
-                      <span className="text-[11px] font-semibold text-muted lg:text-xs transition-colors group-hover:text-white">
-                        {certificate.name}
-                      </span>
-
-                      <span className="text-sm text-accent-highlight">
-                        ↗
-                      </span>
-                    </div>
+                    <span className="transition-transform duration-300">
+                      {showAllProjects ? "↑" : "↓"}
+                    </span>
                   </button>
-                </Reveal>
-              ))}
-              <div
-                className={`mt-10 text-center ${
-                  certificates.length > 3 ? "block" : "hidden"
-                } ${certificates.length > 6 ? "md:block" : "md:hidden"}`}
+                </div>
+              {/* </div> */}
+              </motion.div>
+            )}
+
+            {/* Certificates */}
+            {portfolioTab === "certificates" && (
+              <motion.div
+                key="certificates"
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: shouldReduceMotion ? 0 : 0.3 }}
+                className="mt-10 grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3"
               >
-                <button
-                  type="button"
-                  onClick={() => setShowAllCertificates((prev) => !prev)}
-                  className="inline-flex items-center gap-3 rounded-lg border border-accent/40 bg-accent/10 px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:border-accent-highlight hover:bg-accent/20 hover:shadow-lg hover:shadow-accent/10"
+              {/* <div className="mt-10 grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3"> */}
+                {certificates.map((certificate, index) => (
+                  // {/* <Reveal key={certificate.number} delay={index * 0.12} y={30}> */}
+                  <Reveal
+                    key={certificate.number}
+                    delay={index * 0.12}
+                    y={30}
+                    className={
+                      showAllCertificates
+                        ? ""
+                        : index >= 6
+                          ? "hidden"
+                          : index >= 3
+                            ? "hidden md:block"
+                            : ""
+                    }
+                  >
+                    <button
+                      // key={certificate.number}
+                      type="button"
+                      onClick={() => setSelectedCertificate(certificate)}
+                      // className="group overflow-hidden rounded-xl border border-border bg-surface p-3 text-left transition-all duration-300 hover:-translate-y-1 hover:border-accent/60"
+                      className="group flex h-full w-full flex-col overflow-hidden rounded-xl border border-border bg-surface p-3 text-left transition-all duration-300 hover:-translate-y-1 hover:border-accent/60"
+                    >
+                      {/* <div className="relative aspect-[1.4/1] overflow-hidden rounded-lg bg-background"> */}
+                      {/* <div className="relative aspect-[1.4/1] w-full shrink-0 overflow-hidden rounded-lg bg-background"> */}
+                      <div className="relative h-52 w-full shrink-0 overflow-hidden rounded-lg bg-background sm:h-56 lg:h-60">
+                        <Image
+                          src={certificate.image}
+                          alt={certificate.name}
+                          fill
+                          // sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          // className="object-contain transition-transform duration-500 group-hover:scale-105"
+                          className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                        />
+                      </div>
+
+                      {/* <div className="flex items-center justify-between px-2 py-4"> */}
+                      <div className="flex min-h-16 flex-1 items-center justify-between gap-2 px-2 py-4">
+                        <span className="text-[11px] font-semibold text-muted lg:text-xs transition-colors group-hover:text-white">
+                          {certificate.name}
+                        </span>
+
+                        <span className="text-sm text-accent-highlight">
+                          ↗
+                        </span>
+                      </div>
+                    </button>
+                  </Reveal>
+                ))}
+                <div
+                  className={`mt-10 text-center ${
+                    certificates.length > 3 ? "block" : "hidden"
+                  } ${certificates.length > 6 ? "md:block" : "md:hidden"}`}
                 >
-                  {showAllCertificates
-                    ? language === "es"
-                      ? "Mostrar menos"
-                      : "Show less"
-                    : language === "es"
-                      ? "Mostrar más certificados"
-                      : "Show more certificates"}
+                  <button
+                    type="button"
+                    onClick={() => setShowAllCertificates((prev) => !prev)}
+                    className="inline-flex items-center gap-3 rounded-lg border border-accent/40 bg-accent/10 px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:border-accent-highlight hover:bg-accent/20 hover:shadow-lg hover:shadow-accent/10"
+                  >
+                    {showAllCertificates
+                      ? language === "es"
+                        ? "Mostrar menos"
+                        : "Show less"
+                      : language === "es"
+                        ? "Mostrar más certificados"
+                        : "Show more certificates"}
 
-                  <span className="transition-transform duration-300">
-                    {showAllCertificates ? "↑" : "↓"}
-                  </span>
-                </button>
-              </div>
-            </div>
-          )}
+                    <span className="transition-transform duration-300">
+                      {showAllCertificates ? "↑" : "↓"}
+                    </span>
+                  </button>
+                </div>
+              {/* </div> */}
+              </motion.div>
+            )}
 
-          {/* Tech Stack */}
-          {portfolioTab === "skills" && (
-            <div className="mt-10 space-y-12">
-              {skillGroups.map((group, index) => (
-                <Reveal key={group.number} delay={index * 0.12} y={25}>
-                  <div>
-                  {/* <div key={group.number}> */}
-                    <div className="mb-6 flex items-center gap-4">
-                      <span className="text-sm font-semibold text-accent-highlight">
-                        {group.number}
-                      </span>
+            {/* Tech Stack */}
+            {portfolioTab === "skills" && (
+              <motion.div
+                key="skills"
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: shouldReduceMotion ? 0 : 0.3 }}
+                className="mt-10 space-y-12"
+              >
+              {/* <div className="mt-10 space-y-12"> */}
+                {skillGroups.map((group, index) => (
+                  <Reveal key={group.number} delay={index * 0.12} y={25}>
+                    <div>
+                    {/* <div key={group.number}> */}
+                      <div className="mb-6 flex items-center gap-4">
+                        <span className="text-sm font-semibold text-accent-highlight">
+                          {group.number}
+                        </span>
 
-                      <h3 className="text-xl font-bold">
-                        {group.category[language]}
-                      </h3>
+                        <h3 className="text-xl font-bold">
+                          {group.category[language]}
+                        </h3>
 
-                      <div className="h-px flex-1 bg-border" />
-                    </div>
+                        <div className="h-px flex-1 bg-border" />
+                      </div>
 
-                    <p className="mb-6 text-sm text-muted">
-                      {group.description[language]}
-                    </p>
+                      <p className="mb-6 text-sm text-muted">
+                        {group.description[language]}
+                      </p>
 
-                    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-                      {group.skills.map((skill) => {
-                        const Icon = skill.icon;
+                      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+                        {group.skills.map((skill) => {
+                          const Icon = skill.icon;
 
-                        return (
-                          <div
-                            key={skill.name}
-                            className="group flex min-h-28 flex-col items-center justify-center gap-2 rounded-xl border border-border bg-surface p-3 lg:min-h-32 lg:gap-3 lg:p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:bg-surface-elevated"
-                          >
-                            <div className="flex h-12 w-12 items-center justify-center text-muted transition-colors group-hover:text-accent-highlight">
-                              {Icon ? (
-                                <Icon size={38} />
-                              ) : (
-                                <span className="text-base font-bold lg:text-xl tracking-tight">
-                                  {skill.abbreviation}
-                                </span>
-                              )}
+                          return (
+                            <div
+                              key={skill.name}
+                              className="group flex min-h-28 flex-col items-center justify-center gap-2 rounded-xl border border-border bg-surface p-3 lg:min-h-32 lg:gap-3 lg:p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:bg-surface-elevated"
+                            >
+                              <div className="flex h-12 w-12 items-center justify-center text-muted transition-colors group-hover:text-accent-highlight">
+                                {Icon ? (
+                                  <Icon size={38} />
+                                ) : (
+                                  <span className="text-base font-bold lg:text-xl tracking-tight">
+                                    {skill.abbreviation}
+                                  </span>
+                                )}
+                              </div>
+
+                              <span className="text-center text-[11px] font-semibold text-muted lg:mb-6 lg:text-xs transition-colors group-hover:text-white">
+                                {skill.name}
+                              </span>
                             </div>
-
-                            <span className="text-center text-[11px] font-semibold text-muted lg:mb-6 lg:text-xs transition-colors group-hover:text-white">
-                              {skill.name}
-                            </span>
-                          </div>
-                        );
-                      })}
+                          );
+                        })}
+                      </div>
                     </div>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          )}
+                  </Reveal>
+                ))}
+              {/* </div> */}
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </section>
 
