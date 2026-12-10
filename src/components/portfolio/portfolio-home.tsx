@@ -624,21 +624,36 @@ export default function PortfolioHome({
               {t.description}
             </motion.p>
 
-            <div className="mt-6 flex flex-wrap gap-3 lg:mt-10 lg:gap-4">
-              <a
+            <motion.div
+              variants={{
+                hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 15 },
+                visible: { opacity: 1, y: 0 },
+              }}
+              transition={heroTransition}
+              className="mt-6 flex flex-wrap gap-3 lg:mt-10 lg:gap-4"
+            >
+            {/* <div className="mt-6 flex flex-wrap gap-3 lg:mt-10 lg:gap-4"> */}
+              <motion.a
                 href="#portfolio"
+                whileHover={shouldReduceMotion ? undefined : { y: -3, scale: 1.03 }}
+                whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
+                transition={hoverTransition}
                 className="rounded-lg bg-accent px-6 py-3.5 text-xs lg:text-sm font-semibold text-white transition-all hover:bg-accent-highlight hover:shadow-lg hover:shadow-accent/20"
               >
                 {t.projectsButton} ↗
-              </a>
+              </motion.a>
 
-              <a
+              <motion.a
                 href="#contact"
+                whileHover={shouldReduceMotion ? undefined : { y: -3, scale: 1.03 }}
+                whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
+                transition={hoverTransition}
                 className="rounded-lg border border-border px-6 py-3.5 text-xs lg:text-sm font-semibold text-white transition-colors hover:border-accent-highlight hover:bg-surface"
               >
                 {t.contactButton}
-              </a>
-            </div>
+              </motion.a>
+            {/* </div> */}
+            </motion.div>
           {/* </div> */}
           </motion.div>
 
@@ -658,16 +673,28 @@ export default function PortfolioHome({
             {/* </div> */}
 
             <motion.div
-              initial={{ opacity: 0, scale: 0.92, y: 20 }}
+              initial={
+                shouldReduceMotion
+                  ? false
+                  : { opacity: 0, scale: 0.92, y: 20 }
+              }
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              whileHover={{
-                scale: 1.12,
-                y: -6,
-                rotate: 2,
-                filter: "drop-shadow(0px 0px 25px rgba(159, 18, 57, 0.35))",
+              whileHover={
+                shouldReduceMotion
+                  ? undefined
+                  : {
+                      scale: 1.04,
+                      y: -6,
+                      rotate: 1,
+                      filter: "drop-shadow(0px 0px 25px rgba(159, 18, 57, 0.35))",
+                    }
+              }
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
+              transition={{
+                duration: shouldReduceMotion ? 0 : 0.8,
+                ease: "easeOut",
+                delay: shouldReduceMotion ? 0 : 0.35,
               }}
-              whileTap={{ scale: 1.04 }}
-              transition={{ duration: 0.35, ease: "easeOut" }}
               className="relative flex items-center justify-center w-full min-w-0 shrink-0 overflow-visible"
             >
               <img
