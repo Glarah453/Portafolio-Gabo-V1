@@ -473,7 +473,7 @@ export default function PortfolioHome({
           </div>
 
           <div className="flex items-center gap-4">
-            <button
+            <motion.button
               onClick={() =>
                 setLanguage(language === "es" ? "en" : "es")
               }
@@ -484,9 +484,9 @@ export default function PortfolioHome({
               transition={hoverTransition}
             >
               {language === "es" ? "ES / EN" : "EN / ES"}
-            </button>
+            </motion.button>
 
-            <button
+            <motion.button
               onClick={() => setMenuOpen(!menuOpen)}
               className="text-2xl text-white md:hidden"
               aria-label="Toggle navigation"
@@ -496,7 +496,7 @@ export default function PortfolioHome({
               transition={hoverTransition}
             >
               {menuOpen ? "×" : "☰"}
-            </button>
+            </motion.button>
           </div>
         </nav>
 
@@ -577,24 +577,52 @@ export default function PortfolioHome({
               {t.greeting}
             </motion.p>
 
-            <h1 className="max-w-4xl text-3xl font-bold tracking-tight sm:text-5xl lg:text-7xl">
+            <motion.h1
+              variants={{
+                hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 15 },
+                visible: { opacity: 1, y: 0 },
+              }}
+              transition={heroTransition}
+              className="max-w-4xl text-3xl font-bold tracking-tight sm:text-5xl lg:text-7xl"
+            >
               Gabriel Lara
               <span className="text-gradient block">
                 Hormazábal.
               </span>
-            </h1>
+            </motion.h1>
 
-            <h2 className="mt-5 text-base font-semibold leading-relaxed text-white sm:text-xl lg:mt-8 lg:text-2xl">
+            <motion.h2
+              variants={{
+                hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 15 },
+                visible: { opacity: 1, y: 0 },
+              }}
+              transition={heroTransition}
+              className="mt-5 text-base font-semibold leading-relaxed text-white sm:text-xl lg:mt-8 lg:text-2xl"
+            >
               {t.role}
-            </h2>
+            </motion.h2>
 
-            <p className="mt-2 text-xs tracking-wide text-accent-highlight lg:text-sm">
+            <motion.p
+              variants={{
+                hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 15 },
+                visible: { opacity: 1, y: 0 },
+              }}
+              transition={heroTransition}
+              className="mt-2 text-xs tracking-wide text-accent-highlight lg:text-sm"
+            >
               {t.secondaryRole}
-            </p>
+            </motion.p>
 
-            <p className="mt-4 max-w-2xl text-sm leading-6 text-muted lg:mt-7 lg:text-base lg:leading-8">
+            <motion.p 
+              variants={{
+                hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 15 },
+                visible: { opacity: 1, y: 0 },
+              }}
+              transition={heroTransition}
+              className="mt-4 max-w-2xl text-sm leading-6 text-muted lg:mt-7 lg:text-base lg:leading-8"
+            >
               {t.description}
-            </p>
+            </motion.p>
 
             <div className="mt-6 flex flex-wrap gap-3 lg:mt-10 lg:gap-4">
               <a
