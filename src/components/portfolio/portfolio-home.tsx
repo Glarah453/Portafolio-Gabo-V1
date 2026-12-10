@@ -1412,6 +1412,12 @@ export default function PortfolioHome({
               <Reveal key={publication.number} delay={index * 0.15} y={30}>
                 <motion.article
                   // key={publication.number}
+                  whileHover={
+                    shouldReduceMotion
+                      ? undefined
+                      : { y: -4 }
+                  }
+                  transition={hoverTransition}
                   className="group rounded-xl border border-border bg-surface p-4 transition-all duration-300 hover:border-accent/60 md:p-9"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-4">
