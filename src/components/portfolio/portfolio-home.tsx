@@ -812,7 +812,12 @@ export default function PortfolioHome({
                 <div className="relative">
                   <div className="absolute inset-0 rounded-full bg-accent/25 blur-3xl" />
 
-                  <div className="relative h-48 w-48 overflow-hidden rounded-full border border-accent/40 shadow-xl shadow-accent/20 sm:h-56 sm:w-56 lg:h-64 lg:w-64">
+                  <motion.div
+                    whileHover={shouldReduceMotion ? undefined : { scale: 1.04 }}
+                    transition={hoverTransition}
+                    className="relative h-48 w-48 overflow-hidden rounded-full border border-accent/40 shadow-xl shadow-accent/20 sm:h-56 sm:w-56 lg:h-64 lg:w-64"
+                  >
+                  {/* <div className="relative h-48 w-48 overflow-hidden rounded-full border border-accent/40 shadow-xl shadow-accent/20 sm:h-56 sm:w-56 lg:h-64 lg:w-64"> */}
                     <Image
                       src="/images/perfil/logo-perfil.jpg"
                       alt={
@@ -824,7 +829,8 @@ export default function PortfolioHome({
                       sizes="(max-width: 640px) 192px, (max-width: 1024px) 224px, 256px"
                       className="object-cover"
                     />
-                  </div>
+                  {/* </div> */}
+                  </motion.div>
                 </div>
 
                 <div className="grid w-full max-w-sm gap-3">
@@ -849,9 +855,12 @@ export default function PortfolioHome({
             {/* Statistics */}
             <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3 lg:mt-16">
               {/* Projects */}
-              <a
+              <motion.a
                 href="#portfolio"
                 onClick={() => setPortfolioTab("projects")}
+                whileHover={shouldReduceMotion ? undefined : { y: -5, scale: 1.02 }}
+                whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
+                transition={hoverTransition}
                 className="group rounded-xl border border-border bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:bg-surface-elevated sm:p-6"
               >
                 <div className="flex items-center justify-between">
@@ -878,12 +887,15 @@ export default function PortfolioHome({
                     ↗
                   </span>
                 </div>
-              </a>
+              </motion.a>
 
               {/* Certificates */}
-              <a
+              <motion.a
                 href="#portfolio"
                 onClick={() => setPortfolioTab("certificates")}
+                whileHover={shouldReduceMotion ? undefined : { y: -5, scale: 1.02 }}
+                whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
+                transition={hoverTransition}
                 className="group rounded-xl border border-border bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:bg-surface-elevated sm:p-6"
               >
                 <div className="flex items-center justify-between">
@@ -910,12 +922,15 @@ export default function PortfolioHome({
                     ↗
                   </span>
                 </div>
-              </a>
+              </motion.a>
 
               {/* Experience */}
-              <a
+              <motion.a
                 href="#portfolio"
                 onClick={() => setPortfolioTab("projects")}
+                whileHover={shouldReduceMotion ? undefined : { y: -5, scale: 1.02 }}
+                whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
+                transition={hoverTransition}
                 className="group rounded-xl border border-border bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:bg-surface-elevated sm:p-6"
               >
                 <div className="flex items-center justify-between">
@@ -942,7 +957,7 @@ export default function PortfolioHome({
                     ↗
                   </span>
                 </div>
-              </a>
+              </motion.a>
             </div>
           </div>
         </Reveal>
