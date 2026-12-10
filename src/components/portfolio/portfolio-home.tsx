@@ -632,7 +632,7 @@ export default function PortfolioHome({
               transition={heroTransition}
               className="mt-6 flex flex-wrap gap-3 lg:mt-10 lg:gap-4"
             >
-            {/* <div className="mt-6 flex flex-wrap gap-3 lg:mt-10 lg:gap-4"> */}
+{/* <div className="mt-6 flex flex-wrap gap-3 lg:mt-10 lg:gap-4"> */}
               <motion.a
                 href="#portfolio"
                 whileHover={shouldReduceMotion ? undefined : { y: -3, scale: 1.03 }}
@@ -1080,9 +1080,18 @@ export default function PortfolioHome({
             ))}
           </div>
 
+          <AnimatePresence mode="wait" initial={false}>
           {/* Projects */}
           {portfolioTab === "projects" && (
-            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <motion.div
+              key="projects"
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.3 }}
+              className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+            >
+            {/* <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"> */}
               {projects.map((project, index) => (
                 // {/* <Reveal key={project.number} delay={index * 0.12} y={30}> */}
                 <Reveal
@@ -1201,7 +1210,8 @@ export default function PortfolioHome({
                   </span>
                 </button>
               </div>
-            </div>
+            {/* </div> */}
+            </motion.div>
           )}
 
           {/* Certificates */}
