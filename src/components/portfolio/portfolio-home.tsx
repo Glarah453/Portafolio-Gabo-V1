@@ -536,7 +536,19 @@ export default function PortfolioHome({
       >
         {/* <div className="mx-auto grid w-full max-w-7xl items-center gap-16 py-24 lg:grid-cols-[1.4fr_0.6fr]"> */}
         <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 py-16 lg:grid-cols-[1.4fr_0.6fr] lg:gap-16 lg:py-24">
-          <div>
+          {/* <div> */}
+          <motion.div
+            initial={shouldReduceMotion ? false : "hidden"}
+            animate="visible"
+            variants={{
+              hidden: {},
+              visible: {
+                transition: {
+                  staggerChildren: shouldReduceMotion ? 0 : 0.13,
+                },
+              },
+            }}
+          >
             <div className="mb-4 lg:mb-8 inline-flex items-center gap-3 rounded-full border border-accent/40 bg-accent/10 px-3 py-1.5 lg:px-4 lg:py-2">
               <span className="h-2 w-2 animate-pulse rounded-full bg-accent-highlight" />
               <span className="text-[10px] lg:text-xs font-medium tracking-wide text-rose-200">
@@ -582,7 +594,8 @@ export default function PortfolioHome({
                 {t.contactButton}
               </a>
             </div>
-          </div>
+          {/* </div> */}
+          </motion.div>
 
           <div className="relative flex justify-center lg:justify-center">
             <div className="absolute inset-0 rounded-full bg-accent/10 blur-3xl" />
