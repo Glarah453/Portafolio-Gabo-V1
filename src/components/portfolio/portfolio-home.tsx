@@ -1651,187 +1651,213 @@ export default function PortfolioHome({
           <form
             onSubmit={handleContactSubmit}
             noValidate
-            className="mx-auto mt-12 w-full max-w-3xl space-y-6"
+            className="relative mx-auto mt-12 w-full max-w-4xl overflow-hidden rounded-3xl border border-white/10 bg-white/[0.025] p-5 shadow-2xl shadow-black/20 backdrop-blur-xl sm:p-8 lg:p-10"
           >
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-              {/* Nombre */}
-              <div className="space-y-2">
-                <label htmlFor="contact-name" className="text-sm text-muted">
-                  {language === "es" ? "Nombre" : "Name"}
-                </label>
+            {/* Decoración de fondo */}
+            <div className="pointer-events-none absolute -right-32 -top-32 h-72 w-72 rounded-full bg-rose-900/15 blur-[100px]" />
+            <div className="pointer-events-none absolute -bottom-32 -left-32 h-72 w-72 rounded-full bg-rose-950/20 blur-[100px]" />
 
+            <div className="relative space-y-7">
+              <div className="mb-8">
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-highlight">
+                  {language === "es" ? "Hablemos" : "Let's talk"}
+                </p>
+                <h3 className="mt-2 text-xl font-semibold text-white sm:text-2xl">
+                  {language === "es"
+                    ? "Envíame un mensaje"
+                    : "Send me a message"}
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-muted">
+                  {language === "es"
+                    ? "Completa el formulario y me pondré en contacto contigo."
+                    : "Fill out the form and I'll get back to you."}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                {/* Nombre */}
+                <div className="space-y-2">
+                  <label htmlFor="contact-name" className="text-sm font-medium text-white/80">
+                    {language === "es" ? "Nombre" : "Name"}
+                  </label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    autoComplete="name"
+                    maxLength={100}
+                    required
+                    value={contactForm.name}
+                    onChange={(e) => {
+                      setContactForm((prev) => ({ ...prev, name: e.target.value }));
+                      setContactErrors((prev) => ({ ...prev, name: "" }));
+                      setContactStatus("idle");
+                    }}
+                    placeholder={language === "es" ? "Tu nombre" : "Your name"}
+                    className="w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3.5 text-sm text-white outline-none transition-all duration-300 placeholder:text-muted/50 hover:border-white/20 focus:border-rose-700/70 focus:bg-rose-950/10 focus:ring-2 focus:ring-rose-900/20"
+                  />
+                  {contactErrors.name && (
+                    <p className="text-xs text-red-400">{contactErrors.name}</p>
+                  )}
+                </div>
+
+                {/* Correo */}
+                <div className="space-y-2">
+                  <label htmlFor="contact-email" className="text-sm font-medium text-white/80">
+                    {language === "es" ? "Correo electrónico" : "Email"}
+                  </label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    autoComplete="email"
+                    maxLength={254}
+                    required
+                    value={contactForm.email}
+                    onChange={(e) => {
+                      setContactForm((prev) => ({ ...prev, email: e.target.value }));
+                      setContactErrors((prev) => ({ ...prev, email: "" }));
+                      setContactStatus("idle");
+                    }}
+                    placeholder="correo@ejemplo.com"
+                    className="w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3.5 text-sm text-white outline-none transition-all duration-300 placeholder:text-muted/50 hover:border-white/20 focus:border-rose-700/70 focus:bg-rose-950/10 focus:ring-2 focus:ring-rose-900/20"
+                  />
+                  {contactErrors.email && (
+                    <p className="text-xs text-red-400">{contactErrors.email}</p>
+                  )}
+                </div>
+              </div>
+
+              {/* Asunto */}
+              <div className="space-y-2">
+                <label htmlFor="contact-subject" className="text-sm font-medium text-white/80">
+                  {language === "es" ? "Asunto" : "Subject"}
+                </label>
                 <input
-                  id="contact-name"
+                  id="contact-subject"
                   type="text"
-                  autoComplete="name"
-                  maxLength={100}
+                  maxLength={150}
                   required
-                  value={contactForm.name}
+                  value={contactForm.subject}
                   onChange={(e) => {
-                    setContactForm((prev) => ({ ...prev, name: e.target.value }));
-                    setContactErrors((prev) => ({ ...prev, name: "" }));
+                    setContactForm((prev) => ({ ...prev, subject: e.target.value }));
+                    setContactErrors((prev) => ({ ...prev, subject: "" }));
                     setContactStatus("idle");
                   }}
-                  placeholder={language === "es" ? "Tu nombre" : "Your name"}
-                  className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-muted/60 focus:border-rose-700"
+                  placeholder={
+                    language === "es"
+                      ? "¿Sobre qué quieres hablar?"
+                      : "What would you like to discuss?"
+                  }
+                  className="w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3.5 text-sm text-white outline-none transition-all duration-300 placeholder:text-muted/50 hover:border-white/20 focus:border-rose-700/70 focus:bg-rose-950/10 focus:ring-2 focus:ring-rose-900/20"
                 />
-
-                {contactErrors.name && (
-                  <p className="text-xs text-red-400">{contactErrors.name}</p>
+                {contactErrors.subject && (
+                  <p className="text-xs text-red-400">{contactErrors.subject}</p>
                 )}
               </div>
 
-              {/* Correo */}
+              {/* Mensaje */}
               <div className="space-y-2">
-                <label htmlFor="contact-email" className="text-sm text-muted">
-                  {language === "es" ? "Correo electrónico" : "Email"}
-                </label>
-
-                <input
-                  id="contact-email"
-                  type="email"
-                  autoComplete="email"
-                  maxLength={254}
+                <div className="flex items-center justify-between gap-3">
+                  <label htmlFor="contact-message" className="text-sm font-medium text-white/80">
+                    {language === "es" ? "Mensaje" : "Message"}
+                  </label>
+                  <span className="text-xs tabular-nums text-muted">
+                    {contactForm.message.length}/5000
+                  </span>
+                </div>
+                <textarea
+                  id="contact-message"
+                  rows={6}
+                  maxLength={5000}
                   required
-                  value={contactForm.email}
+                  value={contactForm.message}
                   onChange={(e) => {
-                    setContactForm((prev) => ({ ...prev, email: e.target.value }));
-                    setContactErrors((prev) => ({ ...prev, email: "" }));
+                    setContactForm((prev) => ({ ...prev, message: e.target.value }));
+                    setContactErrors((prev) => ({ ...prev, message: "" }));
                     setContactStatus("idle");
                   }}
-                  placeholder="correo@ejemplo.com"
-                  className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-muted/60 focus:border-rose-700"
+                  placeholder={
+                    language === "es"
+                      ? "Escribe tu mensaje..."
+                      : "Write your message..."
+                  }
+                  className="w-full resize-y rounded-xl border border-white/10 bg-black/20 px-4 py-3.5 text-sm leading-6 text-white outline-none transition-all duration-300 placeholder:text-muted/50 hover:border-white/20 focus:border-rose-700/70 focus:bg-rose-950/10 focus:ring-2 focus:ring-rose-900/20"
                 />
-
-                {contactErrors.email && (
-                  <p className="text-xs text-red-400">{contactErrors.email}</p>
+                {contactErrors.message && (
+                  <p className="text-xs text-red-400">{contactErrors.message}</p>
                 )}
               </div>
-            </div>
 
-            {/* Asunto */}
-            <div className="space-y-2">
-              <label htmlFor="contact-subject" className="text-sm text-muted">
-                {language === "es" ? "Asunto" : "Subject"}
-              </label>
-
-              <input
-                id="contact-subject"
-                type="text"
-                maxLength={150}
-                required
-                value={contactForm.subject}
-                onChange={(e) => {
-                  setContactForm((prev) => ({ ...prev, subject: e.target.value }));
-                  setContactErrors((prev) => ({ ...prev, subject: "" }));
-                  setContactStatus("idle");
-                }}
-                placeholder={
-                  language === "es" ? "¿Sobre qué quieres hablar?" : "What would you like to discuss?"
-                }
-                className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-muted/60 focus:border-rose-700"
-              />
-
-              {contactErrors.subject && (
-                <p className="text-xs text-red-400">{contactErrors.subject}</p>
-              )}
-            </div>
-
-            {/* Mensaje */}
-            <div className="space-y-2">
-              <div className="flex items-center justify-between gap-3">
-                <label htmlFor="contact-message" className="text-sm text-muted">
-                  {language === "es" ? "Mensaje" : "Message"}
-                </label>
-
-                <span className="text-xs text-muted">
-                  {contactForm.message.length}/5000
-                </span>
-              </div>
-
-              <textarea
-                id="contact-message"
-                rows={6}
-                maxLength={5000}
-                required
-                value={contactForm.message}
-                onChange={(e) => {
-                  setContactForm((prev) => ({ ...prev, message: e.target.value }));
-                  setContactErrors((prev) => ({ ...prev, message: "" }));
-                  setContactStatus("idle");
-                }}
-                placeholder={
-                  language === "es"
-                    ? "Escribe tu mensaje..."
-                    : "Write your message..."
-                }
-                className="w-full resize-y rounded-xl border border-border bg-background px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-muted/60 focus:border-rose-700"
-              />
-
-              {contactErrors.message && (
-                <p className="text-xs text-red-400">{contactErrors.message}</p>
-              )}
-            </div>
-
-            {/* Honeypot anti-spam */}
-            <div
-              className="absolute -left-[9999px] h-px w-px overflow-hidden"
-              aria-hidden="true"
-            >
-              <label htmlFor="contact-website">Website</label>
-              <input
-                id="contact-website"
-                name="website"
-                type="text"
-                tabIndex={-1}
-                autoComplete="off"
-                value={contactForm.website}
-                onChange={(e) =>
-                  setContactForm((prev) => ({ ...prev, website: e.target.value }))
-                }
-              />
-            </div>
-
-            {/* Resultado del envío */}
-            {contactStatus === "success" && (
+              {/* Honeypot */}
               <div
-                role="status"
-                className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm text-emerald-400"
+                className="absolute -left-[9999px] h-px w-px overflow-hidden"
+                aria-hidden="true"
               >
-                {language === "es"
-                  ? "¡Mensaje enviado correctamente! Gracias por contactarme."
-                  : "Message sent successfully! Thank you for contacting me."}
+                <label htmlFor="contact-website">Website</label>
+                <input
+                  id="contact-website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={contactForm.website}
+                  onChange={(e) =>
+                    setContactForm((prev) => ({ ...prev, website: e.target.value }))
+                  }
+                />
               </div>
-            )}
 
-            {contactStatus === "error" && (
-              <div
-                role="alert"
-                className="rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-400"
-              >
-                {language === "es"
-                  ? "No pudimos procesar tu mensaje. Inténtalo nuevamente."
-                  : "We couldn't process your message. Please try again."}
-              </div>
-            )}
-
-            {/* Botón */}
-            <button
-              type="submit"
-              disabled={contactStatus === "loading"}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-rose-800 px-6 py-4 text-sm font-medium text-white transition-all hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
-            >
-              {contactStatus === "loading" ? (
-                <>
-                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
-                  {language === "es" ? "Enviando..." : "Sending..."}
-                </>
-              ) : (
-                <>
-                  {language === "es" ? "Enviar mensaje" : "Send message"}
-                </>
+              {/* Resultado */}
+              {contactStatus === "success" && (
+                <div
+                  role="status"
+                  className="rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-4 text-sm text-emerald-400"
+                >
+                  {language === "es"
+                    ? "¡Mensaje enviado correctamente! Gracias por contactarme."
+                    : "Message sent successfully! Thank you for contacting me."}
+                </div>
               )}
-            </button>
+
+              {contactStatus === "error" && (
+                <div
+                  role="alert"
+                  className="rounded-xl border border-red-500/20 bg-red-500/10 p-4 text-sm text-red-400"
+                >
+                  {language === "es"
+                    ? "No pudimos procesar tu mensaje. Inténtalo nuevamente."
+                    : "We couldn't process your message. Please try again."}
+                </div>
+              )}
+
+              {/* Botón */}
+              <div className="flex flex-col items-start gap-3 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-xs leading-5 text-muted">
+                  {language === "es"
+                    ? "Responderé a tu mensaje lo antes posible."
+                    : "I'll respond to your message as soon as possible."}
+                </p>
+
+                <button
+                  type="submit"
+                  disabled={contactStatus === "loading"}
+                  className="group inline-flex w-full items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-rose-900 to-rose-700 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-rose-950/30 transition-all duration-300 hover:-translate-y-1 hover:from-rose-800 hover:to-rose-600 hover:shadow-xl hover:shadow-rose-900/30 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                >
+                  {contactStatus === "loading" ? (
+                    <>
+                      <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+                      {language === "es" ? "Enviando..." : "Sending..."}
+                    </>
+                  ) : (
+                    <>
+                      {language === "es" ? "Enviar mensaje" : "Send message"}
+                      <span className="transition-transform duration-300 group-hover:translate-x-1">
+                        →
+                      </span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
           </form>
         </Reveal>
       </section>
