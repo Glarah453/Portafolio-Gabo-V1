@@ -441,6 +441,25 @@ export default function PortfolioHome({
     ease: "easeOut" as const,
   };
 
+
+  const [contactForm, setContactForm] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+    website: "",
+  });
+
+  const [contactErrors, setContactErrors] = useState<
+    Record<string, string>
+  >({});
+
+  const [contactStatus, setContactStatus] = useState<
+    "idle" | "loading" | "success" | "error"
+  >("idle");
+
+
+
   return (
     <main className="min-h-screen overflow-hidden bg-background">
       <WelcomeScreen language={language} />
