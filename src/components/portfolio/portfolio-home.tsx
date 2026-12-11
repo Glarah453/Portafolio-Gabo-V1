@@ -514,10 +514,28 @@ export default function PortfolioHome({
                   <motion.a
                     key={item.href}
                     href={item.href}
-                    onClick={() => setMenuOpen(false)}
+                    onClick={(event) => {
+                      event.preventDefault();
+
+                      setMenuOpen(false);
+
+                      window.setTimeout(() => {
+                        const target = document.querySelector(item.href);
+
+                        if (target) {
+                          target.scrollIntoView({
+                            behavior: "smooth",
+                            block: "start",
+                          });
+
+                          window.history.pushState(null, "", item.href);
+                        }
+                      }, 100);
+                    }}
                     whileHover={shouldReduceMotion ? undefined : { x: 5 }}
                     transition={hoverTransition}
-                    className="text-sm text-muted hover:text-white"
+                    // className="text-sm text-muted hover:text-white"
+                    className="block py-2 text-sm text-muted hover:text-white"
                   >
                     {item.label}
                   </motion.a>
@@ -683,17 +701,16 @@ export default function PortfolioHome({
                 shouldReduceMotion
                   ? undefined
                   : {
-                      scale: 1.04,
-                      y: -6,
-                      rotate: 1,
-                      filter: "drop-shadow(0px 0px 25px rgba(159, 18, 57, 0.35))",
+                      scale: 1.13,
+                      y: -8,
+                      rotate: 2.5,
+                      filter: "drop-shadow(0px 0px 30px rgba(159, 18, 57, 0.45))",
                     }
               }
               whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
               transition={{
-                duration: shouldReduceMotion ? 0 : 0.8,
+                duration: shouldReduceMotion ? 0 : 0.35,
                 ease: "easeOut",
-                delay: shouldReduceMotion ? 0 : 0.35,
               }}
               className="relative flex items-center justify-center w-full min-w-0 shrink-0 overflow-visible"
             >
@@ -777,7 +794,7 @@ export default function PortfolioHome({
       {/* About */}
       <section
         id="about"
-        className="border-t border-border px-5 py-16 lg:px-10 lg:py-28"
+        className="md:scroll-mt-24 border-t border-border px-5 py-16 lg:px-10 lg:py-28"
       >
         <Reveal>
           <div className="mx-auto max-w-7xl">
@@ -1045,7 +1062,7 @@ export default function PortfolioHome({
       {/* Portfolio */}
       <section
         id="portfolio"
-        className="border-t border-border px-5 py-16 lg:px-10 lg:py-28"
+        className="md:scroll-mt-16 border-t border-border px-5 py-16 lg:px-10 lg:py-28"
       >
         <div className="mx-auto max-w-7xl">
           <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] lg:mb-5 lg:text-xs lg:tracking-[0.25em] text-accent-highlight">
@@ -1413,7 +1430,7 @@ export default function PortfolioHome({
       {/* Publications */}
       <section
         id="publications"
-        className="border-t border-border bg-surface/40 px-5 py-16 lg:px-10 lg:py-28"
+        className="md:scroll-mt-4 border-t border-border bg-surface/40 px-5 py-16 lg:px-10 lg:py-28"
       >
         <div className="mx-auto max-w-7xl">
           <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] lg:mb-5 lg:text-xs lg:tracking-[0.25em] text-accent-highlight">
@@ -1493,21 +1510,23 @@ export default function PortfolioHome({
       {/* Contact */}
       <section
         id="contact"
-        className="hero-glow border-t border-border px-5 py-16 lg:px-10 lg:py-28"
+        className="md:scroll-mt-4 hero-glow border-t border-border px-5 py-16 lg:px-10 lg:py-28"
       >
-        <div className="mx-auto max-w-7xl">
-          <p className="mb-5 text-xs font-semibold tracking-[0.25em] text-accent-highlight">
-            {t.contactLabel}
-          </p>
+        <Reveal>
+          <div className="mx-auto max-w-7xl">
+            <p className="mb-5 text-xs font-semibold tracking-[0.25em] text-accent-highlight">
+              {t.contactLabel}
+            </p>
 
-          <h2 className="max-w-3xl text-2xl font-bold leading-tight sm:text-3xl lg:text-6xl">
-            {t.contactTitle}
-          </h2>
+            <h2 className="max-w-3xl text-2xl font-bold leading-tight sm:text-3xl lg:text-6xl">
+              {t.contactTitle}
+            </h2>
 
-          <p className="mt-5 max-w-2xl text-sm leading-6 text-muted lg:mt-7 lg:text-base lg:leading-8">
-            {t.contactDescription}
-          </p>
-        </div>
+            <p className="mt-5 max-w-2xl text-sm leading-6 text-muted lg:mt-7 lg:text-base lg:leading-8">
+              {t.contactDescription}
+            </p>
+          </div>
+        </Reveal>
       </section>
 
       {/* Footer */}
