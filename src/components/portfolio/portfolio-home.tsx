@@ -459,7 +459,110 @@ export default function PortfolioHome({
   >("idle");
 
 
+  const handleContactSubmit = async (
+    event: FormEvent<HTMLFormElement>
+  ) => {
+    event.preventDefault();
 
+    const errors: Record<string, string> = {};
+
+    if (contactForm.name.trim().length < 2) {
+      errors.name =
+        language === "es"
+          ? "Ingresa un nombre válido."
+          : "Enter a valid name.";
+    }
+
+    if (
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactForm.email.trim())
+    ) {
+      errors.email =
+        language === "es"
+          ? "Ingresa un correo válido."
+          : "Enter a valid email.";
+    }
+
+    if (contactForm.subject.trim().length < 3) {
+      errors.subject =
+        language === "es"
+          ? "El asunto debe tener al menos 3 caracteres."
+          : "Subject must contain at least 3 characters.";
+    }
+
+    if (contactForm.message.trim().length < 10) {
+      errors.message =
+        language === "es"
+          ? "El mensaje debe tener al menos 10 caracteres."
+          : "Message must contain at least 10 characters.";
+    }
+
+    if (contactForm.message.length > 5000) {
+      errors.message =
+        language === "es"
+          ? "El mensaje no puede superar los 5000 caracteres."
+          : "Message cannot exceed 5000 characters.";
+    }
+
+    setContactErrors(errors);
+
+    if (Object.keys(errors).length > 0) {
+      setContactStatus("idle");
+      return;
+    }
+
+    setContactStatus("loading");
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          ...contactForm,
+          name: contactForm.name.trim(),
+          email: contactForm.email.trim(),
+          subject: contactForm.subject.trim(),
+          message: contactForm.message.trim(),
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        if (data.errors) {
+          const serverErrors: Record<string, string> = {};
+
+          Object.entries(data.errors).forEach(([key, value]) => {
+            if (Array.isArray(value) && value[0]) {
+              serverErrors[key] = String(value[0]);
+            }
+          });
+
+          setContactErrors(serverErrors);
+        }
+
+        throw new Error(data.message || "Request failed");
+      }
+
+      setContactForm({
+        name: "",
+        email: "",
+        subject: "",
+        message: "",
+        website: "",
+      });
+
+      setContactErrors({});
+      setContactStatus("success");
+    } catch (error) {
+      console.error("Contact form error:", error);
+      setContactStatus("error");
+    }
+  };
+  
+
+  
   return (
     <main className="min-h-screen overflow-hidden bg-background">
       <WelcomeScreen language={language} />
