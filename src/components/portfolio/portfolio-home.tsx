@@ -2,6 +2,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 import Image from "next/image";
 import {
   SiPython,
@@ -1264,85 +1265,64 @@ export default function PortfolioHome({
                     }
                   >
                     <motion.article
-                      // key={project.number}
                       whileHover={
                         shouldReduceMotion
                           ? undefined
-                          : { y: -5, scale: 1.01 }
+                          : { y: -6, scale: 1.015 }
                       }
                       transition={hoverTransition}
-                      className="group overflow-hidden rounded-xl border border-border bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-accent/60"
+                      className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface transition-colors duration-300 hover:border-accent/60"
                     >
+                      {/* Imagen */}
                       <div className="relative aspect-video overflow-hidden bg-background">
                         <Image
                           src={project.image}
                           alt={project.title}
                           fill
                           sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                         />
 
-                        <div className="absolute inset-0 bg-gradient-to-t from-background/50 to-transparent" />
-
-                        <span className="absolute left-4 top-4 rounded-md border border-white/10 bg-background/80 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur">
-                          {project.number}
-                        </span>
+                        <div className="absolute inset-0 bg-gradient-to-t from-background/30 via-transparent to-transparent opacity-80" />
                       </div>
 
-                      <div className="p-6">
-                        <p className="text-[10px] font-medium uppercase tracking-wide text-accent-highlight lg:text-xs">
-                          {project.category}
-                        </p>
-
-                        <h3 className="mt-3 text-lg font-bold lg:text-xl">
+                      {/* Información */}
+                      <div className="flex flex-1 flex-col p-5 sm:p-6">
+                        <h3 className="text-lg font-bold leading-snug text-white transition-colors duration-300 group-hover:text-accent-highlight lg:text-xl">
                           {project.title}
                         </h3>
 
-                        <p className="mt-3 min-h-0 text-xs leading-6 text-muted lg:mt-4 lg:min-h-28 lg:text-sm lg:leading-7">
+                        <p className="mt-3 line-clamp-2 min-h-[3rem] text-xs leading-6 text-muted sm:text-sm">
                           {project.description[language]}
                         </p>
 
-                        <div className="mt-5 flex flex-wrap gap-2">
-                          {project.technologies.map((technology) => (
-                            <span
-                              key={technology}
-                              className="rounded-md border border-border bg-background px-2.5 py-1.5 text-xs text-muted"
-                            >
-                              {technology}
-                            </span>
-                          ))}
-                        </div>
-
-                        <div className="mt-7 flex flex-wrap gap-3">
-                          {project.demoUrl && (
+                        {/* Botones */}
+                        <div className="mt-auto flex items-center justify-between gap-3 border-t border-border pt-5">
+                          {project.demoUrl ? (
                             <a
                               href={project.demoUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="rounded-lg bg-accent px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-accent-highlight active:scale-95"
+                              className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-xs font-semibold text-white transition-all duration-300 hover:bg-accent-highlight hover:shadow-lg hover:shadow-accent/20 active:scale-95"
                             >
-                              Live Demo ↗
+                              Live Demo
+                              <span>↗</span>
                             </a>
-                          )}
-
-                          {project.githubUrl && (
-                            <a
-                              href={project.githubUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="rounded-lg border border-border px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:border-accent-highlight active:scale-95"
-                            >
-                              GitHub ↗
-                            </a>
-                          )}
-
-                          {!project.demoUrl && !project.githubUrl && (
-                            <span className="rounded-lg border border-accent/30 bg-accent/10 px-4 py-2.5 text-xs font-medium text-rose-200">
-                              {language === "es"
-                                ? "Proyecto de investigación"
-                                : "Research project"}
+                          ) : (
+                            <span className="rounded-lg border border-border px-4 py-2.5 text-xs text-muted">
+                              {language === "es" ? "Investigación" : "Research"}
                             </span>
                           )}
+
+                          <Link
+                            href={`/projects/${project.slug}`}
+                            className="group/details inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2.5 text-xs font-semibold text-white transition-all duration-300 hover:border-accent-highlight hover:bg-accent/10"
+                          >
+                            {language === "es" ? "Detalles" : "Details"}
+                            <span className="transition-transform duration-300 group-hover/details:translate-x-1">
+                              →
+                            </span>
+                          </Link>
                         </div>
                       </div>
                     </motion.article>
