@@ -190,13 +190,35 @@ export default function ProjectDetails({
             </p>
 
             <div className="mt-6 flex flex-wrap gap-3">
-              {project.technologies.map((technology) => (
-                <span
-                  key={technology}
-                  className="rounded-lg border border-border bg-surface px-4 py-2.5 text-sm text-white transition-all duration-300 hover:border-accent-highlight hover:bg-accent/10"
+              {/* {project.technologies.map((technology) => ( */}
+              {/*   <span */}
+              {/*     key={technology} */}
+              {/*     className="rounded-lg border border-border bg-surface px-4 py-2.5 text-sm text-white transition-all duration-300 hover:border-accent-highlight hover:bg-accent/10" */}
+              {/*   > */}
+              {/*     {technology} */}
+              {/*   </span> */}
+              {/* ))} */}
+              {project.technologies.map((tech) => (
+                <a
+                  key={tech.name}
+                  href={tech.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  // className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 transition-all hover:border-rose-500/40 hover:bg-rose-500/10"
+                  className="flex items-center gap-2 rounded-xl border border-white/10 bg-rose-950 px-3 py-2 transition-all duration-300 hover:-translate-y-1 hover:bg-accent-highlight hover:shadow-lg hover:shadow-accent-dark/20"
                 >
-                  {technology}
-                </span>
+                  <Image
+                    src={tech.logo}
+                    alt={tech.name}
+                    width={24}
+                    height={24}
+                    className="h-6 w-6 object-contain"
+                  />
+
+                  <span className="text-sm text-gray-300">
+                    {tech.name}
+                  </span>
+                </a>
               ))}
             </div>
           </motion.aside>
