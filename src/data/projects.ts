@@ -1,7 +1,18 @@
+
+
+
 export type LocalizedText = {
   es: string;
   en: string;
 };
+
+
+export type Technology = {
+  name: string;
+  logo: string;
+  url: string;
+};
+
 
 export type Project = {
   number: string;
@@ -11,7 +22,7 @@ export type Project = {
   image: string;
   description: LocalizedText;
   fullDescription: LocalizedText;
-  technologies: string[];
+  technologies: Technology[];
   features: LocalizedText[];
   demoUrl: string;
   githubUrl: string;
@@ -36,12 +47,48 @@ export const projects: Project[] = [
     },
 
     technologies: [
-      "Python",
-      "XGBoost",
-      "LightGBM",
-      "FastAPI",
-      "PostgreSQL",
+      {
+        name: "Python",
+        logo: "/images/technologies/python.png",
+        url: "https://www.python.org/",
+      },
+      {
+        name: "Machine Learning",
+        logo: "/images/technologies/machine-learning.png",
+        url: "https://es.wikipedia.org/wiki/Aprendizaje_autom%C3%A1",
+      },
+      {
+        name: "XGBoost",
+        logo: "/images/technologies/xgboost.png",
+        url: "https://xgboost.ai/",
+      },
+      {
+        name: "LightGBM",
+        logo: "/images/technologies/lightgbm.png",
+        url: "https://lightgbm.readthedocs.io/",
+      },
+      {
+        name: "FastAPI",
+        logo: "/images/technologies/fastapi-logo.png",
+        url: "https://fastapi.tiangolo.com/",
+      },
+      {
+        name: "PostgreSQL",
+        logo: "/images/technologies/postgresql.png",
+        url: "https://www.postgresql.org/",
+      },
+      {
+        name: "HTML5",
+        logo: "/images/technologies/html5.png",
+        url: "https://openwebinars.net/blog/que-es-html5/",
+      },
+      {
+        name: "Tailwind CSS",
+        logo: "/images/technologies/tailwindcss.png",
+        url: "https://tailwindcss.com/",
+      },
     ],
+
 
     features: [
       {
@@ -80,11 +127,51 @@ export const projects: Project[] = [
     },
 
     technologies: [
-      "Python",
-      "Machine Learning",
-      "RFM",
-      "K-Means",
-      "Next.js",
+      {
+        name: "Next.js 14",
+        logo: "/images/technologies/nextjs.png",
+        url: "https://nextjs.org/",
+      },
+      {
+        name: "TypeScript",
+        logo: "/images/technologies/typescript.png",
+        url: "https://www.typescriptlang.org/",
+      },
+      {
+        name: "PostgreSQL",
+        logo: "/images/technologies/postgresql.png",
+        url: "https://www.postgresql.org/",
+      },
+      {
+        name: "Machine Learning",
+        logo: "/images/technologies/machine-learning.png",
+        url: "https://es.wikipedia.org/wiki/Aprendizaje_autom%C3%A1",
+      },
+      {
+        name: "RFM",
+        logo: "/images/technologies/rfm.png",
+        url: "https://mailchimp.com/es/resources/rfm-analysis/",
+      },
+      {
+        name: "K-Means",
+        logo: "/images/technologies/kmeansclustering.png",
+        url: "https://www.ibm.com/mx-es/think/topics/k-means-clustering",
+      },
+      {
+        name: "Tailwind CSS",
+        logo: "/images/technologies/tailwindcss.png",
+        url: "https://tailwindcss.com/",
+      },
+      {
+        name: "Vercel",
+        logo: "/images/technologies/vercel.png",
+        url: "https://vercel.com/",
+      },
+      {
+        name: "Neon ",
+        logo: "/images/technologies/neon-icon.png",
+        url: "https://neon.com/",
+      },
     ],
 
     features: [
@@ -128,10 +215,36 @@ export const projects: Project[] = [
     },
 
     technologies: [
-      "Next.js 14",
-      "TypeScript",
-      "Tailwind CSS",
-      "PostgreSQL",
+      {
+        name: "Next.js 14",
+        logo: "/images/technologies/nextjs.png",
+        url: "https://nextjs.org/",
+      },
+      {
+        name: "TypeScript",
+        logo: "/images/technologies/typescript.png",
+        url: "https://www.typescriptlang.org/",
+      },
+      {
+        name: "PostgreSQL",
+        logo: "/images/technologies/postgresql.png",
+        url: "https://www.postgresql.org/",
+      },
+      {
+        name: "Tailwind CSS",
+        logo: "/images/technologies/tailwindcss.png",
+        url: "https://tailwindcss.com/",
+      },
+      {
+        name: "Vercel",
+        logo: "/images/technologies/vercel.png",
+        url: "https://vercel.com/",
+      },
+      {
+        name: "Neon ",
+        logo: "/images/technologies/neon-icon.png",
+        url: "https://neon.com/",
+      },
     ],
 
     features: [
