@@ -569,7 +569,32 @@ export default function PortfolioHome({
   
 
 
+  useEffect(() => {
+    const restorePortfolio = () => {
+      if (sessionStorage.getItem("portfolio-return") !== "true") {
+        return;
+      }
 
+      sessionStorage.removeItem("portfolio-return");
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          document.getElementById("portfolio")?.scrollIntoView({
+            behavior: "auto",
+            block: "start",
+          });
+        });
+      });
+    };
+
+    window.addEventListener("popstate", restorePortfolio);
+    window.addEventListener("pageshow", restorePortfolio);
+
+    return () => {
+      window.removeEventListener("popstate", restorePortfolio);
+      window.removeEventListener("pageshow", restorePortfolio);
+    };
+  }, []);
 
 
 
