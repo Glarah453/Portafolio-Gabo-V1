@@ -433,6 +433,9 @@ export default function PortfolioHome({
   const t = content[language];
   const shouldReduceMotion = useReducedMotion();
 
+
+
+
   const heroTransition = {
     duration: shouldReduceMotion ? 0 : 0.7,
     ease: "easeOut" as const,
@@ -459,6 +462,7 @@ export default function PortfolioHome({
   const [contactStatus, setContactStatus] = useState<
     "idle" | "loading" | "success" | "error"
   >("idle");
+
 
 
   const handleContactSubmit = async (
@@ -563,6 +567,12 @@ export default function PortfolioHome({
     }
   };
   
+
+
+
+
+
+
 
   
   return (
