@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { projects } from "@/data/projects";
@@ -7,6 +8,30 @@ type Props = {
   params: Promise<{ slug: string }>;
   searchParams: Promise<{ lang?: string }>;
 };
+
+
+export async function generateMetadata({
+  params,
+}: Props): Promise<Metadata> {
+  const { slug } = await params;
+
+  const project = projects.find((item) => item.slug === slug);
+
+  if (!project) {
+    return {
+      title: "Project not found",
+    };
+  }
+
+  return {
+    title: `${project.title} | Portfolio`,
+    description: project.description.es,
+  };
+}
+
+
+
+
 
 async function ProjectContent({ params, searchParams }: Props) {
   const { slug } = await params;
