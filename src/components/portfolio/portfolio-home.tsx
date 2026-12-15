@@ -1316,6 +1316,9 @@ export default function PortfolioHome({
 
                           <Link
                             href={`/projects/${project.slug}?lang=${language}`}
+                            onClick={() => {
+                              sessionStorage.setItem("portfolio-return", "true");
+                            }}
                             className="group/details inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2.5 text-xs font-semibold text-white transition-all duration-300 hover:border-accent-highlight hover:bg-accent/10"
                           >
                             {language === "es" ? "Detalles" : "Details"}
