@@ -37,7 +37,8 @@ export default function ProjectDetails({
   };
 
   const TechnologyList = () => (
-    <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+    <div className="mt-6 flex flex-wrap items-center gap-3">
+    {/* <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2"> */}
       {/* <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3"> */}
       {project.technologies.map((tech, index) => (
         <motion.a
@@ -52,9 +53,19 @@ export default function ProjectDetails({
             delay: shouldReduceMotion ? 0 : index * 0.06,
           }}
           // className="group flex min-w-0 items-center gap-3 rounded-xl border border-white/[0.08] bg-white/[0.025] p-3 transition-all duration-300 hover:-translate-y-1 hover:border-accent-highlight/40 hover:bg-rose-950/40 hover:shadow-lg hover:shadow-rose-950/20"
-          className="group flex min-w-0 items-center gap-3 rounded-xl border border-white/10 bg-rose-950 p-3 transition-all duration-300 hover:-translate-y-1 hover:border-rose-500/40 hover:bg-rose-900 hover:shadow-lg hover:shadow-rose-950/30"
+          // className="group flex min-w-0 items-center gap-3 rounded-xl border border-white/10 bg-rose-950 p-3 transition-all duration-300 hover:-translate-y-1 hover:border-rose-500/40 hover:bg-rose-900 hover:shadow-lg hover:shadow-rose-950/30"
+          className="group inline-flex w-fit max-w-full items-center gap-3 rounded-xl border border-white/10 bg-rose-950 px-4 py-3 transition-all duration-300 hover:-translate-y-1 hover:border-rose-500/40 hover:bg-rose-900 hover:shadow-lg hover:shadow-rose-950/30"
         >
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/[0.06] bg-black/20 p-2">
+          {/* <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/[0.06] bg-black/20 p-2"> */}
+          {/*   <Image */}
+          {/*     src={tech.logo} */}
+          {/*     alt={tech.name} */}
+          {/*     width={32} */}
+          {/*     height={32} */}
+          {/*     className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-110" */}
+          {/*   /> */}
+          {/* </div> */}
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg p-1">
             <Image
               src={tech.logo}
               alt={tech.name}
