@@ -988,14 +988,15 @@ export default function PortfolioHome({
         id="about"
         className="md:scroll-mt-24 border-t border-border px-5 py-16 lg:px-10 lg:py-28"
       >
-        <Reveal>
-          <div className="mx-auto max-w-7xl">
-            <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-accent-highlight lg:mb-5 lg:text-xs lg:tracking-[0.25em]">
-              {t.aboutLabel}
-            </p>
+        {/* <Reveal> */}
+        <div className="mx-auto max-w-7xl">
+          <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-accent-highlight lg:mb-5 lg:text-xs lg:tracking-[0.25em]">
+            {t.aboutLabel}
+          </p>
 
-            {/* About content + profile */}
-            <div className="grid items-center gap-10 md:grid-cols-[1fr_auto] lg:gap-16">
+          {/* About content + profile */}
+          <div className="grid items-center gap-10 md:grid-cols-[1fr_auto] lg:gap-16">
+            <Reveal>
               {/* Description */}
               <div>
                 <h2 className="max-w-xl text-2xl font-bold leading-tight sm:text-3xl lg:text-5xl">
@@ -1015,8 +1016,10 @@ export default function PortfolioHome({
                   <span>↓</span>
                 </a>
               </div>
+            </Reveal>
 
-              {/* Profile image + highlights */}
+            {/* Profile image + highlights */}
+            <Reveal>
               <div className="flex flex-col items-center gap-6">
                 <div className="relative">
                   <div className="absolute inset-0 rounded-full bg-accent/25 blur-3xl" />
@@ -1059,9 +1062,11 @@ export default function PortfolioHome({
                   ))}
                 </div>
               </div>
-            </div>
+            </Reveal>
+          </div>
 
-            {/* Statistics */}
+          {/* Statistics */}
+          <Reveal>
             <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3 lg:mt-16">
               {/* Projects */}
               <motion.a
@@ -1168,8 +1173,9 @@ export default function PortfolioHome({
                 </div>
               </motion.a>
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
+        {/* </Reveal> */}
       </section>
 
       
