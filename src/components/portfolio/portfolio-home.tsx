@@ -1628,7 +1628,14 @@ export default function PortfolioHome({
 
           <div className="mt-14 space-y-5">
             {publications.map((publication, index) => (
-              <Reveal key={publication.number} delay={index * 0.15} y={30}>
+              <Reveal
+                key={publication.number}
+                delay={index * 0.12}
+                y={45}
+                scale={0.96}
+                spring
+              >
+              {/* <Reveal key={publication.number} delay={index * 0.15} y={30}> */}
                 <motion.article
                   // key={publication.number}
                   whileHover={
