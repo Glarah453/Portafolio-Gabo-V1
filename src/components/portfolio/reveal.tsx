@@ -62,3 +62,73 @@ export default function Reveal({
     </motion.div>
   );
 }
+
+
+
+
+interface RevealGroupProps {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+}
+
+export function RevealGroup({
+  children,
+  className,
+  delay = 0,
+}: RevealGroupProps) {
+  const reduceMotion = useReducedMotion();
+
+  return (
+    <motion.div
+      className={className}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: false, amount: 0.2 }}
+      variants={{
+        hidden: {},
+        visible: {
+          transition: {
+            staggerChildren: reduceMotion ? 0 : 0.12,
+            delayChildren: delay,
+          },
+        },
+      }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export function RevealItem({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  const reduceMotion = useReducedMotion();
+
+  return (
+    <motion.div
+      className={className}
+      variants={{
+        hidden: reduceMotion
+          ? {}
+          : { opacity: 0, y: 35, scale: 0.97 },
+        visible: {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          transition: {
+            type: "spring",
+            stiffness: 90,
+            damping: 17,
+          },
+        },
+      }}
+    >
+      {children}
+    </motion.div>
+  );
+}
