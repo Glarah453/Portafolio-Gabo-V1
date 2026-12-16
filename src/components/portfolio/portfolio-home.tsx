@@ -1257,17 +1257,36 @@ export default function PortfolioHome({
         className="md:scroll-mt-16 border-t border-border px-5 py-16 lg:px-10 lg:py-28"
       >
         <div className="mx-auto max-w-7xl">
-          <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] lg:mb-5 lg:text-xs lg:tracking-[0.25em] text-accent-highlight">
-            {t.projectsLabel}
-          </p>
+          <RevealGroup className="max-w-3xl">
+            <RevealItem>
+              <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-accent-highlight lg:mb-5 lg:text-xs lg:tracking-[0.25em]">
+                {t.projectsLabel}
+              </p>
+            </RevealItem>
 
-          <h2 className="text-2xl font-bold sm:text-3xl lg:text-5xl">
-            {t.projectsTitle}
-          </h2>
+            <RevealItem>
+              <h2 className="text-2xl font-bold sm:text-3xl lg:text-5xl">
+                {t.projectsTitle}
+              </h2>
+            </RevealItem>
 
-          <p className="mt-4 max-w-2xl text-sm leading-6 text-muted lg:mt-5 lg:text-base lg:leading-8">
-            {t.projectsDescription}
-          </p>
+            <RevealItem>
+              <p className="mt-4 max-w-2xl text-sm leading-6 text-muted lg:mt-5 lg:text-base lg:leading-8">
+                {t.projectsDescription}
+              </p>
+            </RevealItem>
+          </RevealGroup>
+          {/* <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] lg:mb-5 lg:text-xs lg:tracking-[0.25em] text-accent-highlight"> */}
+          {/*   {t.projectsLabel} */}
+          {/* </p> */}
+          {/**/}
+          {/* <h2 className="text-2xl font-bold sm:text-3xl lg:text-5xl"> */}
+          {/*   {t.projectsTitle} */}
+          {/* </h2> */}
+          {/**/}
+          {/* <p className="mt-4 max-w-2xl text-sm leading-6 text-muted lg:mt-5 lg:text-base lg:leading-8"> */}
+          {/*   {t.projectsDescription} */}
+          {/* </p> */}
 
           {/* Portfolio tabs */}
           <div className="mt-12 grid grid-cols-3 gap-2 rounded-xl border border-border bg-surface p-2">
