@@ -1442,8 +1442,10 @@ export default function PortfolioHome({
                   // {/* <Reveal key={certificate.number} delay={index * 0.12} y={30}> */}
                   <Reveal
                     key={certificate.number}
-                    delay={index * 0.12}
-                    y={30}
+                    delay={index * 0.10}
+                    y={45}
+                    scale={0.94}
+                    spring
                     className={
                       showAllCertificates
                         ? ""
