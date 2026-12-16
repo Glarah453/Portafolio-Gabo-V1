@@ -89,7 +89,7 @@ export function RevealGroup({
         hidden: {},
         visible: {
           transition: {
-            staggerChildren: reduceMotion ? 0 : 0.12,
+            staggerChildren: reduceMotion ? 0 : 0.20,
             delayChildren: delay,
           },
         },
@@ -115,15 +115,20 @@ export function RevealItem({
       variants={{
         hidden: reduceMotion
           ? {}
-          : { opacity: 0, y: 35, scale: 0.97 },
+          : {
+              opacity: 0,
+              y: 65,
+              scale: 0.94,
+              filter: "blur(5px)",
+            },
         visible: {
           opacity: 1,
           y: 0,
           scale: 1,
+          filter: "blur(0px)",
           transition: {
-            type: "spring",
-            stiffness: 90,
-            damping: 17,
+            duration: 0.85,
+            ease: [0.22, 1, 0.36, 1],
           },
         },
       }}

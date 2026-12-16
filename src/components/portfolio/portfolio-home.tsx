@@ -1069,109 +1069,118 @@ export default function PortfolioHome({
           <RevealGroup className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3 lg:mt-16">
           {/* <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3 lg:mt-16"> */}
             {/* Projects */}
-            <motion.a
-              href="#portfolio"
-              onClick={() => setPortfolioTab("projects")}
-              whileHover={shouldReduceMotion ? undefined : { y: -5, scale: 1.02 }}
-              whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
-              transition={hoverTransition}
-              className="group rounded-xl border border-border bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:bg-surface-elevated sm:p-6"
-            >
-              <div className="flex items-center justify-between">
-                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-accent/15 text-lg text-accent-highlight">
-                  &lt;/&gt;
+            <RevealItem>
+              <motion.a
+                href="#portfolio"
+                onClick={() => setPortfolioTab("projects")}
+                whileHover={shouldReduceMotion ? undefined : { y: -5, scale: 1.02 }}
+                whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
+                transition={hoverTransition}
+                className="block w-full group rounded-xl border border-border bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:bg-surface-elevated sm:p-6"
+                // className="group rounded-xl border border-border bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:bg-surface-elevated sm:p-6"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-accent/15 text-lg text-accent-highlight">
+                    &lt;/&gt;
+                  </div>
+
+                  <span className="text-3xl font-bold text-white">
+                    {projects.length}
+                  </span>
                 </div>
 
-                <span className="text-3xl font-bold text-white">
-                  {projects.length}
-                </span>
-              </div>
-
-              <p className="mt-5 text-[10px] font-semibold uppercase tracking-wider text-muted lg:text-xs">
-                {language === "es" ? "Proyectos realizados" : "Total projects"}
-              </p>
-
-              <div className="mt-2 flex items-center justify-between">
-                <p className="text-xs text-muted">
-                  {language === "es"
-                    ? "Soluciones desarrolladas"
-                    : "Solutions developed"}
+                <p className="mt-5 text-[10px] font-semibold uppercase tracking-wider text-muted lg:text-xs">
+                  {language === "es" ? "Proyectos realizados" : "Total projects"}
                 </p>
-                <span className="text-sm text-muted transition-colors group-hover:text-accent-highlight">
-                  ↗
-                </span>
-              </div>
-            </motion.a>
+
+                <div className="mt-2 flex items-center justify-between">
+                  <p className="text-xs text-muted">
+                    {language === "es"
+                      ? "Soluciones desarrolladas"
+                      : "Solutions developed"}
+                  </p>
+                  <span className="text-sm text-muted transition-colors group-hover:text-accent-highlight">
+                    ↗
+                  </span>
+                </div>
+              </motion.a>
+            </RevealItem>
 
             {/* Certificates */}
-            <motion.a
-              href="#portfolio"
-              onClick={() => setPortfolioTab("certificates")}
-              whileHover={shouldReduceMotion ? undefined : { y: -5, scale: 1.02 }}
-              whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
-              transition={hoverTransition}
-              className="group rounded-xl border border-border bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:bg-surface-elevated sm:p-6"
-            >
-              <div className="flex items-center justify-between">
-                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-accent/15 text-lg text-accent-highlight">
-                  ◇
+            <RevealItem>
+              <motion.a
+                href="#portfolio"
+                onClick={() => setPortfolioTab("certificates")}
+                whileHover={shouldReduceMotion ? undefined : { y: -5, scale: 1.02 }}
+                whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
+                transition={hoverTransition}
+                className="block w-full group rounded-xl border border-border bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:bg-surface-elevated sm:p-6"
+                // className="group rounded-xl border border-border bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:bg-surface-elevated sm:p-6"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-accent/15 text-lg text-accent-highlight">
+                    ◇
+                  </div>
+
+                  <span className="text-3xl font-bold text-white">
+                    {certificates.length}
+                  </span>
                 </div>
 
-                <span className="text-3xl font-bold text-white">
-                  {certificates.length}
-                </span>
-              </div>
-
-              <p className="mt-5 text-[10px] font-semibold uppercase tracking-wider text-muted lg:text-xs">
-                {language === "es" ? "Certificaciones" : "Certificates"}
-              </p>
-
-              <div className="mt-2 flex items-center justify-between">
-                <p className="text-xs text-muted">
-                  {language === "es"
-                    ? "Formación y aprendizaje"
-                    : "Learning and development"}
+                <p className="mt-5 text-[10px] font-semibold uppercase tracking-wider text-muted lg:text-xs">
+                  {language === "es" ? "Certificaciones" : "Certificates"}
                 </p>
-                <span className="text-sm text-muted transition-colors group-hover:text-accent-highlight">
-                  ↗
-                </span>
-              </div>
-            </motion.a>
+
+                <div className="mt-2 flex items-center justify-between">
+                  <p className="text-xs text-muted">
+                    {language === "es"
+                      ? "Formación y aprendizaje"
+                      : "Learning and development"}
+                  </p>
+                  <span className="text-sm text-muted transition-colors group-hover:text-accent-highlight">
+                    ↗
+                  </span>
+                </div>
+              </motion.a>
+            </RevealItem>
 
             {/* Experience */}
-            <motion.a
-              href="#portfolio"
-              onClick={() => setPortfolioTab("projects")}
-              whileHover={shouldReduceMotion ? undefined : { y: -5, scale: 1.02 }}
-              whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
-              transition={hoverTransition}
-              className="group rounded-xl border border-border bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:bg-surface-elevated sm:p-6"
-            >
-              <div className="flex items-center justify-between">
-                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-accent/15 text-lg text-accent-highlight">
-                  ◎
+            <RevealItem>
+              <motion.a
+                href="#portfolio"
+                onClick={() => setPortfolioTab("projects")}
+                whileHover={shouldReduceMotion ? undefined : { y: -5, scale: 1.02 }}
+                whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
+                transition={hoverTransition}
+                className="block w-full group rounded-xl border border-border bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:bg-surface-elevated sm:p-6"
+                // className="group rounded-xl border border-border bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:bg-surface-elevated sm:p-6"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-accent/15 text-lg text-accent-highlight">
+                    ◎
+                  </div>
+
+                  <span className="text-3xl font-bold text-white">
+                    2+
+                  </span>
                 </div>
 
-                <span className="text-3xl font-bold text-white">
-                  2+
-                </span>
-              </div>
-
-              <p className="mt-5 text-[10px] font-semibold uppercase tracking-wider text-muted lg:text-xs">
-                {language === "es" ? "Años de experiencia" : "Years of experience"}
-              </p>
-
-              <div className="mt-2 flex items-center justify-between">
-                <p className="text-xs text-muted">
-                  {language === "es"
-                    ? "Trayectoria profesional"
-                    : "Professional journey"}
+                <p className="mt-5 text-[10px] font-semibold uppercase tracking-wider text-muted lg:text-xs">
+                  {language === "es" ? "Años de experiencia" : "Years of experience"}
                 </p>
-                <span className="text-sm text-muted transition-colors group-hover:text-accent-highlight">
-                  ↗
-                </span>
-              </div>
-            </motion.a>
+
+                <div className="mt-2 flex items-center justify-between">
+                  <p className="text-xs text-muted">
+                    {language === "es"
+                      ? "Trayectoria profesional"
+                      : "Professional journey"}
+                  </p>
+                  <span className="text-sm text-muted transition-colors group-hover:text-accent-highlight">
+                    ↗
+                  </span>
+                </div>
+              </motion.a>
+            </RevealItem>
           {/* </div> */}
           </RevealGroup>
         </div>
