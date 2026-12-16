@@ -1539,7 +1539,14 @@ export default function PortfolioHome({
               >
               {/* <div className="mt-10 space-y-12"> */}
                 {skillGroups.map((group, index) => (
-                  <Reveal key={group.number} delay={index * 0.12} y={25}>
+                  <Reveal
+                    key={group.number}
+                    delay={index * 0.10}
+                    y={40}
+                    scale={0.96}
+                    spring
+                  >
+                  {/* <Reveal key={group.number} delay={index * 0.12} y={25}> */}
                     <div>
                     {/* <div key={group.number}> */}
                       <div className="mb-6 flex items-center gap-4">
