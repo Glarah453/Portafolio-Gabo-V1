@@ -20,7 +20,11 @@ import {
 } from "react-icons/si";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import WelcomeScreen from "@/components/portfolio/welcome-screen";
-import Reveal from "@/components/portfolio/reveal";
+// import Reveal from "@/components/portfolio/reveal";
+import Reveal, {
+  RevealGroup,
+  RevealItem,
+} from "@/components/portfolio/reveal";
 import { projects } from "@/data/projects";
 
 
