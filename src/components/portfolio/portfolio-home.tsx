@@ -38,26 +38,6 @@ type Language = "es" | "en";
 type PortfolioTab = "projects" | "certificates" | "skills";
 
 
-// const skillGroups = [
-//   {
-//     category: "Programming & Data",
-//     skills: ["Python", "SQL", "Pandas", "NumPy", "PostgreSQL"],
-//   },
-//   {
-//     category: "Machine Learning & AI",
-//     skills: [
-//       "Scikit-learn",
-//       "XGBoost",
-//       "LightGBM",
-//       "PyTorch",
-//       "Deep Learning",
-//     ],
-//   },
-//   {
-//     category: "Development",
-//     skills: ["Next.js", "React", "TypeScript", "FastAPI", "Git"],
-//   },
-// ];
 
 const skillGroups = [
   {
