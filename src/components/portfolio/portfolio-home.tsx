@@ -25,6 +25,7 @@ import Reveal, {
   RevealGroup,
   RevealItem,
 } from "@/components/portfolio/reveal";
+import { content } from "@/data/content";
 import { projects } from "@/data/projects";
 
 
