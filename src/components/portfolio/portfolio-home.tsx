@@ -676,18 +676,6 @@ export default function PortfolioHome({
           <div className="relative flex justify-center lg:justify-center">
             <div className="absolute inset-0 rounded-full bg-accent/10 blur-3xl" />
 
-            {/* <div className="relative flex h-72 w-72 items-center justify-center rounded-full border border-accent/30 bg-gradient-to-br from-surface-elevated to-background shadow-2xl shadow-accent/10"> */}
-            {/*   <div className="absolute inset-5 rounded-full border border-white/[0.06]" /> */}
-            {/*   <div className="text-center"> */}
-            {/*     <span className="text-8xl font-bold tracking-tighter text-gradient"> */}
-            {/*       GL. */}
-            {/*     </span> */}
-            {/*     <p className="mt-3 text-xs uppercase tracking-[0.3em] text-muted"> */}
-            {/*       Data & Technology */}
-            {/*     </p> */}
-            {/*   </div> */}
-            {/* </div> */}
-
             <motion.div
               initial={
                 shouldReduceMotion
