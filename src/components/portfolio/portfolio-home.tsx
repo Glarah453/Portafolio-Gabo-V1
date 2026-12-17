@@ -1339,6 +1339,7 @@ export default function PortfolioHome({
           </div>
 
           <AnimatePresence mode="wait" initial={false}>
+          {/* <AnimatePresence mode="wait" initial={false}> */}
             {/* Projects */}
             {portfolioTab === "projects" && (
               <motion.div
