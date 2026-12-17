@@ -737,57 +737,7 @@ export default function PortfolioHome({
         </div>
       </section>
 
-      {/* About */}
-      {/* <section */}
-      {/*   id="about" */}
-      {/*   className="border-t border-border px-5 py-16 lg:px-10 lg:py-28" */}
-      {/* > */}
-      {/*   <Reveal> */}
-      {/*     <div className="mx-auto max-w-7xl"> */}
-      {/*       <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] lg:mb-5 lg:text-xs lg:tracking-[0.25em] text-accent-highlight"> */}
-      {/*         {t.aboutLabel} */}
-      {/*       </p> */}
-      {/**/}
-      {/*       <div className="grid gap-12 md:grid-cols-[1.1fr_0.9fr] md:gap-20"> */}
-      {/*         <div> */}
-      {/*           <h2 className="max-w-xl text-2xl font-bold leading-tight sm:text-3xl lg:text-5xl"> */}
-      {/*             {t.aboutTitle} */}
-      {/*           </h2> */}
-      {/**/}
-      {/*           <p className="mt-5 text-sm leading-7 text-muted lg:mt-7 lg:text-base lg:leading-9"> */}
-      {/*             {t.aboutDescription} */}
-      {/*           </p> */}
-      {/**/}
-      {/*           <a */}
-      {/*             href="/files/cv-gabriel-lara-es.pdf" */}
-      {/*             download */}
-      {/*             className="mt-9 inline-flex items-center gap-3 rounded-lg bg-accent px-5 py-3 text-xs lg:px-6 lg:py-3.5 lg:text-sm font-semibold text-white transition-all hover:bg-accent-highlight hover:shadow-lg hover:shadow-accent/20" */}
-      {/*           > */}
-      {/*             <span>{t.cvButton}</span> */}
-      {/*             <span>↓</span> */}
-      {/*           </a> */}
-      {/*         </div> */}
-      {/**/}
-      {/*         <div className="flex flex-col justify-center gap-4"> */}
-      {/*           {t.aboutHighlights.map((highlight, index) => ( */}
-      {/*             <div */}
-      {/*               key={highlight} */}
-      {/*               className="flex items-center gap-5 rounded-xl border border-border bg-surface p-5 transition-colors hover:border-accent/60" */}
-      {/*             > */}
-      {/*               <span className="text-sm font-bold text-accent-highlight"> */}
-      {/*                 0{index + 1} */}
-      {/*               </span> */}
-      {/**/}
-      {/*               <p className="text-xs font-medium text-white lg:text-sm"> */}
-      {/*                 {highlight} */}
-      {/*               </p> */}
-      {/*             </div> */}
-      {/*           ))} */}
-      {/*         </div> */}
-      {/*       </div> */}
-      {/*     </div> */}
-      {/*   </Reveal> */}
-      {/* </section> */}
+
 
       {/* About */}
       <section
