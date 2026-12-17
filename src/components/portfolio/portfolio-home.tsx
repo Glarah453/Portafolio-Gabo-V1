@@ -1653,17 +1653,36 @@ export default function PortfolioHome({
         className="md:scroll-mt-4 border-t border-border bg-surface/40 px-5 py-16 lg:px-10 lg:py-28"
       >
         <div className="mx-auto max-w-7xl">
-          <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] lg:mb-5 lg:text-xs lg:tracking-[0.25em] text-accent-highlight">
-            {t.publicationsLabel}
-          </p>
+          <RevealGroup>
+            <RevealItem>
+              <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] lg:mb-5 lg:text-xs lg:tracking-[0.25em] text-accent-highlight">
+                {t.publicationsLabel}
+              </p>
+            </RevealItem>
 
-          <h2 className="max-w-3xl text-2xl font-bold sm:text-3xl lg:text-5xl">
-            {t.publicationsTitle}
-          </h2>
+            <RevealItem>
+              <h2 className="max-w-3xl text-2xl font-bold sm:text-3xl lg:text-5xl">
+                {t.publicationsTitle}
+              </h2>
+            </RevealItem>
 
-          <p className="mt-4 max-w-2xl text-sm leading-6 text-muted lg:mt-5 lg:text-base lg:leading-8">
-            {t.publicationsDescription}
-          </p>
+            <RevealItem>
+              <p className="mt-4 max-w-2xl text-sm leading-6 text-muted lg:mt-5 lg:text-base lg:leading-8">
+                {t.publicationsDescription}
+              </p>
+            </RevealItem>
+          </RevealGroup>
+          {/* <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] lg:mb-5 lg:text-xs lg:tracking-[0.25em] text-accent-highlight"> */}
+          {/*   {t.publicationsLabel} */}
+          {/* </p> */}
+          {/**/}
+          {/* <h2 className="max-w-3xl text-2xl font-bold sm:text-3xl lg:text-5xl"> */}
+          {/*   {t.publicationsTitle} */}
+          {/* </h2> */}
+          {/**/}
+          {/* <p className="mt-4 max-w-2xl text-sm leading-6 text-muted lg:mt-5 lg:text-base lg:leading-8"> */}
+          {/*   {t.publicationsDescription} */}
+          {/* </p> */}
 
           <div className="mt-14 space-y-5">
             {publications.map((publication, index) => (
