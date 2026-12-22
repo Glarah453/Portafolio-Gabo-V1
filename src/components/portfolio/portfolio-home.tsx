@@ -651,7 +651,7 @@ export default function PortfolioHome({
               transition={heroTransition}
               className="mt-6 flex flex-wrap gap-3 lg:mt-10 lg:gap-4"
             >
-{/* <div className="mt-6 flex flex-wrap gap-3 lg:mt-10 lg:gap-4"> */}
+            {/* <div className="mt-6 flex flex-wrap gap-3 lg:mt-10 lg:gap-4"> */}
               <motion.a
                 href="#portfolio"
                 whileHover={shouldReduceMotion ? undefined : { y: -3, scale: 1.03 }}
