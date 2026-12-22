@@ -686,7 +686,22 @@ export default function PortfolioHome({
                   // : { opacity: 0, scale: 0.92, y: 20 }
                   : { opacity: 0, scale: 0.85, y: 45, filter: "blur(8px)" }
               }
-              animate={{ opacity: 1, scale: 1, y: 0 }}
+              // animate={{ opacity: 1, scale: 1, y: 0 }}
+              animate={
+                shouldReduceMotion
+                  ? undefined
+                  : {
+                      opacity: 1,
+                      scale: 1,
+                      y: 0,
+                      filter: "blur(0px)",
+                      transition: {
+                        duration: 1.1,
+                        delay: 0.65,
+                        ease: [0.22, 1, 0.36, 1],
+                      },
+                    }
+              }
               whileHover={
                 shouldReduceMotion
                   ? undefined
