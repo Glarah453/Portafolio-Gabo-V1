@@ -1504,17 +1504,37 @@ export default function PortfolioHome({
       >
         {/* <Reveal> */}
           <div className="mx-auto max-w-7xl">
-            <p className="mb-5 text-xs font-semibold tracking-[0.25em] text-accent-highlight">
-              {t.contactLabel}
-            </p>
+            {/* Encabezado */}
+            <RevealGroup>
+              <RevealItem>
+                <p className="mb-5 text-xs font-semibold tracking-[0.25em] text-accent-highlight">
+                  {t.contactLabel}
+                </p>
+              </RevealItem>
 
-            <h2 className="max-w-3xl text-2xl font-bold leading-tight sm:text-3xl lg:text-6xl">
-              {t.contactTitle}
-            </h2>
+              <RevealItem>
+                <h2 className="max-w-3xl text-2xl font-bold leading-tight sm:text-3xl lg:text-6xl">
+                  {t.contactTitle}
+                </h2>
+              </RevealItem>
 
-            <p className="mt-5 max-w-2xl text-sm leading-6 text-muted lg:mt-7 lg:text-base lg:leading-8">
-              {t.contactDescription}
-            </p>
+              <RevealItem>
+                <p className="mt-5 max-w-2xl text-sm leading-6 text-muted lg:mt-7 lg:text-base lg:leading-8">
+                  {t.contactDescription}
+                </p>
+              </RevealItem>
+            </RevealGroup>
+            {/* <p className="mb-5 text-xs font-semibold tracking-[0.25em] text-accent-highlight"> */}
+            {/*   {t.contactLabel} */}
+            {/* </p> */}
+            {/**/}
+            {/* <h2 className="max-w-3xl text-2xl font-bold leading-tight sm:text-3xl lg:text-6xl"> */}
+            {/*   {t.contactTitle} */}
+            {/* </h2> */}
+            {/**/}
+            {/* <p className="mt-5 max-w-2xl text-sm leading-6 text-muted lg:mt-7 lg:text-base lg:leading-8"> */}
+            {/*   {t.contactDescription} */}
+            {/* </p> */}
           </div>
           <form
             onSubmit={handleContactSubmit}
