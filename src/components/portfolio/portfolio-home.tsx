@@ -561,7 +561,8 @@ export default function PortfolioHome({
           {/* <div> */}
           <motion.div
             initial={shouldReduceMotion ? false : "hidden"}
-            animate="visible"
+            // animate="visible"
+            animate={heroStarted ? "visible" : "hidden"}
             variants={{
               hidden: {},
               visible: {
