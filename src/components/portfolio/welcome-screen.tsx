@@ -11,10 +11,13 @@ import {
 
 interface WelcomeScreenProps {
   language: "es" | "en";
+  onComplete: () => void;
+
 }
 
 export default function WelcomeScreen({
   language,
+  onComplete,
 }: WelcomeScreenProps) {
   const [visible, setVisible] = useState(true);
   const shouldReduceMotion = useReducedMotion();
@@ -39,7 +42,7 @@ export default function WelcomeScreen({
       : "PORTFOLIO.";
 
   return (
-    <AnimatePresence>
+    <AnimatePresence onExitComplete={onComplete}>
       {visible && (
         <motion.div
           className="fixed inset-0 z-[200] flex items-center justify-center overflow-hidden bg-[#09090B]"
