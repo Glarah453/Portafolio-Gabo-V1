@@ -1502,7 +1502,7 @@ export default function PortfolioHome({
         id="contact"
         className="md:scroll-mt-4 hero-glow border-t border-border px-5 py-16 lg:px-10 lg:py-28"
       >
-        <Reveal>
+        {/* <Reveal> */}
           <div className="mx-auto max-w-7xl">
             <p className="mb-5 text-xs font-semibold tracking-[0.25em] text-accent-highlight">
               {t.contactLabel}
@@ -1727,7 +1727,7 @@ export default function PortfolioHome({
               </div>
             </div>
           </form>
-        </Reveal>
+        {/* </Reveal> */}
       </section>
 
       {/* Footer */}
