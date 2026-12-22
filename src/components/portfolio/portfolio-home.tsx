@@ -261,6 +261,7 @@ export default function PortfolioHome({
   currentYear,
 }: PortfolioHomeProps) {
   const [language, setLanguage] = useState<Language>("es");
+  const [heroStarted, setHeroStarted] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [portfolioTab, setPortfolioTab] = useState<PortfolioTab>("projects");
 
