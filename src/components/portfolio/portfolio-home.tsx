@@ -739,9 +739,20 @@ export default function PortfolioHome({
           </div>
         </div>
 
-        <div className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 text-xs uppercase tracking-[0.3em] text-muted md:block">
+        <motion.div
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{
+            duration: shouldReduceMotion ? 0 : 0.7,
+            delay: shouldReduceMotion ? 0 : 1.5,
+            ease: "easeOut",
+          }}
+          className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 text-xs uppercase tracking-[0.3em] text-muted md:block"
+        >
+        {/* <div className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 text-xs uppercase tracking-[0.3em] text-muted md:block"> */}
           Scroll to explore ↓
-        </div>
+        {/* </div> */}
+        </motion.div>
       </section>
 
 
