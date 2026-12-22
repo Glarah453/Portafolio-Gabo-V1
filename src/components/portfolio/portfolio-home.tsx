@@ -753,7 +753,12 @@ export default function PortfolioHome({
 
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
+          // animate={{ opacity: 1, y: 0 }}
+          animate={
+            heroStarted
+              ? { opacity: 1, y: 0 }
+              : { opacity: 0, y: 15 }
+          }
           transition={{
             duration: shouldReduceMotion ? 0 : 0.7,
             delay: shouldReduceMotion ? 0 : 1.5,
