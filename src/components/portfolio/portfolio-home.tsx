@@ -277,8 +277,10 @@ export default function PortfolioHome({
 
 
   const heroTransition = {
-    duration: shouldReduceMotion ? 0 : 0.7,
-    ease: "easeOut" as const,
+    // duration: shouldReduceMotion ? 0 : 0.7,
+    // ease: "easeOut" as const,
+    duration: shouldReduceMotion ? 0 : 0.75,
+    ease: [0.22, 1, 0.36, 1],
   };
 
   const hoverTransition = {
