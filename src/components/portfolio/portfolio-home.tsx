@@ -444,7 +444,10 @@ export default function PortfolioHome({
   
   return (
     <main className="min-h-screen overflow-hidden bg-background">
-      <WelcomeScreen language={language} />
+      <WelcomeScreen
+        language={language}
+        onComplete={() => setHeroStarted(true)}
+      />
 
       {/* Navigation */}
       <motion.header
