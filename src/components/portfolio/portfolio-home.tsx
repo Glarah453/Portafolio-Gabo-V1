@@ -560,7 +560,8 @@ export default function PortfolioHome({
               hidden: {},
               visible: {
                 transition: {
-                  staggerChildren: shouldReduceMotion ? 0 : 0.13,
+                  staggerChildren: shouldReduceMotion ? 0 : 0.18,
+                  delayChildren: shouldReduceMotion ? 0 : 0.15,
                 },
               },
             }}
