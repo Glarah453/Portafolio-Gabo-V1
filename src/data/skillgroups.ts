@@ -1,5 +1,18 @@
 
-
+import {
+  SiPython,
+  SiPandas,
+  SiNumpy,
+  SiPostgresql,
+  SiMysql,
+  SiScikitlearn,
+  SiPytorch,
+  SiNextdotjs,
+  SiReact,
+  SiTypescript,
+  SiFastapi,
+  SiGit,
+} from "react-icons/si";
 
 
 
