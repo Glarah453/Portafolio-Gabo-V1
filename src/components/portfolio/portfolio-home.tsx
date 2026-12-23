@@ -26,6 +26,7 @@ import Reveal, {
   RevealItem,
 } from "@/components/portfolio/reveal";
 import { content } from "@/data/content";
+import { skillGroups } from "@/data/skillgroups";
 import { projects } from "@/data/projects";
 
 
