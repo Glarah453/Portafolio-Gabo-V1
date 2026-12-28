@@ -661,8 +661,16 @@ export default function PortfolioHome({
 
             <motion.p
               variants={{
-                hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 15 },
-                visible: { opacity: 1, y: 0 },
+                hidden: {
+                  opacity: 0,
+                  x: shouldReduceMotion ? 0 : -70,
+                  y: shouldReduceMotion ? 0 : 10,
+                },
+                visible: {
+                  opacity: 1,
+                  x: 0,
+                  y: 0,
+                },
               }}
               transition={heroTransition}
               className="mt-2 text-xs tracking-wide text-accent-highlight lg:text-sm"
