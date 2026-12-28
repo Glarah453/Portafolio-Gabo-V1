@@ -576,8 +576,16 @@ export default function PortfolioHome({
           >
             <motion.div
               variants={{
-                hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 15 },
-                visible: { opacity: 1, y: 0 },
+                hidden: {
+                  opacity: 0,
+                  x: shouldReduceMotion ? 0 : -70,
+                  y: shouldReduceMotion ? 0 : 10,
+                },
+                visible: {
+                  opacity: 1,
+                  x: 0,
+                  y: 0,
+                },
               }}
               transition={heroTransition}
               className="mb-4 lg:mb-8 inline-flex items-center gap-3 rounded-full border border-accent/40 bg-accent/10 px-3 py-1.5 lg:px-4 lg:py-2"
