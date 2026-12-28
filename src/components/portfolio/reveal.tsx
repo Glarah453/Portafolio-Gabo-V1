@@ -32,12 +32,20 @@ export default function Reveal({
       initial={
         shouldReduceMotion
           ? false
-          : { opacity: 0, y, scale }
+          : {
+              opacity: 0,
+              x: direction === "left" ? -80 : direction === "right" ? 80 : 0,
+              y: direction === "up" ? y : 0,
+            }
       }
       whileInView={
         shouldReduceMotion
           ? undefined
-          : { opacity: 1, y: 0, scale: 1 }
+          : {
+              opacity: 1,
+              x: 0,
+              y: 0,
+            }
       }
       viewport={{
         once: false,
