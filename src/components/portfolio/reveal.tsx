@@ -12,6 +12,7 @@ interface RevealProps {
   scale?: number;
   spring?: boolean;
   className?: string;
+  direction?: "left" | "right" | "up";
 }
 
 export default function Reveal({
@@ -21,6 +22,7 @@ export default function Reveal({
   scale = 1,
   spring = false,
   className,
+  direction = "up",
 }: RevealProps) {
   const shouldReduceMotion = useReducedMotion();
 
