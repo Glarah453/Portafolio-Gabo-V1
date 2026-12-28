@@ -1550,6 +1550,7 @@ export default function PortfolioHome({
             {publications.map((publication, index) => (
               <Reveal
                 key={publication.number}
+                direction={index % 2 === 0 ? "right" : "left"}
                 delay={index * 0.12}
                 y={45}
                 scale={0.96}
@@ -1624,19 +1625,19 @@ export default function PortfolioHome({
           <div className="mx-auto max-w-7xl">
             {/* Encabezado */}
             <RevealGroup>
-              <RevealItem>
+              <RevealItem direction="left">
                 <p className="mb-5 text-xs font-semibold tracking-[0.25em] text-accent-highlight">
                   {t.contactLabel}
                 </p>
               </RevealItem>
 
-              <RevealItem>
+              <RevealItem direction="left">
                 <h2 className="max-w-3xl text-2xl font-bold leading-tight sm:text-3xl lg:text-6xl">
                   {t.contactTitle}
                 </h2>
               </RevealItem>
 
-              <RevealItem>
+              <RevealItem direction="left">
                 <p className="mt-5 max-w-2xl text-sm leading-6 text-muted lg:mt-7 lg:text-base lg:leading-8">
                   {t.contactDescription}
                 </p>
