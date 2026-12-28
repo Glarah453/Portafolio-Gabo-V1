@@ -1,7 +1,17 @@
 
 
 import type { Metadata } from "next";
+import { JetBrains_Mono } from "next/font/google"
 import "./globals.css";
+
+
+// 1. Aquí defines el nombre de la variable CSS que quieres crear
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono", 
+});
+
+
 
 export const metadata: Metadata = {
   title: {
@@ -29,7 +39,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" data-scroll-behavior="smooth">
+    <html lang="es" data-scroll-behavior="smooth" className={jetbrainsMono.variable}>
       <body className="antialiased">
         {children}
       </body>

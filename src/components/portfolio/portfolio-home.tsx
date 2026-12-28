@@ -25,6 +25,7 @@ import Reveal, {
   RevealGroup,
   RevealItem,
 } from "@/components/portfolio/reveal";
+import AnimatedRole from "@/components/portfolio/animated-role";
 import { content } from "@/data/content";
 import { skillGroups } from "@/data/skillgroups";
 import { projects } from "@/data/projects";
@@ -640,43 +641,49 @@ export default function PortfolioHome({
               </span>
             </motion.h1>
 
-            <motion.h2
-              variants={{
-                hidden: {
-                  opacity: 0,
-                  x: shouldReduceMotion ? 0 : -70,
-                  y: shouldReduceMotion ? 0 : 10,
-                },
-                visible: {
-                  opacity: 1,
-                  x: 0,
-                  y: 0,
-                },
-              }}
-              transition={heroTransition}
-              className="mt-5 text-base font-semibold leading-relaxed text-white sm:text-xl lg:mt-8 lg:text-2xl"
-            >
-              {t.role}
-            </motion.h2>
+            <AnimatedRole
+              language={language}
+              active={heroStarted}
+              shouldReduceMotion={shouldReduceMotion}
+            />
 
-            <motion.p
-              variants={{
-                hidden: {
-                  opacity: 0,
-                  x: shouldReduceMotion ? 0 : -70,
-                  y: shouldReduceMotion ? 0 : 10,
-                },
-                visible: {
-                  opacity: 1,
-                  x: 0,
-                  y: 0,
-                },
-              }}
-              transition={heroTransition}
-              className="mt-2 text-xs tracking-wide text-accent-highlight lg:text-sm"
-            >
-              {t.secondaryRole}
-            </motion.p>
+            {/* <motion.h2 */}
+            {/*   variants={{ */}
+            {/*     hidden: { */}
+            {/*       opacity: 0, */}
+            {/*       x: shouldReduceMotion ? 0 : -70, */}
+            {/*       y: shouldReduceMotion ? 0 : 10, */}
+            {/*     }, */}
+            {/*     visible: { */}
+            {/*       opacity: 1, */}
+            {/*       x: 0, */}
+            {/*       y: 0, */}
+            {/*     }, */}
+            {/*   }} */}
+            {/*   transition={heroTransition} */}
+            {/*   className="mt-5 text-base font-semibold leading-relaxed text-white sm:text-xl lg:mt-8 lg:text-2xl" */}
+            {/* > */}
+            {/*   {t.role} */}
+            {/* </motion.h2> */}
+            {/**/}
+            {/* <motion.p */}
+            {/*   variants={{ */}
+            {/*     hidden: { */}
+            {/*       opacity: 0, */}
+            {/*       x: shouldReduceMotion ? 0 : -70, */}
+            {/*       y: shouldReduceMotion ? 0 : 10, */}
+            {/*     }, */}
+            {/*     visible: { */}
+            {/*       opacity: 1, */}
+            {/*       x: 0, */}
+            {/*       y: 0, */}
+            {/*     }, */}
+            {/*   }} */}
+            {/*   transition={heroTransition} */}
+            {/*   className="mt-2 text-xs tracking-wide text-accent-highlight lg:text-sm" */}
+            {/* > */}
+            {/*   {t.secondaryRole} */}
+            {/* </motion.p> */}
 
             <motion.p 
               variants={{

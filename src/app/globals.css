@@ -24,9 +24,7 @@
 /*   color: var(--foreground); */
 /*   font-family: Arial, Helvetica, sans-serif; */
 /* } */
-
-
-
+@import url('https://googleapis.com');
 @import "tailwindcss";
 
 :root {
@@ -57,6 +55,8 @@
 
   --color-muted: var(--muted);
   --color-border: var(--border);
+  /* --font-mono-jb: "JetBrains Mono", monospace; */
+  --font-mono-jb: var(--font-jetbrains-mono), monospace;
 }
 
 * {
