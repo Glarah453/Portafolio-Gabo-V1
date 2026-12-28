@@ -699,8 +699,16 @@ export default function PortfolioHome({
 
             <motion.div
               variants={{
-                hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 15 },
-                visible: { opacity: 1, y: 0 },
+                hidden: {
+                  opacity: 0,
+                  x: shouldReduceMotion ? 0 : -70,
+                  y: shouldReduceMotion ? 0 : 10,
+                },
+                visible: {
+                  opacity: 1,
+                  x: 0,
+                  y: 0,
+                },
               }}
               transition={heroTransition}
               className="mt-6 flex flex-wrap gap-3 lg:mt-10 lg:gap-4"
@@ -737,8 +745,12 @@ export default function PortfolioHome({
               initial={
                 shouldReduceMotion
                   ? false
-                  // : { opacity: 0, scale: 0.92, y: 20 }
-                  : { opacity: 0, scale: 0.85, y: 45, filter: "blur(8px)" }
+                  : {
+                      opacity: 0,
+                      x: 100,
+                      scale: 0.85,
+                      filter: "blur(8px)",
+                    }
               }
               // animate={{ opacity: 1, scale: 1, y: 0 }}
               animate={
@@ -747,21 +759,21 @@ export default function PortfolioHome({
                     ? { opacity: 1, scale: 1, y: 0 }
                     : {
                         opacity: 1,
+                        x: 0,
                         scale: 1,
-                        y: 0,
                         filter: "blur(0px)",
                         transition: {
-                          duration: 1.1,
-                          delay: 0.65,
+                          duration: 1.2,
+                          delay: 0.2,
                           ease: [0.22, 1, 0.36, 1],
                         },
                       }
                   : {
-                      opacity: 0,
-                      scale: 0.85,
-                      y: 45,
-                      filter: "blur(8px)",
-                    }
+                    opacity: 0,
+                    x: 100,
+                    scale: 0.85,
+                    filter: "blur(8px)",
+                  }
               }
               whileHover={
                 shouldReduceMotion
