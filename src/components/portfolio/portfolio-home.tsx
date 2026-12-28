@@ -1214,7 +1214,8 @@ export default function PortfolioHome({
                   // {/* <Reveal key={project.number} delay={index * 0.12} y={30}> */}
                   <Reveal
                     key={project.number}
-                    delay={index * 0.10}
+                    direction={index % 2 === 0 ? "left" : "right"}
+                    delay={index * 0.12}
                     y={45}
                     scale={0.94}
                     spring
@@ -1340,7 +1341,8 @@ export default function PortfolioHome({
                   // {/* <Reveal key={certificate.number} delay={index * 0.12} y={30}> */}
                   <Reveal
                     key={certificate.number}
-                    delay={index * 0.10}
+                    direction={index % 2 === 0 ? "left" : "right"}
+                    delay={index * 0.12}
                     y={45}
                     scale={0.94}
                     spring
