@@ -12,7 +12,7 @@ interface RevealProps {
   scale?: number;
   spring?: boolean;
   className?: string;
-  direction?: "left" | "right" | "up";
+  direction?: "left" | "right" | "up" | "down";
 }
 
 export default function Reveal({
@@ -110,13 +110,16 @@ export function RevealGroup({
   );
 }
 
+
+
 export function RevealItem({
   children,
   className,
+  direction = "up",
 }: {
   children: ReactNode;
   className?: string;
-  direction?: "left" | "right" | "up";
+  direction?: "left" | "right" | "up" | "down";
 }) {
   const reduceMotion = useReducedMotion();
 
@@ -129,11 +132,12 @@ export function RevealItem({
           : {
               opacity: 0,
               x: direction === "left" ? -80 : direction === "right" ? 80 : 0,
-              y: direction === "up" ? 65 : 0,
+              y: direction === "up" ? 65 : direction === "down" ? -65 : 0,
               scale: 0.96,
             },
         visible: {
           opacity: 1,
+          x: 0,
           y: 0,
           scale: 1,
           filter: "blur(0px)",

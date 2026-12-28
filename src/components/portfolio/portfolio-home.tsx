@@ -855,7 +855,7 @@ export default function PortfolioHome({
 
           {/* About content + profile */}
           <div className="grid items-center gap-10 md:grid-cols-[1fr_auto] lg:gap-16">
-            <Reveal>
+            <Reveal direction="left">
               {/* Description */}
               <div>
                 <h2 className="max-w-xl text-2xl font-bold leading-tight sm:text-3xl lg:text-5xl">
@@ -878,7 +878,7 @@ export default function PortfolioHome({
             </Reveal>
 
             {/* Profile image + highlights */}
-            <Reveal>
+            <Reveal direction="right">
               <div className="flex flex-col items-center gap-6">
                 <div className="relative">
                   <div className="absolute inset-0 rounded-full bg-accent/25 blur-3xl" />
@@ -928,7 +928,7 @@ export default function PortfolioHome({
           <RevealGroup className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3 lg:mt-16">
           {/* <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3 lg:mt-16"> */}
             {/* Projects */}
-            <RevealItem>
+            <RevealItem direction="left">
               <motion.a
                 href="#portfolio"
                 onClick={() => setPortfolioTab("projects")}
@@ -966,7 +966,7 @@ export default function PortfolioHome({
             </RevealItem>
 
             {/* Certificates */}
-            <RevealItem>
+            <RevealItem direction="up">
               <motion.a
                 href="#portfolio"
                 onClick={() => setPortfolioTab("certificates")}
@@ -1004,7 +1004,7 @@ export default function PortfolioHome({
             </RevealItem>
 
             {/* Experience */}
-            <RevealItem>
+            <RevealItem direction="right">
               <motion.a
                 href="#portfolio"
                 onClick={() => setPortfolioTab("projects")}
@@ -1132,19 +1132,19 @@ export default function PortfolioHome({
       >
         <div className="mx-auto max-w-7xl">
           <RevealGroup className="max-w-3xl">
-            <RevealItem>
+            <RevealItem direction="left">
               <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-accent-highlight lg:mb-5 lg:text-xs lg:tracking-[0.25em]">
                 {t.projectsLabel}
               </p>
             </RevealItem>
 
-            <RevealItem>
+            <RevealItem direction="up">
               <h2 className="text-2xl font-bold sm:text-3xl lg:text-5xl">
                 {t.projectsTitle}
               </h2>
             </RevealItem>
 
-            <RevealItem>
+            <RevealItem direction="right">
               <p className="mt-4 max-w-2xl text-sm leading-6 text-muted lg:mt-5 lg:text-base lg:leading-8">
                 {t.projectsDescription}
               </p>
@@ -1214,7 +1214,13 @@ export default function PortfolioHome({
                   // {/* <Reveal key={project.number} delay={index * 0.12} y={30}> */}
                   <Reveal
                     key={project.number}
-                    direction={index % 2 === 0 ? "left" : "right"}
+                    direction={
+                      index % 3 === 0
+                        ? "left"
+                        : index % 3 === 1
+                          ? "up"
+                          : "right"
+                    }
                     delay={index * 0.12}
                     y={45}
                     scale={0.94}
@@ -1341,7 +1347,13 @@ export default function PortfolioHome({
                   // {/* <Reveal key={certificate.number} delay={index * 0.12} y={30}> */}
                   <Reveal
                     key={certificate.number}
-                    direction={index % 2 === 0 ? "left" : "right"}
+                    direction={
+                      index % 3 === 0
+                        ? "left"
+                        : index % 3 === 1
+                          ? "up"
+                          : "right"
+                    }
                     delay={index * 0.12}
                     y={45}
                     scale={0.94}
@@ -1441,7 +1453,13 @@ export default function PortfolioHome({
                 {skillGroups.map((group, index) => (
                   <Reveal
                     key={group.number}
-                    direction={index % 2 === 0 ? "left" : "right"}
+                    direction={
+                      index % 3 === 0
+                        ? "left"
+                        : index % 3 === 1
+                          ? "up"
+                          : "right"
+                    }
                     delay={index * 0.12}
                     y={40}
                     scale={0.96}
@@ -1516,19 +1534,19 @@ export default function PortfolioHome({
       >
         <div className="mx-auto max-w-7xl">
           <RevealGroup>
-            <RevealItem>
+            <RevealItem direction="left">
               <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] lg:mb-5 lg:text-xs lg:tracking-[0.25em] text-accent-highlight">
                 {t.publicationsLabel}
               </p>
             </RevealItem>
 
-            <RevealItem>
+            <RevealItem direction="up">
               <h2 className="max-w-3xl text-2xl font-bold sm:text-3xl lg:text-5xl">
                 {t.publicationsTitle}
               </h2>
             </RevealItem>
 
-            <RevealItem>
+            <RevealItem direction="right">
               <p className="mt-4 max-w-2xl text-sm leading-6 text-muted lg:mt-5 lg:text-base lg:leading-8">
                 {t.publicationsDescription}
               </p>
@@ -1631,13 +1649,13 @@ export default function PortfolioHome({
                 </p>
               </RevealItem>
 
-              <RevealItem direction="left">
+              <RevealItem direction="up">
                 <h2 className="max-w-3xl text-2xl font-bold leading-tight sm:text-3xl lg:text-6xl">
                   {t.contactTitle}
                 </h2>
               </RevealItem>
 
-              <RevealItem direction="left">
+              <RevealItem direction="right">
                 <p className="mt-5 max-w-2xl text-sm leading-6 text-muted lg:mt-7 lg:text-base lg:leading-8">
                   {t.contactDescription}
                 </p>
