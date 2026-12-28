@@ -116,6 +116,7 @@ export function RevealItem({
 }: {
   children: ReactNode;
   className?: string;
+  direction?: "left" | "right" | "up";
 }) {
   const reduceMotion = useReducedMotion();
 
@@ -127,9 +128,9 @@ export function RevealItem({
           ? {}
           : {
               opacity: 0,
-              y: 65,
-              scale: 0.94,
-              filter: "blur(5px)",
+              x: direction === "left" ? -80 : direction === "right" ? 80 : 0,
+              y: direction === "up" ? 65 : 0,
+              scale: 0.96,
             },
         visible: {
           opacity: 1,

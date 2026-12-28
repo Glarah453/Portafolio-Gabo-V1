@@ -1441,7 +1441,8 @@ export default function PortfolioHome({
                 {skillGroups.map((group, index) => (
                   <Reveal
                     key={group.number}
-                    delay={index * 0.10}
+                    direction={index % 2 === 0 ? "left" : "right"}
+                    delay={index * 0.12}
                     y={40}
                     scale={0.96}
                     spring
