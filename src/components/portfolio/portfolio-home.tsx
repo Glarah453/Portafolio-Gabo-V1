@@ -1270,41 +1270,55 @@ export default function PortfolioHome({
                       </p>
 
                       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-                        {group.skills.map((skill) => {
+                        {group.skills.map((skill, index) => {
                           const Icon = skill.icon;
 
                           return (
-                            <motion.div
+                            <motion.a
                               key={skill.name}
-                              whileHover={
-                                shouldReduceMotion
-                                  ? undefined
-                                  : { y: -5, scale: 1.04 }
-                              }
-                              transition={hoverTransition}
-                              className="group flex min-h-28 flex-col items-center justify-center gap-2 rounded-xl border border-border bg-surface p-3 lg:min-h-32 lg:gap-3 lg:p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:bg-surface-elevated"
+                              href={skill.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              transition={{
+                                duration: shouldReduceMotion ? 0 : 0.35,
+                                delay: shouldReduceMotion ? 0 : index * 0.06,
+                              }}
+                              className="group flex min-h-28 flex-col items-center justify-center gap-2 rounded-xl border border-border bg-rose-950 p-3 lg:min-h-32 lg:gap-3 lg:p-5 transition-all duration-300 hover:-translate-y-1 hover:border-rose-500/40 hover:bg-rose-900"
                             >
+                            {/* <motion.div */}
+                            {/*   key={skill.name} */}
+                            {/*   whileHover={ */}
+                            {/*     shouldReduceMotion */}
+                            {/*       ? undefined */}
+                            {/*       : { y: -5, scale: 1.04 } */}
+                            {/*   } */}
+                            {/*   transition={hoverTransition} */}
+                            {/*   className="group flex min-h-28 flex-col items-center justify-center gap-2 rounded-xl border border-border bg-rose-950 p-3 lg:min-h-32 lg:gap-3 lg:p-5 transition-all duration-300 hover:-translate-y-1 hover:border-rose-500/40 hover:bg-rose-900" */}
+                            {/* > */}
                               <div className="flex h-12 w-12 items-center justify-center text-muted transition-colors group-hover:text-accent-highlight">
-                                {Icon ? (
-                                  <Icon size={38} />
-                                ) : (
-                                  <span className="text-base font-bold lg:text-xl tracking-tight">
-                                    {skill.abbreviation}
-                                  </span>
-                                )}
-                                {/* <Image */}
-                                {/*   src={tech.logo} */}
-                                {/*   alt={tech.name} */}
-                                {/*   width={32} */}
-                                {/*   height={32} */}
-                                {/*   className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-110" */}
-                                {/* /> */}
+                                {/* {Icon ? ( */}
+                                {/*   <Icon size={38} /> */}
+                                {/* ) : ( */}
+                                {/*   <span className="text-base font-bold lg:text-xl tracking-tight"> */}
+                                {/*     {skill.abbreviation} */}
+                                {/*   </span> */}
+                                {/* )} */}
+                                <Image
+                                  src={skill.icon}
+                                  alt={skill.name}
+                                  width={38}
+                                  height={38}
+                                  className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-110"
+                                />
                               </div>
 
                               <span className="text-center text-[11px] font-semibold text-muted lg:mb-6 lg:text-xs transition-colors group-hover:text-white">
                                 {skill.name}
                               </span>
-                            </motion.div>
+                            {/* </motion.div> */}
+                            </motion.a>
                           );
                         })}
                       </div>
