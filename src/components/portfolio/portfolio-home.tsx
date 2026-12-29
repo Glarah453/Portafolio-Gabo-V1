@@ -27,8 +27,9 @@ import Reveal, {
 } from "@/components/portfolio/reveal";
 import AnimatedRole from "@/components/portfolio/animated-role";
 import { content } from "@/data/content";
-import { skillGroups } from "@/data/skillgroups";
 import { projects } from "@/data/projects";
+import { skillGroups } from "@/data/skillgroups";
+import { publications } from "@/data/publications";
 
 
 interface PortfolioHomeProps {
