@@ -1292,6 +1292,13 @@ export default function PortfolioHome({
                                     {skill.abbreviation}
                                   </span>
                                 )}
+                                {/* <Image */}
+                                {/*   src={tech.logo} */}
+                                {/*   alt={tech.name} */}
+                                {/*   width={32} */}
+                                {/*   height={32} */}
+                                {/*   className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-110" */}
+                                {/* /> */}
                               </div>
 
                               <span className="text-center text-[11px] font-semibold text-muted lg:mb-6 lg:text-xs transition-colors group-hover:text-white">
