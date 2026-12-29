@@ -1309,6 +1309,7 @@ export default function PortfolioHome({
                                 <Image
                                   src={skill.icon}
                                   alt={skill.name}
+                                  loading="eager"
                                   width={38}
                                   height={38}
                                   className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-110"
