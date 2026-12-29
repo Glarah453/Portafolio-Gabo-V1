@@ -1270,7 +1270,7 @@ export default function PortfolioHome({
                         {group.description[language]}
                       </p>
 
-                      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+                      <div className="grid grid-cols-5 gap-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10">
                         {group.skills.map((skill, index) => {
                           const Icon = skill.icon;
 
@@ -1286,7 +1286,7 @@ export default function PortfolioHome({
                                 duration: shouldReduceMotion ? 0 : 0.35,
                                 delay: shouldReduceMotion ? 0 : index * 0.06,
                               }}
-                              className="group flex min-h-28 flex-col items-center justify-center gap-2 rounded-xl border border-border bg-rose-950 p-3 lg:min-h-32 lg:gap-3 lg:p-5 transition-all duration-300 hover:-translate-y-1 hover:border-rose-500/40 hover:bg-rose-900"
+                              className="group flex min-h-20 flex-col items-center justify-center gap-2 rounded-xl border border-border bg-rose-950 p-2 lg:min-h-18 lg:gap-2 lg:p-3 transition-all duration-300 hover:-translate-y-1 hover:border-rose-500/40 hover:bg-rose-900"
                             >
                             {/* <motion.div */}
                             {/*   key={skill.name} */}
@@ -1298,7 +1298,7 @@ export default function PortfolioHome({
                             {/*   transition={hoverTransition} */}
                             {/*   className="group flex min-h-28 flex-col items-center justify-center gap-2 rounded-xl border border-border bg-rose-950 p-3 lg:min-h-32 lg:gap-3 lg:p-5 transition-all duration-300 hover:-translate-y-1 hover:border-rose-500/40 hover:bg-rose-900" */}
                             {/* > */}
-                              <div className="flex h-12 w-12 items-center justify-center text-muted transition-colors group-hover:text-accent-highlight">
+                              <div className="flex h-10 w-10 lg:h-12 lg:w-12 items-center justify-center text-muted transition-colors group-hover:text-accent-highlight">
                                 {/* {Icon ? ( */}
                                 {/*   <Icon size={38} /> */}
                                 {/* ) : ( */}
@@ -1310,13 +1310,13 @@ export default function PortfolioHome({
                                   src={skill.icon}
                                   alt={skill.name}
                                   loading="eager"
-                                  width={38}
-                                  height={38}
+                                  width={36}
+                                  height={36}
                                   className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-110"
                                 />
                               </div>
 
-                              <span className="text-center text-[11px] text-gray-300 font-semibold text-muted lg:mb-6 lg:text-xs transition-colors group-hover:text-white">
+                              <span className="text-center text-[9px] text-gray-300 font-semibold text-muted lg:mb-2 lg:text-xs transition-colors group-hover:text-white">
                                 {skill.name}
                               </span>
                             {/* </motion.div> */}
