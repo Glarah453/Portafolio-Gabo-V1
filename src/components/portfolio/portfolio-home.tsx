@@ -1314,7 +1314,7 @@ export default function PortfolioHome({
                                 />
                               </div>
 
-                              <span className="text-center text-[11px] font-semibold text-muted lg:mb-6 lg:text-xs transition-colors group-hover:text-white">
+                              <span className="text-center text-[11px] text-gray-300 font-semibold text-muted lg:mb-6 lg:text-xs transition-colors group-hover:text-white">
                                 {skill.name}
                               </span>
                             {/* </motion.div> */}
