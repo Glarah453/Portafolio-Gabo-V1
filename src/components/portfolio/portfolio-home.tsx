@@ -1035,6 +1035,7 @@ export default function PortfolioHome({
                           src={project.image}
                           alt={project.title}
                           fill
+                          loading="eager"
                           sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                           className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                         />
