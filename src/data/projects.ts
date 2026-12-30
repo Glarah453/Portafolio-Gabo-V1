@@ -272,7 +272,7 @@ export const projects: Project[] = [
     number: "04",
     slug: "portfolio-v1-glarah453",
     category: "Full Stack Development",
-    title: "Acme – Financial Dashboard",
+    title: "Portafolio Glarah453 V1",
     image: "/images/projects/portafolio-v1.png",
 
     description: {
