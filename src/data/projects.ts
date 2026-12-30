@@ -273,7 +273,7 @@ export const projects: Project[] = [
     slug: "portfolio-v1-glarah453",
     category: "Full Stack Development",
     title: "Acme – Financial Dashboard",
-    image: "/images/projects/acme-dashboard.png",
+    image: "/images/projects/portafolio-v1.png",
 
     description: {
       es: "Dashboard financiero desarrollado para visualizar información empresarial mediante indicadores y componentes de análisis de datos.",
