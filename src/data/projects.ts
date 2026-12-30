@@ -266,4 +266,75 @@ export const projects: Project[] = [
       "https://extreme-routes-1fudgqf7c-gabriel-laras-projects-3e146784.vercel.app/",
     githubUrl: "https://github.com/Glarah453/extreme-routes",
   },
+
+
+  {
+    number: "04",
+    slug: "portfolio-v1-glarah453",
+    category: "Full Stack Development",
+    title: "Acme – Financial Dashboard",
+    image: "/images/projects/acme-dashboard.png",
+
+    description: {
+      es: "Dashboard financiero desarrollado para visualizar información empresarial mediante indicadores y componentes de análisis de datos.",
+      en: "Financial dashboard developed to visualize business information through key indicators and data analysis components.",
+    },
+
+    fullDescription: {
+      es: "Acme es un dashboard financiero desarrollado para presentar información empresarial de manera organizada mediante indicadores y componentes visuales de análisis de datos.",
+      en: "Acme is a financial dashboard developed to present business information in an organized way through indicators and visual data analysis components.",
+    },
+
+    technologies: [
+      {
+        name: "Next.js 14",
+        logo: "/images/technologies/nextjs.png",
+        url: "https://nextjs.org/",
+      },
+      {
+        name: "TypeScript",
+        logo: "/images/technologies/typescript.png",
+        url: "https://www.typescriptlang.org/",
+      },
+      {
+        name: "PostgreSQL",
+        logo: "/images/technologies/postgresql.png",
+        url: "https://www.postgresql.org/",
+      },
+      {
+        name: "Tailwind CSS",
+        logo: "/images/technologies/tailwindcss.png",
+        url: "https://tailwindcss.com/",
+      },
+      {
+        name: "Vercel",
+        logo: "/images/technologies/vercel.png",
+        url: "https://vercel.com/",
+      },
+      {
+        name: "Neon ",
+        logo: "/images/technologies/neon-icon.png",
+        url: "https://neon.com/",
+      },
+    ],
+
+    features: [
+      {
+        es: "Visualización de indicadores financieros.",
+        en: "Financial metrics visualization.",
+      },
+      {
+        es: "Panel de información empresarial.",
+        en: "Business information dashboard.",
+      },
+      {
+        es: "Interfaz desarrollada con Next.js y Tailwind CSS.",
+        en: "Interface developed with Next.js and Tailwind CSS.",
+      },
+    ],
+
+    demoUrl:
+      "https://extreme-routes-1fudgqf7c-gabriel-laras-projects-3e146784.vercel.app/",
+    githubUrl: "https://github.com/Glarah453/extreme-routes",
+  },
 ];
