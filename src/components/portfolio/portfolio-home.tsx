@@ -59,7 +59,7 @@ export default function PortfolioHome({
     useState<(typeof certificates)[number] | null>(null);
 
   const t = content[language];
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useReducedMotion() ?? false;
 
 
 
@@ -68,7 +68,7 @@ export default function PortfolioHome({
     // duration: shouldReduceMotion ? 0 : 0.7,
     // ease: "easeOut" as const,
     duration: shouldReduceMotion ? 0 : 0.75,
-    ease: [0.22, 1, 0.36, 1],
+    ease: [0.22, 1, 0.36, 1] as const,
   };
 
   const hoverTransition = {
