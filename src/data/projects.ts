@@ -335,6 +335,6 @@ export const projects: Project[] = [
 
     demoUrl:
       "https://extreme-routes-1fudgqf7c-gabriel-laras-projects-3e146784.vercel.app/",
-    githubUrl: "https://github.com/Glarah453/extreme-routes",
+    githubUrl: "https://github.com/Glarah453/Portafolio-Gabo-V1",
   },
 ];
